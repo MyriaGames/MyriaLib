@@ -10,12 +10,13 @@
     "ScalingFactor": 1.7,
     "StatToScaleFrom": "ATK",
     "MinLevel": 1,
+    "Cooldown": 2,
     "UpgradeOptions": [
       { "Id": "quick_shot_power", "Description": "Increases damage.", "ScalingFactorDelta": 0.3 },
       { "Id": "quick_shot_cost", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "MaxPurchases": 1 },
       { "Id": "quick_shot_mastery", "Description": "Greatly increases damage.", "ScalingFactorDelta": 0.45, "RequiredLevel": 6, "MaxPurchases": 2 },
       { "Id": "quick_shot_power_2", "Description": "Further increases damage.", "ScalingFactorDelta": 0.4, "RequiredLevel": 11 },
-      { "Id": "quick_shot_stagger", "Description": "A precise follow-up that can stagger the target.", "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "stun_short", "ApplyTo": "Target" } ] }
+      { "Id": "quick_shot_stagger", "Description": "A precise follow-up that can stagger the target. Lengthens the cooldown by 2 turns.", "CooldownDelta": 2, "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "stun_short", "ApplyTo": "Target" } ] }
     ]
   },
   {
@@ -30,7 +31,7 @@
     "StatToScaleFrom": "STR",
     "MinLevel": 1,
     "AggroModifier": 1.5,
-    "Cooldown": 2,
+    "Cooldown": 3,
     "Effects": [
       { "EffectId": "poison_weak", "ApplyTo": "Target" }
     ],
@@ -53,6 +54,7 @@
     "ScalingFactor": 1.0,
     "StatToScaleFrom": "ATK",
     "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 1,
     "UpgradeOptions": [
       { "Id": "volley_power", "Description": "Increases damage.", "ScalingFactorDelta": 0.15 },
@@ -73,6 +75,7 @@
     "ScalingFactor": 1.5,
     "StatToScaleFrom": "ATK",
     "MinLevel": 1,
+    "Cooldown": 4,
     "AggroModifier": 1,
     "Effects": [
       { "EffectId": "stun_short", "ApplyTo": "Target" }
@@ -96,6 +99,7 @@
     "ScalingFactor": 2.1,
     "StatToScaleFrom": "STR",
     "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 0,
     "Effects": [
       { "EffectId": "aim_buff_minor", "ApplyTo": "Caster" }
@@ -119,6 +123,7 @@
     "ScalingFactor": 1.8,
     "StatToScaleFrom": "DEX",
     "MinLevel": 1,
+    "Cooldown": 2,
     "UpgradeOptions": [
       { "Id": "swift_strike_power", "Description": "Increases damage.", "ScalingFactorDelta": 0.25 },
       { "Id": "swift_strike_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 1 },
@@ -138,6 +143,7 @@
     "ScalingFactor": 1.6,
     "StatToScaleFrom": "DEX",
     "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 1,
     "Effects": [
       { "EffectId": "def_debuff_minor", "ApplyTo": "Target" }
@@ -161,6 +167,7 @@
     "ScalingFactor": 1.4,
     "StatToScaleFrom": "DEX",
     "MinLevel": 1,
+    "Cooldown": 4,
     "AggroModifier": 1,
     "Effects": [
       { "EffectId": "stun_short", "ApplyTo": "Target" }
@@ -184,6 +191,7 @@
     "ScalingFactor": 1.7,
     "StatToScaleFrom": "DEX",
     "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 1.5,
     "Effects": [
       { "EffectId": "poison_weak", "ApplyTo": "Target" }
@@ -207,6 +215,7 @@
     "ScalingFactor": 2.0,
     "StatToScaleFrom": "DEX",
     "MinLevel": 1,
+    "Cooldown": 2,
     "UpgradeOptions": [
       { "Id": "hunters_focus_power", "Description": "Increases damage.", "ScalingFactorDelta": 0.3 },
       { "Id": "hunters_focus_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "MaxPurchases": 2 },
@@ -226,6 +235,7 @@
     "ScalingFactor": 1.5,
     "StatToScaleFrom": "ATK",
     "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 0.5,
     "Effects": [
       { "EffectId": "def_buff_minor", "ApplyTo": "Caster" }
@@ -250,6 +260,7 @@
     "AggroModifier": 3,
     "StatToScaleFrom": "ATK",
     "MinLevel": 1,
+    "Cooldown": 2,
     "UpgradeOptions": [
       { "Id": "holy_strike_power", "Description": "Increases damage.", "ScalingFactorDelta": 0.25 },
       { "Id": "holy_strike_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
@@ -269,6 +280,7 @@
     "ScalingFactor": 1.0,
     "StatToScaleFrom": "END",
     "MinLevel": 1,
+    "Cooldown": 2,
     "IsHealing": true,
     "AggroModifier": 1.0,
     "Effects": [
@@ -293,6 +305,7 @@
     "ScalingFactor": 1.6,
     "StatToScaleFrom": "ATK",
     "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 4.0,
     "UpgradeOptions": [
       { "Id": "challenge_power", "Description": "Increases damage.", "ScalingFactorDelta": 0.25 },
@@ -314,6 +327,7 @@
     "AggroModifier": 2,
     "StatToScaleFrom": "ATK",
     "MinLevel": 1,
+    "Cooldown": 2,
     "UpgradeOptions": [
       { "Id": "crusader_strike_power", "Description": "Increases damage.", "ScalingFactorDelta": 0.3 },
       { "Id": "crusader_strike_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "MaxPurchases": 2 },
@@ -333,6 +347,7 @@
     "ScalingFactor": 1.8,
     "StatToScaleFrom": "ATK",
     "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 1,
     "Effects": [
       { "EffectId": "fighter_def_debuff", "ApplyTo": "Target" }
@@ -342,7 +357,7 @@
       { "Id": "heavy_blow_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 2 },
       { "Id": "heavy_blow_mastery", "Description": "Greatly increases damage.", "ScalingFactorDelta": 0.45, "RequiredLevel": 6, "MaxPurchases": 2 },
       { "Id": "heavy_blow_power_2", "Description": "Further increases damage.", "ScalingFactorDelta": 0.35, "RequiredLevel": 11 },
-      { "Id": "heavy_blow_bone_breaker", "Description": "A crushing blow that can stun.", "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "stun_short", "ApplyTo": "Target" } ] }
+      { "Id": "heavy_blow_bone_breaker", "Description": "A crushing blow that can stun. Lengthens the cooldown by 2 turns.", "CooldownDelta": 2, "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "stun_short", "ApplyTo": "Target" } ] }
     ]
   },
   {
@@ -356,6 +371,7 @@
     "ScalingFactor": 1.5,
     "StatToScaleFrom": "STR",
     "MinLevel": 1,
+    "Cooldown": 2,
     "UpgradeOptions": [
       { "Id": "double_strike_power", "Description": "Increases damage.", "ScalingFactorDelta": 0.25 },
       { "Id": "double_strike_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
@@ -375,6 +391,7 @@
     "ScalingFactor": 1.6,
     "StatToScaleFrom": "STR",
     "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 0.5,
     "Effects": [
       { "EffectId": "fighter_str_buff", "ApplyTo": "Caster" }
@@ -398,6 +415,7 @@
     "ScalingFactor": 1.5,
     "StatToScaleFrom": "STR",
     "MinLevel": 1,
+    "Cooldown": 4,
     "AggroModifier": 1,
     "Effects": [
       { "EffectId": "stun_short", "ApplyTo": "Target" }
@@ -421,6 +439,7 @@
     "ScalingFactor": 2.0,
     "StatToScaleFrom": "ATK",
     "MinLevel": 1,
+    "Cooldown": 2,
     "UpgradeOptions": [
       { "Id": "battle_rush_power", "Description": "Increases damage.", "ScalingFactorDelta": 0.3 },
       { "Id": "battle_rush_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "MaxPurchases": 2 },
@@ -440,6 +459,7 @@
     "ScalingFactor": 1.9,
     "StatToScaleFrom": "STR",
     "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 1,
     "Effects": [
       { "EffectId": "barbarian_str_buff", "ApplyTo": "Caster" }
@@ -463,6 +483,7 @@
     "ScalingFactor": 1.1,
     "StatToScaleFrom": "STR",
     "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 1,
     "UpgradeOptions": [
       { "Id": "cleave_power", "Description": "Increases damage.", "ScalingFactorDelta": 0.15 },
@@ -483,6 +504,7 @@
     "ScalingFactor": 1.5,
     "StatToScaleFrom": "STR",
     "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 1,
     "Effects": [
       { "EffectId": "barbarian_str_debuff", "ApplyTo": "Target" },
@@ -507,12 +529,13 @@
     "ScalingFactor": 2.1,
     "StatToScaleFrom": "STR",
     "MinLevel": 1,
+    "Cooldown": 2,
     "UpgradeOptions": [
       { "Id": "reckless_strike_power", "Description": "Increases damage.", "ScalingFactorDelta": 0.3 },
       { "Id": "reckless_strike_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
       { "Id": "reckless_strike_mastery", "Description": "Greatly increases damage.", "ScalingFactorDelta": 0.55, "RequiredLevel": 6, "MaxPurchases": 2 },
       { "Id": "reckless_strike_power_2", "Description": "Further increases damage.", "ScalingFactorDelta": 0.4, "RequiredLevel": 11 },
-      { "Id": "reckless_strike_concussive", "Description": "A reckless blow that can stun.", "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "stun_short", "ApplyTo": "Target" } ] }
+      { "Id": "reckless_strike_concussive", "Description": "A reckless blow that can stun. Lengthens the cooldown by 2 turns.", "CooldownDelta": 2, "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "stun_short", "ApplyTo": "Target" } ] }
     ]
   },
   {
@@ -526,6 +549,7 @@
     "ScalingFactor": 2.2,
     "StatToScaleFrom": "STR",
     "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 1.0,
     "Effects": [
       { "EffectId": "barbarian_fury", "ApplyTo": "Caster" }
@@ -549,6 +573,7 @@
     "ScalingFactor": 1.5,
     "StatToScaleFrom": "MATK",
     "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 1,
     "Effects": [
       { "EffectId": "silence_short", "ApplyTo": "Target" }
@@ -572,6 +597,7 @@
     "ScalingFactor": 4.8,
     "StatToScaleFrom": "SPR",
     "MinLevel": 1,
+    "Cooldown": 2,
     "IsHealing": true,
     "AggroModifier": 1,
     "UpgradeOptions": [
@@ -593,6 +619,7 @@
     "ScalingFactor": 1.2,
     "StatToScaleFrom": "SPR",
     "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 1,
     "Effects": [
       { "EffectId": "def_buff_minor", "ApplyTo": "Target" },
@@ -617,6 +644,7 @@
     "ScalingFactor": 1.3,
     "StatToScaleFrom": "SPR",
     "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 1.0,
     "Effects": [
       { "EffectId": "atk_buff_minor", "ApplyTo": "Target" },
@@ -641,6 +669,7 @@
     "ScalingFactor": 1.8,
     "StatToScaleFrom": "ATK",
     "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 1,
     "Effects": [
       { "EffectId": "def_debuff_minor", "ApplyTo": "Target" },
@@ -665,6 +694,7 @@
     "ScalingFactor": 1.5,
     "StatToScaleFrom": "DEX",
     "MinLevel": 1,
+    "Cooldown": 2,
     "UpgradeOptions": [
       { "Id": "quick_slash_power", "Description": "Increases damage.", "ScalingFactorDelta": 0.25 },
       { "Id": "quick_slash_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 1 },
@@ -684,6 +714,7 @@
     "ScalingFactor": 2.0,
     "StatToScaleFrom": "DEX",
     "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 0.5,
     "Effects": [
       { "EffectId": "rogue_atk_buff", "ApplyTo": "Caster" }
@@ -693,7 +724,7 @@
       { "Id": "backstab_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
       { "Id": "backstab_mastery", "Description": "Greatly increases damage.", "ScalingFactorDelta": 0.5, "RequiredLevel": 6, "MaxPurchases": 2 },
       { "Id": "backstab_power_2", "Description": "Further increases damage.", "ScalingFactorDelta": 0.4, "RequiredLevel": 11 },
-      { "Id": "backstab_ambush", "Description": "A strike from the shadows that can stun.", "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "stun_short", "ApplyTo": "Target" } ] }
+      { "Id": "backstab_ambush", "Description": "A strike from the shadows that can stun. Lengthens the cooldown by 2 turns.", "CooldownDelta": 2, "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "stun_short", "ApplyTo": "Target" } ] }
     ]
   },
   {
@@ -707,6 +738,7 @@
     "ScalingFactor": 1.6,
     "StatToScaleFrom": "DEX",
     "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 0.5,
     "Effects": [
       { "EffectId": "rogue_poison", "ApplyTo": "Target" }
@@ -730,6 +762,7 @@
     "ScalingFactor": 1.7,
     "StatToScaleFrom": "DEX",
     "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 0.5,
     "Effects": [
       { "EffectId": "rogue_dex_buff", "ApplyTo": "Caster" }
@@ -753,6 +786,7 @@
     "ScalingFactor": 1.9,
     "StatToScaleFrom": "DEX",
     "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 0.5,
     "Effects": [
       { "EffectId": "rogue_def_debuff", "ApplyTo": "Target" }
@@ -776,6 +810,7 @@
     "ScalingFactor": 2.2,
     "StatToScaleFrom": "MATK",
     "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 1,
     "Effects": [
       { "EffectId": "poison_weak", "ApplyTo": "Target" }
@@ -799,6 +834,7 @@
     "ScalingFactor": 1.8,
     "StatToScaleFrom": "MATK",
     "MinLevel": 1,
+    "Cooldown": 4,
     "AggroModifier": 1,
     "Effects": [
       { "EffectId": "stun_short", "ApplyTo": "Target" }
@@ -822,6 +858,7 @@
     "ScalingFactor": 1.6,
     "StatToScaleFrom": "MATK",
     "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 1,
     "Effects": [
       { "EffectId": "silence_short", "ApplyTo": "Target" }
@@ -845,6 +882,7 @@
     "ScalingFactor": 1.4,
     "StatToScaleFrom": "MATK",
     "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 1,
     "UpgradeOptions": [
       { "Id": "elemental_wave_power", "Description": "Increases damage.", "ScalingFactorDelta": 0.15 },
@@ -865,6 +903,7 @@
     "ScalingFactor": 1.0,
     "StatToScaleFrom": "SPR",
     "MinLevel": 1,
+    "Cooldown": 2,
     "IsHealing": true,
     "AggroModifier": 1,
     "Effects": [
@@ -889,6 +928,7 @@
     "ScalingFactor": 2.0,
     "StatToScaleFrom": "MATK",
     "MinLevel": 1,
+    "Cooldown": 2,
     "UpgradeOptions": [
       { "Id": "arcane_bolt_power", "Description": "Increases damage.", "ScalingFactorDelta": 0.3 },
       { "Id": "arcane_bolt_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
@@ -908,6 +948,7 @@
     "ScalingFactor": 1.6,
     "StatToScaleFrom": "MATK",
     "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 1,
     "Effects": [
       { "EffectId": "mana_regen_small", "ApplyTo": "Caster" }
@@ -931,6 +972,7 @@
     "ScalingFactor": 1.2,
     "StatToScaleFrom": "MATK",
     "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 1,
     "UpgradeOptions": [
       { "Id": "arcane_blast_power", "Description": "Increases damage.", "ScalingFactorDelta": 0.2 },
@@ -951,6 +993,7 @@
     "ScalingFactor": 1.9,
     "StatToScaleFrom": "MATK",
     "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 1,
     "Effects": [
       { "EffectId": "mdef_debuff_minor", "ApplyTo": "Target" }
@@ -960,7 +1003,7 @@
       { "Id": "void_spike_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "MaxPurchases": 2 },
       { "Id": "void_spike_mastery", "Description": "Greatly increases damage.", "ScalingFactorDelta": 0.5, "RequiredLevel": 6, "MaxPurchases": 2 },
       { "Id": "void_spike_power_2", "Description": "Further increases damage.", "ScalingFactorDelta": 0.4, "RequiredLevel": 11 },
-      { "Id": "void_spike_void_lock", "Description": "The void can lock the target in place, stunning it.", "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "stun_short", "ApplyTo": "Target" } ] }
+      { "Id": "void_spike_void_lock", "Description": "The void can lock the target in place, stunning it. Lengthens the cooldown by 2 turns.", "CooldownDelta": 2, "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "stun_short", "ApplyTo": "Target" } ] }
     ]
   },
   {
@@ -974,6 +1017,7 @@
     "ScalingFactor": 2.2,
     "StatToScaleFrom": "MATK",
     "MinLevel": 1,
+    "Cooldown": 2,
     "UpgradeOptions": [
       { "Id": "arcane_surge_power", "Description": "Increases damage.", "ScalingFactorDelta": 0.35 },
       { "Id": "arcane_surge_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "MaxPurchases": 2 },
@@ -993,6 +1037,7 @@
     "ScalingFactor": 1,
     "StatToScaleFrom": "INT",
     "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 1,
     "Effects": [
       { "EffectId": "poison_weak", "ApplyTo": "Target" }
@@ -1002,7 +1047,7 @@
       { "Id": "thorn_lash_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 2 },
       { "Id": "thorn_lash_mastery", "Description": "Greatly increases damage.", "ScalingFactorDelta": 0.26, "RequiredLevel": 6, "MaxPurchases": 2 },
       { "Id": "thorn_lash_power_2", "Description": "Further increases damage.", "ScalingFactorDelta": 0.2, "RequiredLevel": 11 },
-      { "Id": "thorn_lash_entangle", "Description": "Thorns can entangle the target, stunning it.", "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "stun_short", "ApplyTo": "Target" } ] }
+      { "Id": "thorn_lash_entangle", "Description": "Thorns can entangle the target, stunning it. Lengthens the cooldown by 2 turns.", "CooldownDelta": 2, "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "stun_short", "ApplyTo": "Target" } ] }
     ]
   },
   {
@@ -1016,6 +1061,7 @@
     "ScalingFactor": 1.1,
     "StatToScaleFrom": "MATK",
     "MinLevel": 1,
+    "Cooldown": 2,
     "UpgradeOptions": [
       { "Id": "nature_bolt_power", "Description": "Increases damage.", "ScalingFactorDelta": 0.16 },
       { "Id": "nature_bolt_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
@@ -1035,6 +1081,7 @@
     "ScalingFactor": 1,
     "StatToScaleFrom": "INT",
     "MinLevel": 1,
+    "Cooldown": 2,
     "IsHealing": true,
     "AggroModifier": 1,
     "Effects": [
@@ -1059,6 +1106,7 @@
     "ScalingFactor": 1.5,
     "StatToScaleFrom": "SPR",
     "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 0.5,
     "Effects": [
       { "EffectId": "druid_dex_buff", "ApplyTo": "Target" }
@@ -1082,6 +1130,7 @@
     "ScalingFactor": 0.7,
     "StatToScaleFrom": "INT",
     "MinLevel": 1,
+    "Cooldown": 2,
     "IsHealing": true,
     "AggroModifier": 1.0,
     "Effects": [
@@ -1106,6 +1155,7 @@
     "ScalingFactor": 1.8,
     "StatToScaleFrom": "ATK",
     "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 1.5,
     "Effects": [
       { "EffectId": "atk_debuff_minor", "ApplyTo": "Target" }
@@ -1129,6 +1179,7 @@
     "ScalingFactor": 1.5,
     "StatToScaleFrom": "INT",
     "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 1.0,
     "Effects": [
       { "EffectId": "lifesteal_soul", "ApplyTo": "Caster" }
@@ -1152,6 +1203,7 @@
     "ScalingFactor": 1.2,
     "StatToScaleFrom": "SPR",
     "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 1,
     "Effects": [
       { "EffectId": "mdef_buff_minor", "ApplyTo": "Caster" }
@@ -1175,6 +1227,7 @@
     "ScalingFactor": 1.5,
     "StatToScaleFrom": "ATK",
     "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 1.5,
     "Effects": [
       { "EffectId": "poison_moderate", "ApplyTo": "Target" },
@@ -1200,6 +1253,7 @@
     "StatToScaleFrom": "INT",
     "AggroModifier": 5,
     "MinLevel": 1,
+    "Cooldown": 2,
     "UpgradeOptions": [
       { "Id": "shadow_veil_power", "Description": "Increases damage.", "ScalingFactorDelta": 0.3 },
       { "Id": "shadow_veil_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "MaxPurchases": 2 },
