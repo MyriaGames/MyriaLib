@@ -4,10 +4,21 @@ namespace Myria.Lib.Core.Services
     /// XP and level calculations for job aspects (Skill, Knowledge, Fame).
     /// Levelling cost: XpForLevel(n) = n × XpCostBase (default linear, max level 100).
     /// Cumulative XP to reach level L = XpCostBase × (L-1) × L / 2.
+    /// <para>
+    /// <see cref="MaxLevel"/> is where the curves end (craft quality, fame and skill multipliers);
+    /// the level actually reachable is <see cref="ReachableMaxLevel"/>, held down by the
+    /// <see cref="LevelCap"/> (v0.3) - so raising the cap later unlocks the rest of each curve.
+    /// </para>
     /// </summary>
     public static class JobXpService
     {
         public static int    MaxLevel      { get; set; } = 100;
+
+        /// <summary>The highest level an aspect can reach now: <see cref="MaxLevel"/>, held down by the level cap.</summary>
+        public static int ReachableMaxLevel => Math.Min(MaxLevel, LevelCap.Max);
+
+        /// <summary>XP an aspect may hold: no more than reaching <see cref="ReachableMaxLevel"/> takes.</summary>
+        public static long ClampXp(long totalXp) => Math.Clamp(totalXp, 0, TotalXpToReach(ReachableMaxLevel));
         public static long   XpCostBase    { get; set; } = 1_000;
 
         /// <summary>
@@ -50,7 +61,7 @@ namespace Myria.Lib.Core.Services
 
         /// <summary>XP required to advance from level <paramref name="level"/> to the next.</summary>
         public static long XpForLevel(int level)
-            => level >= MaxLevel ? long.MaxValue : level * XpCostBase;
+            => level >= ReachableMaxLevel ? long.MaxValue : level * XpCostBase;
 
         /// <summary>Cumulative XP required to reach exactly level <paramref name="level"/>.</summary>
         public static long TotalXpToReach(int level)
@@ -64,7 +75,7 @@ namespace Myria.Lib.Core.Services
         public static int GetLevel(long totalXp)
         {
             int level = 1;
-            while (level < MaxLevel && totalXp >= TotalXpToReach(level + 1))
+            while (level < ReachableMaxLevel && totalXp >= TotalXpToReach(level + 1))
                 level++;
             return level;
         }
@@ -77,20 +88,20 @@ namespace Myria.Lib.Core.Services
         public static long XpForCurrentLevel(long totalXp)
         {
             int level = GetLevel(totalXp);
-            return level >= MaxLevel ? 1 : XpForLevel(level);
+            return level >= ReachableMaxLevel ? 1 : XpForLevel(level);
         }
 
         /// <summary>Progress fraction (0.0–1.0) within the current level.</summary>
         public static double GetProgressFraction(long totalXp)
         {
-            if (GetLevel(totalXp) >= MaxLevel) return 1.0;
+            if (GetLevel(totalXp) >= ReachableMaxLevel) return 1.0;
             return (double)XpInCurrentLevel(totalXp) / XpForCurrentLevel(totalXp);
         }
 
         /// <summary>"1,200 / 3,400 XP" progress string, or "MAX" at max level.</summary>
         public static string FormatProgress(long totalXp)
         {
-            if (GetLevel(totalXp) >= MaxLevel) return "MAX";
+            if (GetLevel(totalXp) >= ReachableMaxLevel) return "MAX";
             return $"{XpInCurrentLevel(totalXp):N0} / {XpForCurrentLevel(totalXp):N0} XP";
         }
 

@@ -108,6 +108,17 @@ namespace Myria.Lib.Core.Entities
         /// overshot (a Rogue did 70% of a group's damage). 1.5 puts the Hunter level with the Archer.</summary>
         public int DexterityAttack      => (int)(TotalDEX * DexSkillMultiplier) + GetBonusFromGear(g => g.Bonuses.ATK)  + GetEffectStatBonus("ATK");
 
+        /// <summary>
+        /// What SPR-scaled skills (heals, wards, Wind Gust) scale from (v0.3): SPR plus a share of the
+        /// MATK from gear and buffs (<see cref="SpiritGearShare"/> per point). Raw SPR left healers'
+        /// gear out of their heals once gear got strong; without MATK gear it's plain SPR.
+        /// </summary>
+        public int SpiritPower => TotalSPR + (int)((GetBonusFromGear(g => g.Bonuses.MATK) + GetEffectStatBonus("MATK")) * SpiritGearShare);
+
+        /// <summary>SPR per point of gear/buff MATK in <see cref="SpiritPower"/> (tuned by simulation;
+        /// 1/3 - the stat-to-combat-value rate - let a well-geared Cleric heal through any dungeon alone).</summary>
+        public static float SpiritGearShare { get; set; } = 1f / 3f;
+
         /// <summary>DEX per point of <see cref="DexterityAttack"/> (tuned by simulation).</summary>
         public static float DexSkillMultiplier { get; set; } = 1.5f;
         public int TotalAim             => TotalDEX + GetBonusFromGear(g => g.Bonuses.Aim)                   + GetEffectStatBonus("AIM");

@@ -140,20 +140,26 @@ namespace Myria.Lib.Core.Entities.Characters
             CurrentMana = MaxMana;
             ExpForNextLvl = (long)(Math.Pow(Level, 2)) * 50;
         }
+        /// <summary>Whether this character is at the <see cref="Myria.Lib.Core.Services.LevelCap"/> and earns no more XP.</summary>
+        [System.Text.Json.Serialization.JsonIgnore]
+        public bool IsAtLevelCap => Level >= Myria.Lib.Core.Services.LevelCap.Max;
+
         public void GainXp(long amount)
         {
             if (amount <= 0) return;
+            if (IsAtLevelCap) { Experience = 0; return; }   // v0.3: XP at the level cap is not kept
 
             Experience += amount;
 
             // Level-up loop in case you gain a lot at once
-            while (Experience >= ExpForNextLvl)
+            while (!IsAtLevelCap && Experience >= ExpForNextLvl)
             {
                 int old = Level;
                 Experience -= ExpForNextLvl;
                 LevelUp(); // your existing method (or implement it)
                 LeveledUp?.Invoke(this, new LevelUpEventArgs(old, Level));
             }
+            if (IsAtLevelCap) Experience = 0;
 
             XpGained?.Invoke(this, new XpGainedEventArgs(
                 amount,

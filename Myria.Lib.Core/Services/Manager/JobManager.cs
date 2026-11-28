@@ -62,7 +62,7 @@ namespace Myria.Lib.Core.Services.Manager
             if (character.ActiveJobId == jobId)
                 amount += (long)(amount * ActiveJobBonusFraction);
             var entry = GetOrAdd(character, jobId);
-            entry.SkillXp += amount;
+            entry.SkillXp = JobXpService.ClampXp(entry.SkillXp + amount);
             entry.LastSkillUsedDay = DayCycleManager.GameDay; // J12: mark skill as used today
         }
 
@@ -70,7 +70,8 @@ namespace Myria.Lib.Core.Services.Manager
         public static void GrantKnowledgeXp(Character character, string jobId, long amount)
         {
             if (amount <= 0) return;
-            GetOrAdd(character, jobId).KnowledgeXp += amount;
+            var entry = GetOrAdd(character, jobId);
+            entry.KnowledgeXp = JobXpService.ClampXp(entry.KnowledgeXp + amount);
         }
 
         /// <summary>
@@ -80,7 +81,8 @@ namespace Myria.Lib.Core.Services.Manager
         public static void GrantFameXp(Character character, string jobId, long amount)
         {
             if (amount <= 0 || character.ActiveJobId != jobId) return;
-            GetOrAdd(character, jobId).FameXp += amount;
+            var entry = GetOrAdd(character, jobId);
+            entry.FameXp = JobXpService.ClampXp(entry.FameXp + amount);
         }
 
         // ── Active job ───────────────────────────────────────────────────────────
@@ -190,7 +192,7 @@ namespace Myria.Lib.Core.Services.Manager
                 // J11: Passive daily Fame tick — active job only, once per game day
                 if (isActive && job.LastFameTickDay < gameDay)
                 {
-                    job.FameXp += FameTickPerDay;
+                    job.FameXp = JobXpService.ClampXp(job.FameXp + FameTickPerDay);
                     job.LastFameTickDay = gameDay;
                 }
 

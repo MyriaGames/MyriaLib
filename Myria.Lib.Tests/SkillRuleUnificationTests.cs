@@ -1,6 +1,7 @@
 using Myria.Lib.Core.Entities;
 using Myria.Lib.Core.Entities.Characters;
 using Myria.Lib.Core.Entities.Effects;
+using Myria.Lib.Core.Entities.Items;
 using Myria.Lib.Core.Entities.Monsters;
 using Myria.Lib.Core.Entities.Skills;
 using Myria.Lib.Core.Services.Builder;
@@ -67,6 +68,24 @@ public class SkillRuleUnificationTests
         var entry = Assert.Single(enc.Log, e => e.Key == "pg.fight.effect.lifesteal");
         Assert.Equal(Math.Max(1, (int)(total * effect.Magnitude)), (int)entry.Args[1]);
         Assert.All(monsters, m => Assert.True(m.CurrentHealth < m.MaxHealth));   // all three were hit
+    }
+
+    /// <summary>v0.3 gear rework: SPR-scaled skills (heals, wards) also scale with MATK from gear, at
+    /// <see cref="CombatEntity.SpiritGearShare"/> per point, so a healer's gear matters.</summary>
+    [Fact]
+    public void SprSkills_ScaleWithGearMatk()
+    {
+        var ch = TestHelpers.CreateCharacter(level: 10);
+        var heal = new Skill { Id = "heal_test", Name = "Heal", Description = "", IsHealing = true,
+            Target = SkillTarget.Self, ScalingFactor = 2f, StatToScaleFrom = "SPR" };
+        int bare = CombatSystem.SkillHeal(ch, heal);
+        Assert.Equal(ch.TotalSPR, ch.SpiritPower);
+
+        var staff = (EquipmentItem)ItemFactory.CreateItem("oaken_staff")!;
+        ch.WeaponSlot = staff;
+
+        Assert.Equal(ch.TotalSPR + (int)(staff.Bonuses.MATK * CombatEntity.SpiritGearShare), ch.SpiritPower);
+        Assert.True(CombatSystem.SkillHeal(ch, heal) > bare);
     }
 
     [Fact]

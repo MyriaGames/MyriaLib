@@ -44,10 +44,10 @@
       "Druid",
       "SoulsKnight"
     ],
-    "BaseBonusMATK": 160,
-    "BaseBonusMDEF": 65,
-    "BaseBonusSPR": 18,
-    "BaseBonusINT": 10,
+    "BaseBonusMATK": 256,
+    "BaseBonusMDEF": 104,
+    "BaseBonusSPR": 36,
+    "BaseBonusINT": 20,
     "MaxStackSize": 1,
     "Rarity": "Legendary"
   },
@@ -60,8 +60,8 @@
     "AllowedClasses": [
       "Rogue"
     ],
-    "BaseBonusATK": 3,
-    "BaseBonusDEX": 5,
+    "BaseBonusATK": 24,
+    "BaseBonusDEX": 10,
     "BuyPrice": 50,
     "Type": "equipment",
     "Rarity": "Common"
@@ -70,6 +70,9 @@
     "Id": "rogue_cloak",
     "Name": "item.rogue_cloak",
     "SlotType": 1,
+    "BaseBonusDEF": 14,
+    "BaseBonusMDEF": 5,
+    "BaseBonusHP": 60,
     "MaxStackSize": 1,
     "UpgradeCategory": "leathersmith",
     "AllowedClasses": [
@@ -103,7 +106,7 @@
     "MaxStackSize": 1,
     "SlotType": 0,
     "BuyPrice": 300,
-    "BaseBonusATK": 15,
+    "BaseBonusATK": 64,
     "BaseBonusAim": 7,
     "UpgradeCategory": "blacksmith",
     "AllowedClasses": [
@@ -121,8 +124,10 @@
       "Knight",
       "Fighter"
     ],
+    "BaseBonusMDEF": 8,
+    "BaseBonusHP": 90,
     "MaxStackSize": 1,
-    "BaseBonusDEF": 5,
+    "BaseBonusDEF": 20,
     "BuyPrice": 45,
     "Type": "equipment",
     "UpgradeCategory": "blacksmith",
@@ -137,7 +142,7 @@
       "Fighter"
     ],
     "MaxStackSize": 1,
-    "BaseBonusHP": 20,
+    "BaseBonusHP": 100,
     "BuyPrice": 55,
     "Type": "equipment",
     "UpgradeCategory": "artificer",
@@ -150,9 +155,11 @@
     "AllowedClasses": [
       "Barbarian"
     ],
+    "BaseBonusMDEF": 8,
+    "BaseBonusHP": 90,
     "MaxStackSize": 1,
-    "BaseBonusDEF": 2,
-    "BaseBonusEND": 1,
+    "BaseBonusDEF": 20,
+    "BaseBonusEND": 2,
     "BuyPrice": 40,
     "Type": "equipment",
     "UpgradeCategory": "leathersmith",
@@ -166,7 +173,7 @@
       "Barbarian"
     ],
     "MaxStackSize": 1,
-    "BaseBonusSTR": 2,
+    "BaseBonusSTR": 4,
     "BuyPrice": 65,
     "Type": "equipment",
     "UpgradeCategory": "artificer",
@@ -181,7 +188,7 @@
     "MaxStackSize": 1,
     "SlotType": 0,
     "BuyPrice": 280,
-    "BaseBonusATK": 10,
+    "BaseBonusATK": 48,
     "BaseBonusAim": 12,
     "UpgradeCategory": "leathersmith",
     "AllowedClasses": [
@@ -192,13 +199,16 @@
   {
     "Id": "archer_garb",
     "Name": "item.archer_garb",
+    "BaseBonusDEF": 17,
+    "BaseBonusMDEF": 6,
+    "BaseBonusHP": 80,
     "MaxStackSize": 1,
     "SlotType": 1,
     "AllowedClasses": [
       "Archer"
     ],
     "BaseBonusEvasion": 3,
-    "BaseBonusDEX": 2,
+    "BaseBonusDEX": 4,
     "BuyPrice": 45,
     "Type": "equipment",
     "UpgradeCategory": "leathersmith",
@@ -226,8 +236,8 @@
     "AllowedClasses": [
       "Hunter"
     ],
-    "BaseBonusATK": 4,
-    "BaseBonusDEX": 5,
+    "BaseBonusATK": 24,
+    "BaseBonusDEX": 10,
     "BuyPrice": 55,
     "Type": "equipment",
     "UpgradeCategory": "leathersmith",
@@ -236,6 +246,9 @@
   {
     "Id": "hunter_coat",
     "Name": "item.hunter_coat",
+    "BaseBonusDEF": 21,
+    "BaseBonusMDEF": 8,
+    "BaseBonusHP": 100,
     "MaxStackSize": 1,
     "SlotType": 1,
     "AllowedClasses": [
@@ -256,8 +269,8 @@
     "AllowedClasses": [
       "Fighter"
     ],
-    "BaseBonusATK": 10,
-    "BaseBonusSTR": 3,
+    "BaseBonusATK": 40,
+    "BaseBonusSTR": 6,
     "BuyPrice": 55,
     "Type": "equipment",
     "UpgradeCategory": "blacksmith",
@@ -266,14 +279,16 @@
   {
     "Id": "padded_armor",
     "Name": "item.padded_armor",
+    "BaseBonusMDEF": 10,
+    "BaseBonusHP": 120,
     "MaxStackSize": 1,
     "SlotType": 1,
     "AllowedClasses": [
       "Fighter"
     ],
     "UpgradeCategory": "leathersmith",
-    "BaseBonusDEF": 10,
-    "BaseBonusEND": 3,
+    "BaseBonusDEF": 25,
+    "BaseBonusEND": 6,
     "BuyPrice": 50,
     "Type": "equipment",
     "Rarity": "Common"
@@ -286,8 +301,8 @@
     "AllowedClasses": [
       "Fighter"
     ],
-    "BaseBonusHP": 7,
-    "BaseBonusMP": 5,
+    "BaseBonusHP": 35,
+    "BaseBonusMP": 15,
     "BuyPrice": 60,
     "Type": "equipment",
     "UpgradeCategory": "artificer",
@@ -299,7 +314,7 @@
     "MaxStackSize": 1,
     "SlotType": 0,
     "AllowedClasses": [],
-    "BaseBonusATK": 3,
+    "BaseBonusATK": 24,
     "BaseBonusAim": 2,
     "BuyPrice": 55,
     "Type": "equipment",
@@ -310,13 +325,16 @@
     "UpgradeCategory": "tailor",
     "Id": "prayer_robes",
     "Name": "item.prayer_robes",
+    "BaseBonusMDEF": 27,
+    "BaseBonusHP": 150,
+    "BaseBonusMP": 40,
     "MaxStackSize": 1,
     "SlotType": 1,
     "AllowedClasses": [
       "Cleric"
     ],
-    "BaseBonusDEF": 6,
-    "BaseBonusSPR": 3,
+    "BaseBonusDEF": 20,
+    "BaseBonusSPR": 6,
     "BuyPrice": 45,
     "Type": "equipment",
     "Rarity": "Common"
@@ -329,8 +347,8 @@
     "AllowedClasses": [
       "Cleric"
     ],
-    "BaseBonusHP": 10,
-    "BaseBonusMP": 20,
+    "BaseBonusHP": 50,
+    "BaseBonusMP": 60,
     "BuyPrice": 60,
     "Type": "equipment",
     "UpgradeCategory": "artificer",
@@ -363,7 +381,7 @@
       "ArcanMage",
       "ElementalMage"
     ],
-    "BaseBonusMATK": 20,
+    "BaseBonusMATK": 71,
     "BaseBonusAim": 5
   },
   {
@@ -372,6 +390,9 @@
     "Description": "item.storm_robes.desc",
     "Type": "equipment",
     "Rarity": "Common",
+    "BaseBonusDEF": 37,
+    "BaseBonusHP": 300,
+    "BaseBonusMP": 80,
     "MaxStackSize": 1,
     "SlotType": 1,
     "UpgradeCategory": "tailor",
@@ -380,8 +401,8 @@
       "ElementalMage",
       "Druid"
     ],
-    "BaseBonusMATK": 10,
-    "BaseBonusMDEF": 15,
+    "BaseBonusMATK": 20,
+    "BaseBonusMDEF": 49,
     "BaseBonusEvasion": 8
   },
   {
@@ -392,8 +413,8 @@
     "AllowedClasses": [
       "Druid"
     ],
-    "BaseBonusMATK": 4,
-    "BaseBonusSPR": 5,
+    "BaseBonusMATK": 29,
+    "BaseBonusSPR": 10,
     "BuyPrice": 50,
     "Type": "equipment",
     "Rarity": "Common"
@@ -401,14 +422,17 @@
   {
     "Id": "nature_robe",
     "Name": "item.nature_robe",
+    "BaseBonusDEF": 13,
+    "BaseBonusHP": 90,
+    "BaseBonusMP": 24,
     "MaxStackSize": 1,
     "SlotType": 1,
     "AllowedClasses": [
       "Druid"
     ],
-    "BaseBonusMDEF": 3,
-    "BaseBonusEND": 1,
-    "BaseBonusSPR": 2,
+    "BaseBonusMDEF": 18,
+    "BaseBonusEND": 2,
+    "BaseBonusSPR": 4,
     "BuyPrice": 45,
     "Type": "equipment",
     "UpgradeCategory": "tailor",
@@ -422,7 +446,7 @@
     "AllowedClasses": [
       "Druid"
     ],
-    "BaseBonusHP": 15,
+    "BaseBonusHP": 75,
     "BuyPrice": 55,
     "Type": "equipment",
     "UpgradeCategory": "artificer",
@@ -445,9 +469,9 @@
       "Cleric",
       "RunicMage"
     ],
-    "BaseBonusMATK": 5,
-    "BaseBonusINT": 2,
-    "BaseBonusSPR": 1
+    "BaseBonusMATK": 15,
+    "BaseBonusINT": 4,
+    "BaseBonusSPR": 2
   },
   {
     "Id": "mage_robe",
@@ -457,9 +481,12 @@
       "ArcanMage",
       "ElementalMage"
     ],
+    "BaseBonusDEF": 16,
+    "BaseBonusHP": 120,
+    "BaseBonusMP": 32,
     "MaxStackSize": 1,
-    "BaseBonusMDEF": 3,
-    "BaseBonusSPR": 1,
+    "BaseBonusMDEF": 22,
+    "BaseBonusSPR": 2,
     "BuyPrice": 40,
     "Type": "equipment",
     "UpgradeCategory": "tailor",
@@ -475,7 +502,7 @@
       "SoulsKnight"
     ],
     "MaxStackSize": 1,
-    "BaseBonusMP": 25,
+    "BaseBonusMP": 75,
     "Type": "equipment",
     "UpgradeCategory": "artificer",
     "Rarity": "Common",
@@ -489,8 +516,8 @@
     "AllowedClasses": [
       "SoulsKnight"
     ],
-    "BaseBonusATK": 3,
-    "BaseBonusMATK": 3,
+    "BaseBonusATK": 16,
+    "BaseBonusMATK": 15,
     "BuyPrice": 60,
     "Type": "equipment",
     "UpgradeCategory": "blacksmith",
@@ -499,13 +526,14 @@
   {
     "Id": "bone_plate",
     "Name": "item.bone_plate",
+    "BaseBonusHP": 90,
     "MaxStackSize": 1,
     "SlotType": 1,
     "AllowedClasses": [
       "SoulsKnight"
     ],
-    "BaseBonusDEF": 4,
-    "BaseBonusMDEF": 4,
+    "BaseBonusDEF": 20,
+    "BaseBonusMDEF": 8,
     "BuyPrice": 60,
     "Type": "equipment",
     "UpgradeCategory": "blacksmith",
@@ -520,7 +548,7 @@
       "SoulsKnight"
     ],
     "BaseBonusMana": 25,
-    "BaseBonusINT": 1,
+    "BaseBonusINT": 2,
     "BuyPrice": 65,
     "Type": "equipment",
     "UpgradeCategory": "artificer",
@@ -631,7 +659,7 @@
     "Type": "equipment",
     "SlotType": 0,
     "BuyPrice": 350,
-    "BaseBonusATK": 22,
+    "BaseBonusATK": 72,
     "BaseBonusAim": 5,
     "UpgradeCategory": "blacksmith",
     "AllowedClasses": [
@@ -650,8 +678,8 @@
     "Type": "equipment",
     "SlotType": 1,
     "BuyPrice": 420,
-    "BaseBonusDEF": 18,
-    "BaseBonusHP": 30,
+    "BaseBonusDEF": 45,
+    "BaseBonusHP": 240,
     "UpgradeCategory": "blacksmith",
     "AllowedClasses": [
       "Knight",
@@ -659,6 +687,7 @@
       "Barbarian",
       "SoulsKnight"
     ],
+    "BaseBonusMDEF": 18,
     "MaxStackSize": 1,
     "Rarity": "Common"
   },
@@ -681,7 +710,7 @@
     "Type": "equipment",
     "SlotType": 0,
     "BuyPrice": 100,
-    "BaseBonusATK": 24,
+    "BaseBonusATK": 56,
     "BaseBonusAim": 3,
     "BaseBonusCrit": 5,
     "ToolType": "Tree",
@@ -743,7 +772,7 @@
     "Type": "equipment",
     "SlotType": 1,
     "BuyPrice": 220,
-    "BaseBonusDEF": 12,
+    "BaseBonusDEF": 28,
     "BaseBonusEvasion": 3,
     "UpgradeCategory": "leathersmith",
     "AllowedClasses": [
@@ -751,6 +780,8 @@
       "Archer",
       "Hunter"
     ],
+    "BaseBonusMDEF": 11,
+    "BaseBonusHP": 140,
     "MaxStackSize": 1,
     "Rarity": "Common"
   },
@@ -770,9 +801,9 @@
     "Type": "equipment",
     "SlotType": 1,
     "BuyPrice": 180,
-    "BaseBonusDEF": 4,
-    "BaseBonusMDEF": 8,
-    "BaseBonusMP": 20,
+    "BaseBonusDEF": 27,
+    "BaseBonusMDEF": 36,
+    "BaseBonusMP": 56,
     "UpgradeCategory": "tailor",
     "AllowedClasses": [
       "Cleric",
@@ -781,6 +812,7 @@
       "Druid",
       "RunicMage"
     ],
+    "BaseBonusHP": 210,
     "MaxStackSize": 1,
     "Rarity": "Common"
   },
@@ -791,8 +823,8 @@
     "Type": "equipment",
     "SlotType": 2,
     "BuyPrice": 300,
-    "BaseBonusHP": 25,
-    "BaseBonusMP": 15,
+    "BaseBonusHP": 125,
+    "BaseBonusMP": 45,
     "UpgradeCategory": "artificer",
     "AllowedClasses": [
       "Knight",
@@ -814,9 +846,9 @@
     "Type": "equipment",
     "SlotType": 0,
     "BuyPrice": 480,
-    "BaseBonusMATK": 18,
-    "BaseBonusINT": 5,
-    "BaseBonusSPR": 3,
+    "BaseBonusMATK": 71,
+    "BaseBonusINT": 10,
+    "BaseBonusSPR": 6,
     "AllowedClasses": [
       "ArcanMage"
     ],
@@ -839,9 +871,9 @@
       "Fighter",
       "SoulsKnight"
     ],
-    "BaseBonusATK": 42,
+    "BaseBonusATK": 136,
     "BaseBonusAim": 10,
-    "BaseBonusSTR": 4
+    "BaseBonusSTR": 8
   },
   {
     "Id": "vanguard_mail",
@@ -859,10 +891,10 @@
       "Fighter",
       "SoulsKnight"
     ],
-    "BaseBonusDEF": 32,
-    "BaseBonusMDEF": 12,
-    "BaseBonusHP": 70,
-    "BaseBonusEND": 4
+    "BaseBonusDEF": 90,
+    "BaseBonusMDEF": 36,
+    "BaseBonusHP": 510,
+    "BaseBonusEND": 8
   },
   {
     "Id": "swiftsteel_edge",
@@ -879,8 +911,8 @@
       "Archer",
       "Hunter"
     ],
-    "BaseBonusATK": 34,
-    "BaseBonusDEX": 7,
+    "BaseBonusATK": 102,
+    "BaseBonusDEX": 14,
     "BaseBonusAim": 18,
     "BaseBonusCrit": 5
   },
@@ -890,6 +922,7 @@
     "Description": "item.stalkers_leather.desc",
     "Type": "equipment",
     "Rarity": "Uncommon",
+    "BaseBonusMDEF": 26,
     "MaxStackSize": 1,
     "SlotType": 1,
     "BuyPrice": 1400,
@@ -900,10 +933,10 @@
       "Hunter",
       "Druid"
     ],
-    "BaseBonusDEF": 24,
+    "BaseBonusDEF": 63,
     "BaseBonusEvasion": 12,
-    "BaseBonusHP": 45,
-    "BaseBonusDEX": 5
+    "BaseBonusHP": 340,
+    "BaseBonusDEX": 10
   },
   {
     "Id": "runed_staff",
@@ -922,10 +955,10 @@
       "Druid",
       "RunicMage"
     ],
-    "BaseBonusMATK": 42,
+    "BaseBonusMATK": 127,
     "BaseBonusAim": 10,
-    "BaseBonusINT": 5,
-    "BaseBonusSPR": 4
+    "BaseBonusINT": 10,
+    "BaseBonusSPR": 8
   },
   {
     "Id": "sage_robes",
@@ -933,6 +966,8 @@
     "Description": "item.sage_robes.desc",
     "Type": "equipment",
     "Rarity": "Uncommon",
+    "BaseBonusDEF": 65,
+    "BaseBonusHP": 540,
     "MaxStackSize": 1,
     "SlotType": 1,
     "BuyPrice": 1550,
@@ -944,10 +979,10 @@
       "Druid",
       "RunicMage"
     ],
-    "BaseBonusMDEF": 30,
-    "BaseBonusMATK": 14,
-    "BaseBonusMP": 70,
-    "BaseBonusSPR": 5
+    "BaseBonusMDEF": 85,
+    "BaseBonusMATK": 36,
+    "BaseBonusMP": 144,
+    "BaseBonusSPR": 10
   },
   {
     "Id": "champions_seal",
@@ -967,11 +1002,11 @@
       "Archer",
       "Hunter"
     ],
-    "BaseBonusHP": 55,
-    "BaseBonusATK": 10,
-    "BaseBonusDEF": 8,
-    "BaseBonusSTR": 3,
-    "BaseBonusDEX": 3
+    "BaseBonusHP": 275,
+    "BaseBonusATK": 30,
+    "BaseBonusDEF": 24,
+    "BaseBonusSTR": 6,
+    "BaseBonusDEX": 6
   },
   {
     "Id": "focus_crystal",
@@ -991,11 +1026,11 @@
       "SoulsKnight",
       "RunicMage"
     ],
-    "BaseBonusMP": 60,
-    "BaseBonusMATK": 16,
-    "BaseBonusMDEF": 10,
-    "BaseBonusINT": 3,
-    "BaseBonusSPR": 4
+    "BaseBonusMP": 180,
+    "BaseBonusMATK": 48,
+    "BaseBonusMDEF": 30,
+    "BaseBonusINT": 6,
+    "BaseBonusSPR": 8
   },
   {
     "Id": "runic_focus",
@@ -1005,8 +1040,8 @@
     "AllowedClasses": [
       "RunicMage"
     ],
-    "BaseBonusMATK": 4,
-    "BaseBonusSPR": 4,
+    "BaseBonusMATK": 29,
+    "BaseBonusSPR": 8,
     "BuyPrice": 50,
     "Type": "equipment",
     "UpgradeCategory": "blacksmith",
@@ -1015,13 +1050,16 @@
   {
     "Id": "runic_vestment",
     "Name": "item.runic_vestment",
+    "BaseBonusMDEF": 18,
+    "BaseBonusHP": 90,
+    "BaseBonusMP": 24,
     "MaxStackSize": 1,
     "SlotType": 1,
     "AllowedClasses": [
       "RunicMage"
     ],
-    "BaseBonusDEF": 4,
-    "BaseBonusSPR": 4,
+    "BaseBonusDEF": 13,
+    "BaseBonusSPR": 8,
     "BuyPrice": 45,
     "Type": "equipment",
     "UpgradeCategory": "tailor",
@@ -1035,8 +1073,8 @@
     "AllowedClasses": [
       "RunicMage"
     ],
-    "BaseBonusHP": 8,
-    "BaseBonusMP": 20,
+    "BaseBonusHP": 40,
+    "BaseBonusMP": 60,
     "BuyPrice": 55,
     "Type": "equipment",
     "UpgradeCategory": "artificer",
@@ -1064,11 +1102,11 @@
       "Druid",
       "RunicMage"
     ],
-    "BaseBonusHP": 119,
-    "BaseBonusATK": 17,
-    "BaseBonusMATK": 17,
-    "BaseBonusDEF": 14,
-    "BaseBonusMDEF": 14,
+    "BaseBonusHP": 595,
+    "BaseBonusATK": 51,
+    "BaseBonusMATK": 51,
+    "BaseBonusDEF": 42,
+    "BaseBonusMDEF": 42,
     "MaxStackSize": 1,
     "Rarity": "Epic"
   },
@@ -1083,8 +1121,8 @@
     "AllowedClasses": [
       "Rogue"
     ],
-    "BaseBonusATK": 58,
-    "BaseBonusDEX": 12,
+    "BaseBonusATK": 126,
+    "BaseBonusDEX": 24,
     "BaseBonusAim": 31,
     "BaseBonusCrit": 9,
     "MaxStackSize": 1,
@@ -1104,10 +1142,10 @@
       "Fighter",
       "SoulsKnight"
     ],
-    "BaseBonusDEF": 45,
-    "BaseBonusMDEF": 18,
-    "BaseBonusHP": 110,
-    "BaseBonusEND": 6,
+    "BaseBonusDEF": 140,
+    "BaseBonusMDEF": 56,
+    "BaseBonusHP": 810,
+    "BaseBonusEND": 12,
     "MaxStackSize": 1,
     "Rarity": "Rare"
   },
@@ -1126,10 +1164,10 @@
       "Druid",
       "RunicMage"
     ],
-    "BaseBonusMATK": 80,
-    "BaseBonusINT": 8,
-    "BaseBonusSPR": 10,
-    "BaseBonusMP": 90,
+    "BaseBonusMATK": 218,
+    "BaseBonusINT": 16,
+    "BaseBonusSPR": 20,
+    "BaseBonusMP": 270,
     "MaxStackSize": 1,
     "Rarity": "Epic"
   },
@@ -1145,9 +1183,9 @@
       "Archer",
       "Hunter"
     ],
-    "BaseBonusATK": 78,
+    "BaseBonusATK": 186,
     "BaseBonusAim": 30,
-    "BaseBonusDEX": 10,
+    "BaseBonusDEX": 20,
     "BaseBonusCrit": 8,
     "MaxStackSize": 1,
     "Rarity": "Epic"
@@ -1166,10 +1204,10 @@
       "Fighter",
       "SoulsKnight"
     ],
-    "BaseBonusDEF": 70,
-    "BaseBonusMDEF": 35,
-    "BaseBonusHP": 180,
-    "BaseBonusEND": 8,
+    "BaseBonusDEF": 185,
+    "BaseBonusMDEF": 74,
+    "BaseBonusHP": 1080,
+    "BaseBonusEND": 16,
     "MaxStackSize": 1,
     "Rarity": "Epic"
   },
@@ -1187,8 +1225,8 @@
       "Fighter",
       "SoulsKnight"
     ],
-    "BaseBonusATK": 115,
-    "BaseBonusSTR": 12,
+    "BaseBonusATK": 328,
+    "BaseBonusSTR": 24,
     "BaseBonusAim": 14,
     "BaseBonusCrit": 6,
     "MaxStackSize": 1,
@@ -1209,11 +1247,11 @@
       "Druid",
       "RunicMage"
     ],
-    "BaseBonusMATK": 60,
-    "BaseBonusMP": 120,
-    "BaseBonusINT": 8,
-    "BaseBonusSPR": 8,
-    "BaseBonusMDEF": 25,
+    "BaseBonusMATK": 180,
+    "BaseBonusMP": 360,
+    "BaseBonusINT": 16,
+    "BaseBonusSPR": 16,
+    "BaseBonusMDEF": 75,
     "MaxStackSize": 1,
     "Rarity": "Epic"
   },
@@ -1234,10 +1272,10 @@
       "Archer",
       "Hunter"
     ],
-    "BaseBonusHP": 220,
-    "BaseBonusDEF": 40,
-    "BaseBonusMDEF": 40,
-    "BaseBonusEND": 10,
+    "BaseBonusHP": 1100,
+    "BaseBonusDEF": 120,
+    "BaseBonusMDEF": 120,
+    "BaseBonusEND": 20,
     "MaxStackSize": 1,
     "Rarity": "Epic"
   },
@@ -1256,10 +1294,12 @@
       "Druid",
       "RunicMage"
     ],
-    "BaseBonusMDEF": 90,
-    "BaseBonusMATK": 60,
-    "BaseBonusMP": 200,
-    "BaseBonusSPR": 14,
+    "BaseBonusMDEF": 229,
+    "BaseBonusMATK": 100,
+    "BaseBonusMP": 400,
+    "BaseBonusSPR": 28,
+    "BaseBonusDEF": 177,
+    "BaseBonusHP": 1500,
     "MaxStackSize": 1,
     "Rarity": "Legendary"
   },
@@ -1422,9 +1462,9 @@
       "Fighter",
       "SoulsKnight"
     ],
-    "BaseBonusATK": 58,
+    "BaseBonusATK": 184,
     "BaseBonusAim": 12,
-    "BaseBonusSTR": 6,
+    "BaseBonusSTR": 12,
     "MaxStackSize": 1,
     "Rarity": "Rare"
   },
@@ -1442,10 +1482,10 @@
       "Fighter",
       "SoulsKnight"
     ],
-    "BaseBonusDEF": 52,
-    "BaseBonusMDEF": 20,
-    "BaseBonusHP": 120,
-    "BaseBonusEND": 6,
+    "BaseBonusDEF": 125,
+    "BaseBonusMDEF": 50,
+    "BaseBonusHP": 720,
+    "BaseBonusEND": 12,
     "MaxStackSize": 1,
     "Rarity": "Rare"
   },
@@ -1461,9 +1501,9 @@
       "Archer",
       "Hunter"
     ],
-    "BaseBonusATK": 56,
+    "BaseBonusATK": 138,
     "BaseBonusAim": 24,
-    "BaseBonusDEX": 6,
+    "BaseBonusDEX": 12,
     "MaxStackSize": 1,
     "Rarity": "Rare"
   },
@@ -1482,10 +1522,12 @@
       "Druid",
       "RunicMage"
     ],
-    "BaseBonusMDEF": 40,
-    "BaseBonusMATK": 20,
-    "BaseBonusMP": 100,
-    "BaseBonusSPR": 6,
+    "BaseBonusMDEF": 103,
+    "BaseBonusMATK": 44,
+    "BaseBonusMP": 176,
+    "BaseBonusSPR": 12,
+    "BaseBonusDEF": 79,
+    "BaseBonusHP": 660,
     "MaxStackSize": 1,
     "Rarity": "Rare"
   },
@@ -1511,11 +1553,11 @@
       "Druid",
       "RunicMage"
     ],
-    "BaseBonusHP": 70,
-    "BaseBonusATK": 10,
-    "BaseBonusMATK": 10,
-    "BaseBonusDEF": 8,
-    "BaseBonusMDEF": 8,
+    "BaseBonusHP": 350,
+    "BaseBonusATK": 30,
+    "BaseBonusMATK": 30,
+    "BaseBonusDEF": 24,
+    "BaseBonusMDEF": 24,
     "MaxStackSize": 1,
     "Rarity": "Rare"
   },
@@ -1533,9 +1575,9 @@
       "Fighter",
       "SoulsKnight"
     ],
-    "BaseBonusATK": 68,
+    "BaseBonusATK": 128,
     "BaseBonusAim": 14,
-    "BaseBonusSTR": 7,
+    "BaseBonusSTR": 14,
     "MaxStackSize": 1,
     "Rarity": "Rare"
   },
@@ -1551,9 +1593,9 @@
       "Archer",
       "Hunter"
     ],
-    "BaseBonusATK": 66,
+    "BaseBonusATK": 96,
     "BaseBonusAim": 28,
-    "BaseBonusDEX": 7,
+    "BaseBonusDEX": 14,
     "MaxStackSize": 1,
     "Rarity": "Rare"
   },
@@ -1568,8 +1610,8 @@
     "AllowedClasses": [
       "Rogue"
     ],
-    "BaseBonusATK": 40,
-    "BaseBonusDEX": 8,
+    "BaseBonusATK": 96,
+    "BaseBonusDEX": 16,
     "BaseBonusAim": 21,
     "BaseBonusCrit": 6,
     "MaxStackSize": 1,
@@ -1590,10 +1632,10 @@
       "Druid",
       "RunicMage"
     ],
-    "BaseBonusMATK": 49,
+    "BaseBonusMATK": 113,
     "BaseBonusAim": 12,
-    "BaseBonusINT": 6,
-    "BaseBonusSPR": 5,
+    "BaseBonusINT": 12,
+    "BaseBonusSPR": 10,
     "MaxStackSize": 1,
     "Rarity": "Rare"
   },
@@ -1611,10 +1653,10 @@
       "Fighter",
       "SoulsKnight"
     ],
-    "BaseBonusDEF": 61,
-    "BaseBonusMDEF": 23,
-    "BaseBonusHP": 140,
-    "BaseBonusEND": 7,
+    "BaseBonusDEF": 80,
+    "BaseBonusMDEF": 32,
+    "BaseBonusHP": 450,
+    "BaseBonusEND": 14,
     "MaxStackSize": 1,
     "Rarity": "Rare"
   },
@@ -1631,10 +1673,11 @@
       "Archer",
       "Hunter"
     ],
-    "BaseBonusDEF": 28,
+    "BaseBonusDEF": 56,
     "BaseBonusEvasion": 14,
-    "BaseBonusHP": 53,
-    "BaseBonusDEX": 6,
+    "BaseBonusHP": 300,
+    "BaseBonusDEX": 12,
+    "BaseBonusMDEF": 23,
     "MaxStackSize": 1,
     "Rarity": "Rare"
   },
@@ -1653,10 +1696,12 @@
       "Druid",
       "RunicMage"
     ],
-    "BaseBonusMDEF": 47,
-    "BaseBonusMATK": 23,
-    "BaseBonusMP": 117,
-    "BaseBonusSPR": 7,
+    "BaseBonusMDEF": 72,
+    "BaseBonusMATK": 30,
+    "BaseBonusMP": 120,
+    "BaseBonusSPR": 14,
+    "BaseBonusDEF": 55,
+    "BaseBonusHP": 450,
     "MaxStackSize": 1,
     "Rarity": "Rare"
   },
@@ -1682,11 +1727,11 @@
       "Druid",
       "RunicMage"
     ],
-    "BaseBonusHP": 82,
-    "BaseBonusATK": 12,
-    "BaseBonusMATK": 12,
-    "BaseBonusDEF": 9,
-    "BaseBonusMDEF": 9,
+    "BaseBonusHP": 410,
+    "BaseBonusATK": 36,
+    "BaseBonusMATK": 36,
+    "BaseBonusDEF": 27,
+    "BaseBonusMDEF": 27,
     "MaxStackSize": 1,
     "Rarity": "Rare"
   },
@@ -1704,9 +1749,9 @@
       "Fighter",
       "SoulsKnight"
     ],
-    "BaseBonusATK": 99,
+    "BaseBonusATK": 168,
     "BaseBonusAim": 20,
-    "BaseBonusSTR": 10,
+    "BaseBonusSTR": 20,
     "MaxStackSize": 1,
     "Rarity": "Epic"
   },
@@ -1722,9 +1767,9 @@
       "Archer",
       "Hunter"
     ],
-    "BaseBonusATK": 95,
+    "BaseBonusATK": 126,
     "BaseBonusAim": 41,
-    "BaseBonusDEX": 10,
+    "BaseBonusDEX": 20,
     "MaxStackSize": 1,
     "Rarity": "Epic"
   },
@@ -1743,10 +1788,10 @@
       "Druid",
       "RunicMage"
     ],
-    "BaseBonusMATK": 71,
+    "BaseBonusMATK": 148,
     "BaseBonusAim": 17,
-    "BaseBonusINT": 9,
-    "BaseBonusSPR": 7,
+    "BaseBonusINT": 18,
+    "BaseBonusSPR": 14,
     "MaxStackSize": 1,
     "Rarity": "Epic"
   },
@@ -1764,10 +1809,10 @@
       "Fighter",
       "SoulsKnight"
     ],
-    "BaseBonusDEF": 88,
-    "BaseBonusMDEF": 34,
-    "BaseBonusHP": 204,
-    "BaseBonusEND": 10,
+    "BaseBonusDEF": 105,
+    "BaseBonusMDEF": 42,
+    "BaseBonusHP": 600,
+    "BaseBonusEND": 20,
     "MaxStackSize": 1,
     "Rarity": "Epic"
   },
@@ -1784,10 +1829,11 @@
       "Archer",
       "Hunter"
     ],
-    "BaseBonusDEF": 41,
+    "BaseBonusDEF": 73,
     "BaseBonusEvasion": 20,
-    "BaseBonusHP": 77,
-    "BaseBonusDEX": 9,
+    "BaseBonusHP": 400,
+    "BaseBonusDEX": 18,
+    "BaseBonusMDEF": 30,
     "MaxStackSize": 1,
     "Rarity": "Epic"
   },
@@ -1806,10 +1852,12 @@
       "Druid",
       "RunicMage"
     ],
-    "BaseBonusMDEF": 68,
-    "BaseBonusMATK": 34,
-    "BaseBonusMP": 170,
-    "BaseBonusSPR": 10,
+    "BaseBonusMDEF": 94,
+    "BaseBonusMATK": 40,
+    "BaseBonusMP": 160,
+    "BaseBonusSPR": 20,
+    "BaseBonusDEF": 72,
+    "BaseBonusHP": 600,
     "MaxStackSize": 1,
     "Rarity": "Epic"
   },
@@ -1824,8 +1872,8 @@
     "AllowedClasses": [
       "Rogue"
     ],
-    "BaseBonusATK": 14,
-    "BaseBonusDEX": 4,
+    "BaseBonusATK": 54,
+    "BaseBonusDEX": 8,
     "BaseBonusAim": 6,
     "MaxStackSize": 1,
     "Rarity": "Common"
@@ -1843,8 +1891,8 @@
       "Druid",
       "RunicMage"
     ],
-    "BaseBonusMATK": 16,
-    "BaseBonusSPR": 4,
+    "BaseBonusMATK": 64,
+    "BaseBonusSPR": 8,
     "MaxStackSize": 1,
     "Rarity": "Common"
   }

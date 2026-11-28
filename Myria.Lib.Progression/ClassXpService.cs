@@ -7,7 +7,9 @@ namespace Myria.Lib.Core.Services
     /// </summary>
     public static class ClassXpService
     {
-        public static int  MaxLevel   { get; set; } = 50;
+        /// <summary>Highest class level: the <see cref="LevelCap"/> (v0.3) unless set explicitly.</summary>
+        public static int  MaxLevel   { get => _maxLevel ?? LevelCap.Max; set => _maxLevel = value; }
+        private static int? _maxLevel;
         public static long XpCostBase { get; set; } = 5_000;
 
         /// <summary>XP required to advance from <paramref name="level"/> to the next.</summary>

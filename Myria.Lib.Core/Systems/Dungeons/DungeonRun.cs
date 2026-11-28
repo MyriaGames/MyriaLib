@@ -8,33 +8,99 @@ namespace Myria.Lib.Core.Systems.Dungeons
     /// <summary>Dungeon tuning (v0.3). Placeholders, like the other v0.3 rule sets.</summary>
     public static class DungeonRules
     {
-        /// <summary>Most monsters of a room's pack one fight takes on, solo / as a party. A bigger
-        /// pack takes several fights.</summary>
+        /// <summary>Most monsters of a room's pack one fight takes on: solo 2, one more per extra fighter,
+        /// at most 5 (see <see cref="PackPerFight"/>). A bigger pack takes several fights.</summary>
         public const int SoloPackPerFight  = 2;
         public const int PartyPackPerFight = 5;
 
         /// <summary>Pack size for a normal dungeon room with no <see cref="Room.DungeonPack"/>.</summary>
         public const int DefaultPackSize = 3;
 
-        public static int PackPerFight(bool party) => party ? PartyPackPerFight : SoloPackPerFight;
+        /// <summary>
+        /// Monsters per fight for <paramref name="fighters"/> players (v0.3): one more than there are
+        /// fighters, from 2 solo up to 5. Every party fight used to take 5, so a duo fought four or five
+        /// monsters at once and did worse than a player alone, who fights them two at a time.
+        /// </summary>
+        public static int PackPerFight(int fighters) => Math.Clamp(fighters + 1, SoloPackPerFight, PartyPackPerFight);
 
         /// <summary>
         /// Party scaling (v0.3): packs are sized for one player, so without it a group steamrolled
         /// them - a 4-5 player group with two healers cleared the Grotto every time using a handful
         /// of potions. Monster HP grows linearly per extra member; their damage grows with the square
-        /// of it, so big healer-backed groups still have to work (tuned with full-run simulations of
-        /// mixed class/race parties: the Grotto at level 12 with +4 gear clears ~75-90%).
+        /// of it, so big healer-backed groups still have to work. v0.3 retune (with fights sized to the
+        /// party, see <see cref="PackPerFight"/>): +20% HP and +2% x extra² damage - at the old +30% /
+        /// +3.5% a 5-player group did worse than 3 players in the later dungeons. Each dungeon's own
+        /// difficulty is in its data (<see cref="Dungeon.HealthScale"/>), tuned with full-run simulations.
         /// </summary>
-        public const float PartyHealthPerMember = 0.30f;
-        public const float PartyDamagePerMemberSquared = 0.035f;
+        public static float PartyHealthPerMember { get; set; } = 0.20f;
+        public static float PartyDamagePerMemberSquared { get; set; } = 0.02f;
+
+        /// <summary>
+        /// Solo runs (v0.3): a player alone faces monsters with this much more max HP and damage, in every
+        /// dungeon (each dungeon adds its own, <see cref="Dungeon.SoloHealthScale"/>). Dungeons are meant
+        /// for groups; alone only a few classes - with the best gear - should get through, and barely.
+        /// </summary>
+        public static float SoloHealthScale { get; set; } = 1f;
+        public static float SoloDamageScale { get; set; } = 1f;
 
         public static float PartyHealthScale(int partySize) =>
-            1f + PartyHealthPerMember * Math.Max(0, partySize - 1);
+            partySize <= 1 ? SoloHealthScale : 1f + PartyHealthPerMember * (partySize - 1);
 
         public static float PartyDamageScale(int partySize)
         {
-            int extra = Math.Max(0, partySize - 1);
+            if (partySize <= 1) return SoloDamageScale;
+            int extra = partySize - 1;
             return 1f + PartyDamagePerMemberSquared * extra * extra;
+        }
+
+        /// <summary>
+        /// Level scaling (v0.3): monsters level up with the party inside the dungeon's band - their
+        /// STR, END, INT, SPR and base HP are multiplied by (party level / <see cref="Dungeon.MinLevel"/>)
+        /// to this power, the party level held to the band, so past <see cref="Dungeon.MaxLevel"/> they
+        /// stop growing. A character's stats grow about in proportion to its level, so at 1 a dungeon
+        /// stays about as hard across its band and only better gear makes it easier. (Scaling only HP and
+        /// damage fell behind: the party's attack also outgrew the monsters' defense.) Without it each
+        /// dungeon went from a wipe at the bottom of its band to a stroll at the top.
+        /// </summary>
+        public static float LevelStatExponent { get; set; } = 1f;
+
+        /// <summary>The multiplier <see cref="ScaleForLevel"/> applies in <paramref name="dungeon"/>.</summary>
+        public static float LevelStatScale(Dungeon? dungeon, int partyLevel) =>
+            MathF.Pow(LevelRatio(dungeon, partyLevel), LevelStatExponent);
+
+        /// <summary>Levels <paramref name="monster"/> (a fresh instance) up by <paramref name="factor"/>: its
+        /// STR, END, INT, SPR and base HP. DEX stays - it decides hit and dodge chances, not power.</summary>
+        public static void ScaleForLevel(Monster monster, float factor)
+        {
+            if (factor == 1f) return;
+            foreach (var stat in new[] { "STR", "END", "INT", "SPR" })
+                monster.Stats.SetBase(stat, (int)Math.Round(monster.Stats.GetBase(stat) * factor));
+            monster.Stats.BaseHealth = (int)Math.Round(monster.Stats.BaseHealth * factor);
+        }
+
+        /// <summary>The party's level relative to the bottom of <paramref name="dungeon"/>'s band (1 = at the
+        /// bottom or below, 1.5 = half again as high), held to the band; 1 without a band.</summary>
+        public static float LevelRatio(Dungeon? dungeon, int partyLevel) =>
+            dungeon is { MinLevel: > 0 } d
+                ? Math.Clamp(partyLevel, d.MinLevel, Math.Max(d.MinLevel, d.MaxLevel)) / (float)d.MinLevel
+                : 1f;
+
+        /// <summary>Monster max-HP multiplier in <paramref name="dungeon"/>: party size x the dungeon's own
+        /// (level scaling works on the stats, see <see cref="ScaleForLevel"/>).</summary>
+        public static float HealthScale(Dungeon? dungeon, int partySize) =>
+            PartyHealthScale(partySize) * (dungeon?.HealthScale ?? 1f)
+            * (partySize <= 1 ? dungeon?.SoloHealthScale ?? 1f : 1f);
+
+        /// <summary>Monster damage multiplier in <paramref name="dungeon"/>: party size x the dungeon's own.</summary>
+        public static float DamageScale(Dungeon? dungeon, int partySize) =>
+            PartyDamageScale(partySize) * (dungeon?.DamageScale ?? 1f)
+            * (partySize <= 1 ? dungeon?.SoloDamageScale ?? 1f : 1f);
+
+        /// <summary>The level a party counts as for level scaling: its members' average, rounded up.</summary>
+        public static int PartyLevel(IEnumerable<int> memberLevels)
+        {
+            var levels = memberLevels.ToList();
+            return levels.Count == 0 ? 0 : (int)Math.Ceiling(levels.Average());
         }
 
         /// <summary>The dungeon a room belongs to, or null for any non-dungeon room.</summary>
@@ -65,6 +131,10 @@ namespace Myria.Lib.Core.Systems.Dungeons
         /// <summary>How many players this run is for (party scaling). A room's pack takes the size it
         /// has when the pack is rolled - the first time the room is looked at.</summary>
         public int PartySize { get; set; } = 1;
+
+        /// <summary>The party's level for level scaling (see <see cref="DungeonRules.PartyLevel"/>); like
+        /// <see cref="PartySize"/>, a room's pack takes the value it has when the pack is rolled.</summary>
+        public int PartyLevel { get; set; }
 
         public DungeonRun(string dungeonId) => DungeonId = dungeonId;
 
@@ -136,20 +206,26 @@ namespace Myria.Lib.Core.Systems.Dungeons
         private List<Monster> RemainingLocked(Room room)
         {
             if (!_remaining.TryGetValue(room.Id, out var list))
-                _remaining[room.Id] = list = SpawnPack(room, PartySize);
+                _remaining[room.Id] = list = SpawnPack(room, PartySize, PartyLevel);
             return list;
         }
 
         /// <summary>Fresh instances for a room's pack (see <see cref="Room.DungeonPack"/>), scaled for
-        /// <paramref name="partySize"/> players (see <see cref="DungeonRules.PartyHealthScale"/>).</summary>
-        public static List<Monster> SpawnPack(Room room, int partySize = 1)
+        /// <paramref name="partySize"/> players at <paramref name="partyLevel"/> and for the dungeon
+        /// itself (see <see cref="DungeonRules.ScaleForLevel"/> and <see cref="DungeonRules.HealthScale"/>).</summary>
+        public static List<Monster> SpawnPack(Room room, int partySize = 1, int partyLevel = 0)
         {
             var pack = SpawnUnscaled(room);
-            if (partySize > 1)
+            var dungeon = room.IsDungeonRoom ? DungeonRegistry.GetDungeonByRoom(room) : null;
+            float level = DungeonRules.LevelStatScale(dungeon, partyLevel);
+            float hp = DungeonRules.HealthScale(dungeon, partySize);
+            float dmg = DungeonRules.DamageScale(dungeon, partySize);
+            if (level != 1f || hp != 1f || dmg != 1f)
                 foreach (var m in pack)
                 {
-                    m.HealthScale = DungeonRules.PartyHealthScale(partySize);
-                    m.DamageScale = DungeonRules.PartyDamageScale(partySize);
+                    DungeonRules.ScaleForLevel(m, level);
+                    m.HealthScale = hp;
+                    m.DamageScale = dmg;
                     m.ResetHealth();
                 }
             return pack;
@@ -193,22 +269,26 @@ namespace Myria.Lib.Core.Systems.Dungeons
     {
         private static DungeonRun? _run;
 
-        /// <summary>The run for <paramref name="room"/>'s dungeon (started on first use); null outside dungeons.</summary>
-        public static DungeonRun? For(Room? room)
+        /// <summary>The run for <paramref name="room"/>'s dungeon (started on first use); null outside dungeons.
+        /// <paramref name="playerLevel"/> (when given) sets the level rooms not rolled yet scale to.</summary>
+        public static DungeonRun? For(Room? room, int? playerLevel = null)
         {
             var id = DungeonRules.DungeonIdOf(room);
             if (id is null) return null;
             if (_run?.DungeonId != id) _run = new DungeonRun(id);
+            if (playerLevel is int lv) _run.PartyLevel = lv;
             return _run;
         }
 
         /// <summary>Whether moving from <paramref name="from"/> to <paramref name="to"/> is allowed.</summary>
         public static bool CanMove(Room? from, Room to) => For(to)?.CanMove(from, to) ?? true;
 
-        /// <summary>Call with the room the player is in now: outside the run's dungeon, it's dropped.</summary>
-        public static void NoteLocation(Room? room)
+        /// <summary>Call with the room the player is in now: outside the run's dungeon, it's dropped.
+        /// Inside one, <paramref name="playerLevel"/> (when given) is the level its rooms scale to.</summary>
+        public static void NoteLocation(Room? room, int? playerLevel = null)
         {
             if (_run is not null && DungeonRules.DungeonIdOf(room) != _run.DungeonId) _run = null;
+            if (playerLevel is not null) For(room, playerLevel);
         }
 
         public static void Reset() => _run = null;

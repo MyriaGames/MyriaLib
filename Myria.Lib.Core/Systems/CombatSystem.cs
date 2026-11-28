@@ -123,7 +123,7 @@ namespace Myria.Lib.Core.Systems
             {
                 "ATK"  => caster.TotalPhysicalAttack,
                 "MATK" => caster.TotalMagicAttack,
-                "SPR"  => caster.TotalSPR,
+                "SPR"  => caster.SpiritPower,
                 "INT"  => caster.TotalMagicAttack,
                 "DEX"  => caster.DexterityAttack,
                 "AIM"  => caster.TotalAim * 2,

@@ -35,7 +35,16 @@ namespace Myria.Lib.Core.Systems
         }
 
         /// <summary>
-        /// Configures class-level progression. Default: max level 50, XP cost base 5,000 per level.
+        /// Sets the level cap (v0.3, default 50): the highest character, class and profession level.
+        /// See <see cref="LevelCap"/>.
+        /// </summary>
+        public static void SetLevelCap(int maxLevel)
+        {
+            LevelCap.Max = Math.Max(1, maxLevel);
+        }
+
+        /// <summary>
+        /// Configures class-level progression. Default: max level = the level cap, XP cost base 5,000 per level.
         /// XP to advance from level n = n × xpCostBase.
         /// </summary>
         public static void SetClassProgression(int maxLevel, long xpCostBase)

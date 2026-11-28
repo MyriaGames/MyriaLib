@@ -3,24 +3,42 @@
     "Id": "hollow_crypt",
     "Name": "dungeon.hollow",
     "AnchorRoomId": 64,
-    "RoomIds": [ 64, 65, 66, 67, 68, 69, 70, 71, 72 ]
+    "RoomIds": [ 64, 65, 66, 67, 68, 69, 70, 71, 72 ],
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "HealthScale": 2.6,
+    "DamageScale": 2.4
   },
   {
     "Id": "sunken_grotto",
     "Name": "dungeon.sunken_grotto",
     "AnchorRoomId": 74,
-    "RoomIds": [ 74, 75, 76, 77, 78, 79, 80 ]
+    "RoomIds": [ 74, 75, 76, 77, 78, 79, 80 ],
+    "MinLevel": 10,
+    "MaxLevel": 15,
+    "SoloHealthScale": 1.55,
+    "SoloDamageScale": 1.35
   },
   {
     "Id": "rootdeep_barrow",
     "Name": "dungeon.rootdeep_barrow",
     "AnchorRoomId": 81,
-    "RoomIds": [ 81, 82, 83, 84, 85, 86, 87, 88, 89 ]
+    "RoomIds": [ 81, 82, 83, 84, 85, 86, 87, 88, 89 ],
+    "MinLevel": 20,
+    "MaxLevel": 30,
+    "HealthScale": 2,
+    "DamageScale": 1.85,
+    "SoloDamageScale": 0.95
   },
   {
     "Id": "ashen_aerie",
     "Name": "dungeon.ashen_aerie",
     "AnchorRoomId": 90,
-    "RoomIds": [ 90, 91, 92, 93, 94, 95, 96, 97, 98 ]
+    "RoomIds": [ 90, 91, 92, 93, 94, 95, 96, 97, 98 ],
+    "MinLevel": 30,
+    "MaxLevel": 40,
+    "HealthScale": 2,
+    "DamageScale": 1.9,
+    "SoloDamageScale": 1.06
   }
 ]
