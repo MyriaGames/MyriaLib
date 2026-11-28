@@ -150,36 +150,39 @@ namespace Myria.Lib.Core.Systems
             return true;
         }
 
+        /// <summary>Turns until <see cref="Character"/> may use an item again (0 = now).</summary>
+        public int ItemCooldownRemaining => GetSkillCooldownRemaining(ConsumableItem.CombatCooldownKey);
+
         /// <summary>
-        /// Use a consumable item from <see cref="Character"/>'s inventory in combat. Costs the
-        /// character's turn exactly like a basic attack (the enemy then gets its normal turn), and
-        /// consumes one unit of the item's stack.
+        /// Use a consumable item from <see cref="Character"/>'s inventory in combat (v0.3): free - the
+        /// character keeps their turn and acts afterwards - but it starts
+        /// <see cref="ConsumableItem.CombatCooldown"/>, counted like a skill cooldown. Consumes one
+        /// unit of the item's stack.
         /// </summary>
-        /// <returns>false (no turn spent) if <paramref name="item"/> isn't in the character's
-        /// inventory or it isn't their turn.</returns>
+        /// <returns>false (nothing used) if <paramref name="item"/> isn't in the character's
+        /// inventory, it isn't their turn, they're stunned or the item cooldown is running.</returns>
         public bool CharacterUseItem(ConsumableItem item)
         {
             if (Phase != CombatPhase.CharacterTurn) return false;
             if (!Character.Inventory.Items.Contains(item)) return false;
 
-            bool characterStunned = EffectProcessor.IsStunned(Character);
-            foreach (var entry in EffectProcessor.Tick(Character))
-                Log.Add(entry);
-
-            if (!Character.IsAlive) { FinishCharacterLost(); return false; }
-
-            if (characterStunned)
+            if (EffectProcessor.IsStunned(Character))
             {
-                Log.Add(new CombatLogEntry("pg.fight.effect.stunned", Character.Name));
-                EndCharacterAction();
+                Log.Add(new CombatLogEntry("pg.fight.log.itemStunned", Character.Name));
+                return false;
+            }
+
+            int cooldown = ItemCooldownRemaining;
+            if (cooldown > 0)
+            {
+                Log.Add(new CombatLogEntry("pg.fight.log.itemCooldown", cooldown));
                 return false;
             }
 
             item.Use(Character);
             Character.Inventory.ConsumeOne(item);
+            _skillCooldowns[ConsumableItem.CombatCooldownKey] = ConsumableItem.CombatCooldown + 1;
             Log.Add(new CombatLogEntry("pg.fight.log.usedItem", Character.Name, item.Name));
-
-            EndCharacterAction();
             return true;
         }
 
@@ -253,7 +256,7 @@ namespace Myria.Lib.Core.Systems
                     ? (Myria.Lib.Core.Entities.CombatEntity)Character
                     : primaryTarget;
 
-                var effect = EffectFactory.CreateEffect(entry.EffectId, skill.Id, skill.ScalingFactor, effectStat);
+                var effect = EffectFactory.CreateEffect(entry.EffectId, skill, effectStat);
                 if (effect == null) continue;
 
                 if (effect.Type == EffectType.LifeSteal)

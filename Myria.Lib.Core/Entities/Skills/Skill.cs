@@ -64,12 +64,29 @@ namespace Myria.Lib.Core.Entities.Skills
         /// <see cref="LastingBuffDefinition"/>. Null for every skill without one.</summary>
         public LastingBuffDefinition? LastingBuff { get; set; }
 
+        /// <summary>Extra strength of this skill's effects (fraction, from gear sets), on top of
+        /// ScalingFactor - see <see cref="Services.Builder.EffectFactory.CreateEffect(string, Skill, int)"/>.
+        /// Lasting buffs already have it folded into <see cref="LastingBuff"/>.</summary>
+        public float EffectPowerBonus { get; set; }
+
+        /// <summary>Turns added to each effect this skill applies (from gear sets).</summary>
+        public int EffectDurationBonus { get; set; }
+
         /// <summary>Returns a copy of this Skill with the given deltas applied - used by
         /// SkillLevelingService to build a character-specific effective Skill instance without
         /// mutating the shared template every character of this class points to.</summary>
         public Skill CloneWithDeltas(float scalingFactorDelta, int manaCostDelta, int cooldownDelta,
-            int castTimeDelta, int recoveryTimeDelta, IEnumerable<SkillEffectEntry> addedEffects)
+            int castTimeDelta, int recoveryTimeDelta, IEnumerable<SkillEffectEntry> addedEffects,
+            float effectPowerDelta = 0f, int effectDurationDelta = 0, int buffMinutesDelta = 0)
         {
+            var lasting = LastingBuff;
+            if (lasting != null && (effectPowerDelta != 0f || buffMinutesDelta != 0))
+                lasting = new LastingBuffDefinition
+                {
+                    HpPercent = lasting.HpPercent * (1f + effectPowerDelta),
+                    MpPercent = lasting.MpPercent * (1f + effectPowerDelta),
+                    DurationMinutes = Math.Max(1, lasting.DurationMinutes + buffMinutesDelta),
+                };
             var clone = new Skill
             {
                 Id = Id,
@@ -91,7 +108,9 @@ namespace Myria.Lib.Core.Entities.Skills
                 Effects = new List<SkillEffectEntry>(Effects),
                 Effect = Effect,
                 UpgradeOptions = UpgradeOptions,
-                LastingBuff = LastingBuff
+                LastingBuff = lasting,
+                EffectPowerBonus = EffectPowerBonus + effectPowerDelta,
+                EffectDurationBonus = EffectDurationBonus + effectDurationDelta,
             };
             clone.Effects.AddRange(addedEffects);
             return clone;

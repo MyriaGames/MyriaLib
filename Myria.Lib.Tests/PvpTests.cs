@@ -113,7 +113,9 @@ public class PvpTests
 
         Assert.True(enc.UseItem(actor.Name, potion));
         Assert.Equal(1, potion.StackSize);
-        Assert.NotEqual(actor.Name, enc.CurrentTurnCharacterName);
+        Assert.Equal(actor.Name, enc.CurrentTurnCharacterName);   // v0.3: items are free...
+        Assert.False(enc.UseItem(actor.Name, potion));             // ...one every other turn
+        Assert.Equal(1, potion.StackSize);
     }
 
     // ── Flee and stalled turns ────────────────────────────────────────────

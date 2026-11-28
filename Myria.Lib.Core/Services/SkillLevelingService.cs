@@ -211,11 +211,12 @@ namespace Myria.Lib.Core.Services
             cooldownDelta += setBonus.Cooldown;
 
             if (scalingDelta == 0f && manaCostDelta == 0 && cooldownDelta == 0 && castTimeDelta == 0
-                && recoveryTimeDelta == 0 && addedEffects.Count == 0)
+                && recoveryTimeDelta == 0 && addedEffects.Count == 0
+                && setBonus.EffectPower == 0f && setBonus.EffectDuration == 0 && setBonus.BuffMinutes == 0)
                 return baseSkill; // nerf constants disabled and nothing purchased - raw template is exact
 
             return baseSkill.CloneWithDeltas(scalingDelta, manaCostDelta, cooldownDelta, castTimeDelta,
-                recoveryTimeDelta, addedEffects);
+                recoveryTimeDelta, addedEffects, setBonus.EffectPower, setBonus.EffectDuration, setBonus.BuffMinutes);
         }
     }
 }

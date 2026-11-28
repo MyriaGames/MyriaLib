@@ -22,12 +22,22 @@ namespace Myria.Lib.Core.Entities.Items
     }
 
     /// <summary>A bonus to one skill. Power and ManaCost are fractions of the skill's own values
-    /// (0.10 = +10% power, -0.20 = 20% cheaper); Cooldown is in turns (-1 = one turn shorter).</summary>
+    /// (0.10 = +10% power, -0.20 = 20% cheaper); Cooldown is in turns (-1 = one turn shorter).
+    /// v0.3: a skill with effects gets <see cref="EffectPower"/> / <see cref="EffectDuration"/> instead
+    /// of <see cref="Power"/> - the set strengthens what the skill does, not its damage.</summary>
     public class SkillSetBonus
     {
         public string SkillId { get; set; } = "";
+        /// <summary>Damage (or healing) and effect strength, through the skill's ScalingFactor.</summary>
         public float Power { get; set; }
         public float ManaCost { get; set; }
         public int Cooldown { get; set; }
+        /// <summary>Strength of the skill's effects only (poison, regeneration, buffs, debuffs,
+        /// lifesteal, lasting buffs) as a fraction: 0.4 = 40% stronger. Leaves its damage alone.</summary>
+        public float EffectPower { get; set; }
+        /// <summary>Turns added to each of the skill's effects (stun and silence, which have no strength).</summary>
+        public int EffectDuration { get; set; }
+        /// <summary>Real-clock minutes added to the skill's lasting buff.</summary>
+        public int BuffMinutes { get; set; }
     }
 }

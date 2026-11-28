@@ -70,6 +70,9 @@ namespace Myria.Lib.Core.Services.Builder
         }
 
         /// <summary>Returns a skill by ID, or <c>null</c> if not found.</summary>
+        /// <summary>Every loaded skill template.</summary>
+        public static IReadOnlyList<Skill> All => _skills;
+
         public static Skill? GetSkill(string id) =>
             _skillsById.TryGetValue(id, out var skill) ? skill : null;
 

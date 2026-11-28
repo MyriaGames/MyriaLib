@@ -6,6 +6,14 @@ namespace Myria.Lib.Core.Entities.Items
 {
     public class ConsumableItem : Item
     {
+        /// <summary>v0.3: using an item in a fight is free (it doesn't cost the turn), but after one
+        /// the character has to wait this many of their turns before the next - one potion every other
+        /// turn, so nobody heals back to full mid-fight. Same counting as a skill's Cooldown.</summary>
+        public const int CombatCooldown = 1;
+
+        /// <summary>The key fights store the item cooldown under, next to the skill cooldowns.</summary>
+        public const string CombatCooldownKey = "item:consumable";
+
         public int HealAmount { get; set; }
         /// <summary>Heal as a percentage of max HP (healing potions, v0.3) - a flat amount fell far
         /// behind HP growth (25 HP was under 2% of a level-10 fighter). Wins over HealAmount.</summary>

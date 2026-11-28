@@ -60,6 +60,8 @@
   "pg.fight.log.joined": "{0} schließt sich dem Kampf an!",
   "pg.fight.log.fled": "{0} flieht aus dem Kampf!",
   "pg.fight.log.usedItem": "{0} benutzt {1}.",
+  "pg.fight.log.itemCooldown": "Du kannst in {0} Runde(n) wieder einen Gegenstand benutzen.",
+  "pg.fight.log.itemStunned": "{0} ist betäubt und kann keinen Gegenstand benutzen.",
   "game.npc.adventurers_guild.name": "Abenteurergilde",
   "game.npc.adventurers_guild.desc": "Eine belebte Halle voller Kopfgeldaushänge. Mitglieder übernehmen Aufträge, um die überrannten Lande rund um die Stadt zu säubern - jeder darf beitreten, egal welcher Spielergilde er schon angehört.",
   "quest.dyn.fetch.name": "Nachschub: {0} {1}",

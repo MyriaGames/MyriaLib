@@ -17,48 +17,48 @@
         "Pieces": 2,
         "Bonuses": [
           {
-            "SkillId": "quick_shot",
-            "Power": 0.1
+            "SkillId": "venomous_shot",
+            "EffectPower": 0.2
           },
           {
-            "SkillId": "swift_strike",
-            "Power": 0.1
+            "SkillId": "mark_prey",
+            "EffectPower": 0.2
           },
           {
             "SkillId": "guard_strike",
-            "Power": 0.1
+            "EffectPower": 0.2
           },
           {
             "SkillId": "heavy_blow",
-            "Power": 0.1
+            "EffectPower": 0.2
           },
           {
             "SkillId": "berserk_blow",
-            "Power": 0.1
+            "EffectPower": 0.2
           },
           {
             "SkillId": "holy_light",
-            "Power": 0.1
+            "EffectDuration": 1
           },
           {
-            "SkillId": "quick_slash",
-            "Power": 0.1
+            "SkillId": "backstab",
+            "EffectPower": 0.2
           },
           {
             "SkillId": "spark",
-            "Power": 0.1
+            "EffectDuration": 1
           },
           {
-            "SkillId": "arcane_bolt",
-            "Power": 0.1
+            "SkillId": "void_spike",
+            "EffectPower": 0.2
           },
           {
             "SkillId": "thorn_lash",
-            "Power": 0.1
+            "EffectPower": 0.2
           },
           {
             "SkillId": "dark_slash",
-            "Power": 0.1
+            "EffectPower": 0.2
           }
         ]
       },
@@ -66,20 +66,20 @@
         "Pieces": 3,
         "Bonuses": [
           {
-            "SkillId": "quick_shot",
+            "SkillId": "venomous_shot",
             "ManaCost": -0.2
           },
           {
             "SkillId": "crippling_shot",
-            "Power": 0.1
+            "EffectDuration": 1
           },
           {
-            "SkillId": "swift_strike",
+            "SkillId": "mark_prey",
             "ManaCost": -0.2
           },
           {
             "SkillId": "snare",
-            "Power": 0.1
+            "EffectDuration": 1
           },
           {
             "SkillId": "guard_strike",
@@ -87,7 +87,7 @@
           },
           {
             "SkillId": "shield_wall",
-            "Power": 0.1
+            "EffectPower": 0.2
           },
           {
             "SkillId": "heavy_blow",
@@ -95,7 +95,7 @@
           },
           {
             "SkillId": "slam",
-            "Power": 0.1
+            "EffectDuration": 1
           },
           {
             "SkillId": "berserk_blow",
@@ -103,7 +103,7 @@
           },
           {
             "SkillId": "battle_roar",
-            "Power": 0.1
+            "EffectPower": 0.2
           },
           {
             "SkillId": "holy_light",
@@ -111,15 +111,15 @@
           },
           {
             "SkillId": "divine_protection",
-            "Power": 0.1
+            "EffectPower": 0.2
           },
           {
-            "SkillId": "quick_slash",
+            "SkillId": "backstab",
             "ManaCost": -0.2
           },
           {
             "SkillId": "evasive_strike",
-            "Power": 0.1
+            "EffectPower": 0.2
           },
           {
             "SkillId": "spark",
@@ -127,15 +127,15 @@
           },
           {
             "SkillId": "mana_barrier",
-            "Power": 0.1
+            "EffectPower": 0.2
           },
           {
-            "SkillId": "arcane_bolt",
+            "SkillId": "void_spike",
             "ManaCost": -0.2
           },
           {
             "SkillId": "mana_drain",
-            "Power": 0.1
+            "EffectPower": 0.2
           },
           {
             "SkillId": "thorn_lash",
@@ -143,7 +143,7 @@
           },
           {
             "SkillId": "barkskin",
-            "Power": 0.1
+            "EffectPower": 0.2
           },
           {
             "SkillId": "dark_slash",
@@ -151,7 +151,7 @@
           },
           {
             "SkillId": "dark_shield",
-            "Power": 0.1
+            "EffectPower": 0.2
           }
         ]
       }
@@ -176,23 +176,23 @@
         "Bonuses": [
           {
             "SkillId": "venomous_shot",
-            "Power": 0.15
+            "EffectPower": 0.3
           },
           {
-            "SkillId": "hunters_focus",
-            "Power": 0.15
+            "SkillId": "mark_prey",
+            "EffectPower": 0.3
           },
           {
-            "SkillId": "crusader_strike",
-            "Power": 0.15
+            "SkillId": "guard_strike",
+            "EffectPower": 0.3
           },
           {
-            "SkillId": "battle_rush",
-            "Power": 0.15
+            "SkillId": "war_cry",
+            "EffectPower": 0.3
           },
           {
             "SkillId": "primal_fury",
-            "Power": 0.15
+            "EffectPower": 0.3
           },
           {
             "SkillId": "minor_heal",
@@ -200,23 +200,23 @@
           },
           {
             "SkillId": "poison_dagger",
-            "Power": 0.15
+            "EffectPower": 0.3
           },
           {
             "SkillId": "flame_bolt",
-            "Power": 0.15
+            "EffectPower": 0.3
           },
           {
-            "SkillId": "arcane_surge",
-            "Power": 0.15
+            "SkillId": "mana_drain",
+            "EffectPower": 0.3
           },
           {
             "SkillId": "natures_healing",
-            "Power": 0.15
+            "EffectPower": 0.3
           },
           {
             "SkillId": "soul_drain",
-            "Power": 0.15
+            "EffectPower": 0.3
           }
         ]
       },
@@ -229,35 +229,35 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "volley",
-            "Power": 0.15
+            "SkillId": "eagle_eye",
+            "EffectPower": 0.3
           },
           {
-            "SkillId": "hunters_focus",
+            "SkillId": "mark_prey",
             "ManaCost": -0.2,
             "Cooldown": -1
           },
           {
             "SkillId": "feral_slash",
-            "Power": 0.15
+            "EffectPower": 0.3
           },
           {
-            "SkillId": "crusader_strike",
+            "SkillId": "guard_strike",
             "ManaCost": -0.2,
             "Cooldown": -1
           },
           {
-            "SkillId": "holy_strike",
-            "Power": 0.15
+            "SkillId": "shield_wall",
+            "EffectPower": 0.3
           },
           {
-            "SkillId": "battle_rush",
+            "SkillId": "war_cry",
             "ManaCost": -0.2,
             "Cooldown": -1
           },
           {
-            "SkillId": "double_strike",
-            "Power": 0.15
+            "SkillId": "heavy_blow",
+            "EffectPower": 0.3
           },
           {
             "SkillId": "primal_fury",
@@ -265,8 +265,8 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "cleave",
-            "Power": 0.15
+            "SkillId": "berserk_blow",
+            "EffectPower": 0.3
           },
           {
             "SkillId": "minor_heal",
@@ -275,7 +275,7 @@
           },
           {
             "SkillId": "smite",
-            "Power": 0.15
+            "EffectPower": 0.3
           },
           {
             "SkillId": "poison_dagger",
@@ -284,7 +284,7 @@
           },
           {
             "SkillId": "backstab",
-            "Power": 0.15
+            "EffectPower": 0.3
           },
           {
             "SkillId": "flame_bolt",
@@ -292,17 +292,17 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "elemental_wave",
-            "Power": 0.15
+            "SkillId": "frost_shard",
+            "EffectDuration": 1
           },
           {
-            "SkillId": "arcane_surge",
+            "SkillId": "mana_drain",
             "ManaCost": -0.2,
             "Cooldown": -1
           },
           {
-            "SkillId": "arcane_blast",
-            "Power": 0.15
+            "SkillId": "void_spike",
+            "EffectPower": 0.3
           },
           {
             "SkillId": "natures_healing",
@@ -310,8 +310,8 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "nature_bolt",
-            "Power": 0.15
+            "SkillId": "wind_gust",
+            "EffectPower": 0.3
           },
           {
             "SkillId": "soul_drain",
@@ -319,8 +319,8 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "shadow_veil",
-            "Power": 0.15
+            "SkillId": "necrotic_strike",
+            "EffectPower": 0.3
           }
         ]
       }
@@ -345,47 +345,47 @@
         "Bonuses": [
           {
             "SkillId": "eagle_eye",
-            "Power": 0.2
+            "EffectPower": 0.4
           },
           {
             "SkillId": "mark_prey",
-            "Power": 0.2
+            "EffectPower": 0.4
           },
           {
-            "SkillId": "challenge",
-            "Power": 0.2
+            "SkillId": "guard_strike",
+            "EffectPower": 0.4
           },
           {
             "SkillId": "war_cry",
-            "Power": 0.2
+            "EffectPower": 0.4
           },
           {
-            "SkillId": "reckless_strike",
-            "Power": 0.2
+            "SkillId": "battle_roar",
+            "EffectPower": 0.4
           },
           {
             "SkillId": "blessing",
-            "Power": 0.2
+            "EffectPower": 0.4
           },
           {
             "SkillId": "exploit_weakness",
-            "Power": 0.2
+            "EffectPower": 0.4
           },
           {
             "SkillId": "frost_shard",
-            "Power": 0.2
+            "EffectDuration": 1
           },
           {
             "SkillId": "void_spike",
-            "Power": 0.2
+            "EffectPower": 0.4
           },
           {
             "SkillId": "wind_gust",
-            "Power": 0.2
+            "EffectPower": 0.4
           },
           {
             "SkillId": "necrotic_strike",
-            "Power": 0.2
+            "EffectPower": 0.4
           }
         ]
       },
@@ -398,8 +398,8 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "volley",
-            "Power": 0.2
+            "SkillId": "crippling_shot",
+            "EffectDuration": 1
           },
           {
             "SkillId": "mark_prey",
@@ -408,16 +408,16 @@
           },
           {
             "SkillId": "feral_slash",
-            "Power": 0.2
+            "EffectPower": 0.4
           },
           {
-            "SkillId": "challenge",
+            "SkillId": "guard_strike",
             "ManaCost": -0.2,
             "Cooldown": -1
           },
           {
-            "SkillId": "holy_strike",
-            "Power": 0.2
+            "SkillId": "shield_wall",
+            "EffectPower": 0.4
           },
           {
             "SkillId": "war_cry",
@@ -425,17 +425,17 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "double_strike",
-            "Power": 0.2
+            "SkillId": "slam",
+            "EffectDuration": 1
           },
           {
-            "SkillId": "reckless_strike",
+            "SkillId": "battle_roar",
             "ManaCost": -0.2,
             "Cooldown": -1
           },
           {
-            "SkillId": "cleave",
-            "Power": 0.2
+            "SkillId": "primal_fury",
+            "EffectPower": 0.4
           },
           {
             "SkillId": "blessing",
@@ -444,7 +444,7 @@
           },
           {
             "SkillId": "smite",
-            "Power": 0.2
+            "EffectPower": 0.4
           },
           {
             "SkillId": "exploit_weakness",
@@ -453,7 +453,7 @@
           },
           {
             "SkillId": "backstab",
-            "Power": 0.2
+            "EffectPower": 0.4
           },
           {
             "SkillId": "frost_shard",
@@ -461,8 +461,8 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "elemental_wave",
-            "Power": 0.2
+            "SkillId": "flame_bolt",
+            "EffectPower": 0.4
           },
           {
             "SkillId": "void_spike",
@@ -470,8 +470,8 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "arcane_blast",
-            "Power": 0.2
+            "SkillId": "mana_drain",
+            "EffectPower": 0.4
           },
           {
             "SkillId": "wind_gust",
@@ -479,8 +479,8 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "nature_bolt",
-            "Power": 0.2
+            "SkillId": "thorn_lash",
+            "EffectPower": 0.4
           },
           {
             "SkillId": "necrotic_strike",
@@ -488,8 +488,8 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "shadow_veil",
-            "Power": 0.2
+            "SkillId": "dark_slash",
+            "EffectPower": 0.4
           }
         ]
       }
@@ -515,23 +515,23 @@
         "Bonuses": [
           {
             "SkillId": "venomous_shot",
-            "Power": 0.25
+            "EffectPower": 0.5
           },
           {
-            "SkillId": "hunters_focus",
-            "Power": 0.25
+            "SkillId": "snare",
+            "EffectDuration": 1
           },
           {
-            "SkillId": "crusader_strike",
-            "Power": 0.25
+            "SkillId": "shield_wall",
+            "EffectPower": 0.5
           },
           {
-            "SkillId": "battle_rush",
-            "Power": 0.25
+            "SkillId": "war_cry",
+            "EffectPower": 0.5
           },
           {
             "SkillId": "primal_fury",
-            "Power": 0.25
+            "EffectPower": 0.5
           },
           {
             "SkillId": "minor_heal",
@@ -539,23 +539,23 @@
           },
           {
             "SkillId": "poison_dagger",
-            "Power": 0.25
+            "EffectPower": 0.5
           },
           {
             "SkillId": "flame_bolt",
-            "Power": 0.25
+            "EffectPower": 0.5
           },
           {
-            "SkillId": "arcane_surge",
-            "Power": 0.25
+            "SkillId": "mana_drain",
+            "EffectPower": 0.5
           },
           {
             "SkillId": "natures_healing",
-            "Power": 0.25
+            "EffectPower": 0.5
           },
           {
             "SkillId": "soul_drain",
-            "Power": 0.25
+            "EffectPower": 0.5
           }
         ]
       },
@@ -568,35 +568,35 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "quick_shot",
-            "Power": 0.25
+            "SkillId": "crippling_shot",
+            "EffectDuration": 1
           },
           {
-            "SkillId": "hunters_focus",
+            "SkillId": "snare",
             "ManaCost": -0.2,
             "Cooldown": -1
           },
           {
-            "SkillId": "swift_strike",
-            "Power": 0.25
+            "SkillId": "feral_slash",
+            "EffectPower": 0.5
           },
           {
-            "SkillId": "crusader_strike",
+            "SkillId": "shield_wall",
             "ManaCost": -0.2,
             "Cooldown": -1
           },
           {
             "SkillId": "guard_strike",
-            "Power": 0.25
+            "EffectPower": 0.5
           },
           {
-            "SkillId": "battle_rush",
+            "SkillId": "war_cry",
             "ManaCost": -0.2,
             "Cooldown": -1
           },
           {
             "SkillId": "heavy_blow",
-            "Power": 0.25
+            "EffectPower": 0.5
           },
           {
             "SkillId": "primal_fury",
@@ -605,7 +605,7 @@
           },
           {
             "SkillId": "berserk_blow",
-            "Power": 0.25
+            "EffectPower": 0.5
           },
           {
             "SkillId": "minor_heal",
@@ -614,7 +614,7 @@
           },
           {
             "SkillId": "holy_light",
-            "Power": 0.25
+            "EffectDuration": 1
           },
           {
             "SkillId": "poison_dagger",
@@ -622,8 +622,8 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "quick_slash",
-            "Power": 0.25
+            "SkillId": "evasive_strike",
+            "EffectPower": 0.5
           },
           {
             "SkillId": "flame_bolt",
@@ -632,16 +632,16 @@
           },
           {
             "SkillId": "spark",
-            "Power": 0.25
+            "EffectDuration": 1
           },
           {
-            "SkillId": "arcane_surge",
+            "SkillId": "mana_drain",
             "ManaCost": -0.2,
             "Cooldown": -1
           },
           {
-            "SkillId": "arcane_bolt",
-            "Power": 0.25
+            "SkillId": "void_spike",
+            "EffectPower": 0.5
           },
           {
             "SkillId": "natures_healing",
@@ -650,7 +650,7 @@
           },
           {
             "SkillId": "thorn_lash",
-            "Power": 0.25
+            "EffectPower": 0.5
           },
           {
             "SkillId": "soul_drain",
@@ -659,7 +659,7 @@
           },
           {
             "SkillId": "dark_slash",
-            "Power": 0.25
+            "EffectPower": 0.5
           }
         ]
       }
@@ -685,91 +685,91 @@
         "Bonuses": [
           {
             "SkillId": "eagle_eye",
-            "Power": 0.3
+            "EffectPower": 0.6
           },
           {
-            "SkillId": "volley",
-            "Power": 0.3
+            "SkillId": "crippling_shot",
+            "EffectDuration": 1
           },
           {
             "SkillId": "mark_prey",
-            "Power": 0.3
+            "EffectPower": 0.6
           },
           {
             "SkillId": "feral_slash",
-            "Power": 0.3
+            "EffectPower": 0.6
           },
           {
-            "SkillId": "challenge",
-            "Power": 0.3
+            "SkillId": "guard_strike",
+            "EffectPower": 0.6
           },
           {
-            "SkillId": "holy_strike",
-            "Power": 0.3
+            "SkillId": "shield_wall",
+            "EffectPower": 0.6
           },
           {
             "SkillId": "war_cry",
-            "Power": 0.3
+            "EffectPower": 0.6
           },
           {
-            "SkillId": "double_strike",
-            "Power": 0.3
+            "SkillId": "slam",
+            "EffectDuration": 1
           },
           {
-            "SkillId": "reckless_strike",
-            "Power": 0.3
+            "SkillId": "battle_roar",
+            "EffectPower": 0.6
           },
           {
-            "SkillId": "cleave",
-            "Power": 0.3
+            "SkillId": "berserk_blow",
+            "EffectPower": 0.6
           },
           {
             "SkillId": "blessing",
-            "Power": 0.3
+            "EffectPower": 0.6
           },
           {
             "SkillId": "smite",
-            "Power": 0.3
+            "EffectPower": 0.6
           },
           {
             "SkillId": "exploit_weakness",
-            "Power": 0.3
+            "EffectPower": 0.6
           },
           {
             "SkillId": "backstab",
-            "Power": 0.3
+            "EffectPower": 0.6
           },
           {
             "SkillId": "frost_shard",
-            "Power": 0.3
+            "EffectDuration": 1
           },
           {
-            "SkillId": "elemental_wave",
-            "Power": 0.3
+            "SkillId": "mana_barrier",
+            "EffectPower": 0.6
           },
           {
             "SkillId": "void_spike",
-            "Power": 0.3
+            "EffectPower": 0.6
           },
           {
-            "SkillId": "arcane_blast",
-            "Power": 0.3
+            "SkillId": "mana_drain",
+            "EffectPower": 0.6
           },
           {
             "SkillId": "verdant_vigor",
-            "Power": 0.3
+            "EffectPower": 0.6
           },
           {
-            "SkillId": "nature_bolt",
-            "Power": 0.3
+            "SkillId": "barkskin",
+            "EffectPower": 0.6
           },
           {
             "SkillId": "necrotic_strike",
-            "Power": 0.3
+            "EffectPower": 0.6
           },
           {
-            "SkillId": "shadow_veil",
-            "Power": 0.3
+            "SkillId": "dark_shield",
+            "EffectPower": 0.6
           }
         ]
       },
@@ -782,13 +782,13 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "volley",
+            "SkillId": "crippling_shot",
             "ManaCost": -0.2,
             "Cooldown": -1
           },
           {
             "SkillId": "venomous_shot",
-            "Power": 0.3
+            "EffectPower": 0.6
           },
           {
             "SkillId": "mark_prey",
@@ -801,16 +801,16 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "hunters_focus",
-            "Power": 0.3
+            "SkillId": "snare",
+            "EffectDuration": 1
           },
           {
-            "SkillId": "challenge",
+            "SkillId": "guard_strike",
             "ManaCost": -0.2,
             "Cooldown": -1
           },
           {
-            "SkillId": "holy_strike",
+            "SkillId": "shield_wall",
             "ManaCost": -0.2,
             "Cooldown": -1
           },
@@ -824,27 +824,27 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "double_strike",
+            "SkillId": "slam",
             "ManaCost": -0.2,
             "Cooldown": -1
           },
           {
-            "SkillId": "battle_rush",
-            "Power": 0.3
+            "SkillId": "heavy_blow",
+            "EffectPower": 0.6
           },
           {
-            "SkillId": "reckless_strike",
+            "SkillId": "battle_roar",
             "ManaCost": -0.2,
             "Cooldown": -1
           },
           {
-            "SkillId": "cleave",
+            "SkillId": "berserk_blow",
             "ManaCost": -0.2,
             "Cooldown": -1
           },
           {
             "SkillId": "primal_fury",
-            "Power": 0.3
+            "EffectPower": 0.6
           },
           {
             "SkillId": "blessing",
@@ -872,7 +872,7 @@
           },
           {
             "SkillId": "poison_dagger",
-            "Power": 0.3
+            "EffectPower": 0.6
           },
           {
             "SkillId": "frost_shard",
@@ -880,13 +880,13 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "elemental_wave",
+            "SkillId": "mana_barrier",
             "ManaCost": -0.2,
             "Cooldown": -1
           },
           {
             "SkillId": "flame_bolt",
-            "Power": 0.3
+            "EffectPower": 0.6
           },
           {
             "SkillId": "void_spike",
@@ -894,7 +894,7 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "arcane_blast",
+            "SkillId": "mana_drain",
             "ManaCost": -0.2,
             "Cooldown": -1
           },
@@ -905,16 +905,16 @@
           {
             "SkillId": "verdant_vigor",
             "ManaCost": -0.2,
-            "Cooldown": -1
+            "BuffMinutes": 60
           },
           {
-            "SkillId": "nature_bolt",
+            "SkillId": "barkskin",
             "ManaCost": -0.2,
             "Cooldown": -1
           },
           {
             "SkillId": "natures_healing",
-            "Power": 0.3
+            "EffectPower": 0.6
           },
           {
             "SkillId": "necrotic_strike",
@@ -922,13 +922,13 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "shadow_veil",
+            "SkillId": "dark_shield",
             "ManaCost": -0.2,
             "Cooldown": -1
           },
           {
             "SkillId": "soul_drain",
-            "Power": 0.3
+            "EffectPower": 0.6
           }
         ]
       }

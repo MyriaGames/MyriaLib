@@ -205,14 +205,25 @@ namespace Myria.Lib.Core.Systems
         {
             lock (_sync)
             {
+                // v0.3: free (the turn stays the actor's), with the item cooldown - as in PvE fights.
                 if (!BeginTurn(actorName, out var actor)) return false;
                 if (!actor.Inventory.Items.Contains(item)) return false;
-                if (!TickStartOfTurn(actor)) return true;
+                if (EffectProcessor.IsStunned(actor))
+                {
+                    Log.Add(new CombatLogEntry("pg.fight.log.itemStunned", actor.Name));
+                    return false;
+                }
+                if (!_skillCooldowns.TryGetValue(actor, out var cds)) _skillCooldowns[actor] = cds = new();
+                if (cds.TryGetValue(ConsumableItem.CombatCooldownKey, out var cd) && cd > 0)
+                {
+                    Log.Add(new CombatLogEntry("pg.fight.log.itemCooldown", cd));
+                    return false;
+                }
 
                 item.Use(actor);
                 actor.Inventory.ConsumeOne(item);
+                cds[ConsumableItem.CombatCooldownKey] = ConsumableItem.CombatCooldown + 1;
                 Log.Add(new CombatLogEntry("pg.fight.log.usedItem", actor.Name, item.Name));
-                EndAction(actor);
                 return true;
             }
         }
@@ -355,7 +366,7 @@ namespace Myria.Lib.Core.Systems
             {
                 // v0.3: lifesteal / mana siphon heal the caster once from the skill's total damage, not once
                 // per host (an area skill used to heal once per enemy hit).
-                var drain = EffectFactory.CreateEffect(entry.EffectId, skill.Id, skill.ScalingFactor, effectStat);
+                var drain = EffectFactory.CreateEffect(entry.EffectId, skill, effectStat);
                 if (drain == null) continue;
                 if (drain.Type == EffectType.LifeSteal)
                 {
@@ -380,7 +391,7 @@ namespace Myria.Lib.Core.Systems
                 };
                 foreach (var host in hosts)
                 {
-                    var effect = EffectFactory.CreateEffect(entry.EffectId, skill.Id, skill.ScalingFactor, effectStat);
+                    var effect = EffectFactory.CreateEffect(entry.EffectId, skill, effectStat);
                     if (effect == null) continue;
                     effect.SourceCharacterName = caster.Name;
 

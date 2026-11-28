@@ -49,6 +49,17 @@ namespace Myria.Lib.Core.Services.Builder
         /// Defaults to 10 so callers that omit it get the same result as the old flat formula.
         /// LifeSteal effects always use the flat formula regardless of this value.
         /// </param>
+        /// <summary>The effect <paramref name="id"/> as <paramref name="skill"/> (an effective,
+        /// upgraded skill) applies it: its ScalingFactor and gear-set effect bonuses (strength and
+        /// extra turns) included.</summary>
+        public static ActiveEffect? CreateEffect(string id, Myria.Lib.Core.Entities.Skills.Skill skill, int effectStat)
+        {
+            var effect = CreateEffect(id, skill.Id, skill.ScalingFactor * (1f + skill.EffectPowerBonus), effectStat);
+            if (effect != null && skill.EffectDurationBonus != 0)
+                effect.TurnsRemaining = Math.Max(1, effect.TurnsRemaining + skill.EffectDurationBonus);
+            return effect;
+        }
+
         public static ActiveEffect? CreateEffect(string id, string sourceSkillId = "", float scalingFactor = 1f, int effectStat = 10)
         {
             var def = GetDefinition(id);

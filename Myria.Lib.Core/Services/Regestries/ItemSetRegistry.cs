@@ -63,6 +63,9 @@ namespace Myria.Lib.Core.Services.Regestries
                 sum.Power += b.Power;
                 sum.ManaCost += b.ManaCost;
                 sum.Cooldown += b.Cooldown;
+                sum.EffectPower += b.EffectPower;
+                sum.EffectDuration += b.EffectDuration;
+                sum.BuffMinutes += b.BuffMinutes;
             }
             return sum;
         }

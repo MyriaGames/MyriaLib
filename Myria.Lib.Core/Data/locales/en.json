@@ -100,6 +100,8 @@
   "pg.fight.log.joined": "{0} joins the fight!",
   "pg.fight.log.fled": "{0} flees from the fight!",
   "pg.fight.log.usedItem": "{0} uses {1}.",
+  "pg.fight.log.itemCooldown": "You can use another item in {0} turn(s).",
+  "pg.fight.log.itemStunned": "{0} is stunned and can't use an item.",
   "game.npc.adventurers_guild.name": "Adventurers' Guild",
   "game.npc.adventurers_guild.desc": "A busy hall plastered with bounty notices. Members take on contracts to clear the overrun lands around town - anyone may join, whatever player guild they already belong to.",
   "quest.dyn.fetch.name": "Supplies: {0} {1}",

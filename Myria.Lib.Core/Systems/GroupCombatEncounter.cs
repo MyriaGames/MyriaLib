@@ -393,7 +393,7 @@ namespace Myria.Lib.Core.Systems
             {
                 // v0.3: lifesteal / mana siphon heal the caster once from the skill's total damage, not once
                 // per host (an area skill used to heal once per enemy hit).
-                var drain = EffectFactory.CreateEffect(entry.EffectId, skill.Id, skill.ScalingFactor, effectStat);
+                var drain = EffectFactory.CreateEffect(entry.EffectId, skill, effectStat);
                 if (drain == null) continue;
                 if (drain.Type == EffectType.LifeSteal)
                 {
@@ -419,7 +419,7 @@ namespace Myria.Lib.Core.Systems
 
                 foreach (var host in hosts)
                 {
-                    var effect = EffectFactory.CreateEffect(entry.EffectId, skill.Id, skill.ScalingFactor, effectStat);
+                    var effect = EffectFactory.CreateEffect(entry.EffectId, skill, effectStat);
                     if (effect == null) continue;
                     effect.SourceCharacterName = caster.Name;
 
@@ -434,14 +434,19 @@ namespace Myria.Lib.Core.Systems
             return true;
         }
 
+        /// <summary>Turns until <paramref name="playerName"/> may use an item again (0 = now).</summary>
+        public int GetItemCooldownRemaining(string playerName) =>
+            Characters.FirstOrDefault(c => string.Equals(c.Name, playerName, StringComparison.OrdinalIgnoreCase)) is { } c
+                ? GetSkillCooldownRemaining(c, ConsumableItem.CombatCooldownKey) : 0;
+
         /// <summary>
-        /// Uses a consumable from the acting character's own inventory - costs their turn exactly
-        /// like <see cref="CharacterAttack"/>, consumes one unit of the stack, and always targets
-        /// the user (potions; no ally-targeted items exist yet). Generates no aggro: it neither
-        /// damages nor heals anyone but the user.
+        /// Uses a consumable from the acting character's own inventory (v0.3): free - the turn stays
+        /// theirs and they act afterwards - but it starts <see cref="ConsumableItem.CombatCooldown"/>,
+        /// counted like a skill cooldown. Consumes one unit of the stack and always targets the user
+        /// (potions; no ally-targeted items exist yet). Generates no aggro.
         /// </summary>
-        /// <returns>false (no turn spent) if it isn't <paramref name="playerName"/>'s turn or
-        /// <paramref name="item"/> isn't in their inventory.</returns>
+        /// <returns>false (nothing used) if it isn't <paramref name="playerName"/>'s turn,
+        /// <paramref name="item"/> isn't in their inventory, they're stunned or the item cooldown runs.</returns>
         public bool CharacterUseItem(string playerName, ConsumableItem item)
         {
             if (IsFinished || !IsThisCharactersTurn(playerName)) return false;
@@ -449,28 +454,25 @@ namespace Myria.Lib.Core.Systems
             var user = Characters[_currentCharacterIndex];
             if (!user.Inventory.Items.Contains(item)) return false;
 
-            bool userStunned = EffectProcessor.IsStunned(user);
-            foreach (var entry in EffectProcessor.Tick(user))
-                Log.Add(entry);
-
-            if (!user.IsAlive)
+            if (EffectProcessor.IsStunned(user))
             {
-                AdvanceAfterCharacterAction();
+                Log.Add(new CombatLogEntry("pg.fight.log.itemStunned", user.Name));
                 return false;
             }
 
-            if (userStunned)
+            int cooldown = GetSkillCooldownRemaining(user, ConsumableItem.CombatCooldownKey);
+            if (cooldown > 0)
             {
-                Log.Add(new CombatLogEntry("pg.fight.effect.stunned", user.Name));
-                AdvanceAfterCharacterAction();
-                return true;
+                Log.Add(new CombatLogEntry("pg.fight.log.itemCooldown", cooldown));
+                return false;
             }
 
             item.Use(user);
             user.Inventory.ConsumeOne(item);
+            if (!_skillCooldowns.TryGetValue(user, out var userCooldowns))
+                _skillCooldowns[user] = userCooldowns = new();
+            userCooldowns[ConsumableItem.CombatCooldownKey] = ConsumableItem.CombatCooldown + 1;
             Log.Add(new CombatLogEntry("pg.fight.log.usedItem", user.Name, item.Name));
-
-            AdvanceAfterCharacterAction();
             return true;
         }
 
