@@ -164,10 +164,20 @@ namespace Myria.Lib.Core.Entities
         /// <summary>Instinct passive dodge (see <see cref="Systems.CombatSystem.HitChance"/>); only some classes have it.</summary>
         public virtual float InstinctDodge       => 0f;
 
+        /// <summary>The level gear is checked against (see <see cref="EquipmentItem.RequiredLevel"/>):
+        /// a character's level; everything else wears its gear unchecked.</summary>
+        [JsonIgnore]
+        public virtual int GearLevel => int.MaxValue;
+
+        /// <summary>Equipped pieces that count: worn pieces whose required level is reached.</summary>
+        [JsonIgnore]
+        public IEnumerable<EquipmentItem> ActiveGear =>
+            Equipped.Values.OfType<EquipmentItem>().Where(i => i.RequiredLevel <= GearLevel);
+
         public int GetBonusFromGear(Func<EquipmentItem, int> selector)
-            => Equipped.Values.Where(i => i != null).Sum(i => selector(i!));
+            => ActiveGear.Sum(selector);
 
         public float GetBonusFromGear(Func<EquipmentItem, float> selector)
-            => Equipped.Values.Where(i => i != null).Sum(i => selector(i!));
+            => ActiveGear.Sum(selector);
     }
 }

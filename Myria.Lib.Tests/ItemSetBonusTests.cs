@@ -75,10 +75,10 @@ public class ItemSetBonusTests
     public void EverySet_BoostsEveryClass_AtBothTiers()
     {
         string[] classes = { "Knight", "Barbarian", "Fighter", "SoulsKnight", "Rogue", "Archer", "Hunter", "Cleric", "ArcanMage", "ElementalMage", "Druid" };
-        Assert.Equal(2, ItemSetRegistry.All.Count);
+        Assert.Equal(5, ItemSetRegistry.All.Count);   // Grotto x2, Barrow, Aerie, Crypt
         foreach (var set in ItemSetRegistry.All)
         {
-            Assert.Equal(8, set.Items.Count);
+            Assert.InRange(set.Items.Count, 8, 9);       // the Aerie and Crypt have a physical and a caster accessory
             Assert.All(set.Items, id => Assert.Same(set, ItemSetRegistry.SetOf(id)));
             foreach (var tier in set.Tiers)
                 foreach (var cls in classes)

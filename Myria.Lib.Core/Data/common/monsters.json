@@ -311,6 +311,14 @@
       {
         "ItemId": "lich_shroud",
         "DropChance": 0.04
+      },
+      {
+        "ItemId": "soulreaver_dirk",
+        "DropChance": 0.05
+      },
+      {
+        "ItemId": "lichbone_staff",
+        "DropChance": 0.05
       }
     ],
     "RespawnSeconds": 8
@@ -497,6 +505,22 @@
     "UniqueLootTable": [
       {
         "ItemId": "crimson_scale_mail",
+        "DropChance": 0.08
+      },
+      {
+        "ItemId": "cinderwing_bow",
+        "DropChance": 0.08
+      },
+      {
+        "ItemId": "crimson_scale_jerkin",
+        "DropChance": 0.08
+      },
+      {
+        "ItemId": "ashweave_robe",
+        "DropChance": 0.08
+      },
+      {
+        "ItemId": "drakescale_talisman",
         "DropChance": 0.08
       }
     ]
@@ -916,6 +940,18 @@
       {
         "ItemId": "wardens_thornmail",
         "DropChance": 0.1
+      },
+      {
+        "ItemId": "rootwarden_cleaver",
+        "DropChance": 0.1
+      },
+      {
+        "ItemId": "rootwarden_jerkin",
+        "DropChance": 0.1
+      },
+      {
+        "ItemId": "rootwarden_band",
+        "DropChance": 0.1
       }
     ]
   },
@@ -943,6 +979,14 @@
       },
       {
         "ItemId": "blightbane_bow",
+        "DropChance": 0.06
+      },
+      {
+        "ItemId": "thornroot_dirk",
+        "DropChance": 0.06
+      },
+      {
+        "ItemId": "mossweave_robe",
         "DropChance": 0.06
       }
     ]
@@ -1044,6 +1088,14 @@
       {
         "ItemId": "emberheart_amulet",
         "DropChance": 0.05
+      },
+      {
+        "ItemId": "cinder_fang",
+        "DropChance": 0.05
+      },
+      {
+        "ItemId": "ashglass_staff",
+        "DropChance": 0.05
       }
     ]
   },
@@ -1067,6 +1119,22 @@
     "UniqueLootTable": [
       {
         "ItemId": "wardens_bone_aegis",
+        "DropChance": 0.06
+      },
+      {
+        "ItemId": "gravewarden_blade",
+        "DropChance": 0.06
+      },
+      {
+        "ItemId": "bonewhisper_bow",
+        "DropChance": 0.06
+      },
+      {
+        "ItemId": "gravewarden_plate",
+        "DropChance": 0.06
+      },
+      {
+        "ItemId": "shadowbone_jerkin",
         "DropChance": 0.06
       }
     ]

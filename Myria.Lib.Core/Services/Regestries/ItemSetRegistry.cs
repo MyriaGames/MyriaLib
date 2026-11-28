@@ -33,10 +33,11 @@ namespace Myria.Lib.Core.Services.Regestries
         /// <summary>The set an item belongs to, if any.</summary>
         public static ItemSet? SetOf(string itemId) => _byItem.TryGetValue(itemId, out var s) ? s : null;
 
-        /// <summary>How many different pieces of <paramref name="set"/> the character has equipped.</summary>
+        /// <summary>How many different pieces of <paramref name="set"/> the character has equipped
+        /// (pieces below their required level don't count, like their stats).</summary>
         public static int EquippedPieces(Character character, ItemSet set) =>
-            character.Equipped.Values.Where(i => i is not null)
-                .Select(i => i!.Id).Distinct(StringComparer.OrdinalIgnoreCase)
+            character.ActiveGear
+                .Select(i => i.Id).Distinct(StringComparer.OrdinalIgnoreCase)
                 .Count(id => set.Items.Contains(id, StringComparer.OrdinalIgnoreCase));
 
         /// <summary>Every bonus the character's equipped set pieces give right now (all reached tiers

@@ -166,6 +166,7 @@ namespace Myria.Lib.Core.Services.Builder
                 IsTool           = def.ToolType != null,
                 UpgradeCategory  = def.UpgradeCategory,
                 AllowedClasses   = def.AllowedClasses ?? new(),
+                RequiredLevel    = Math.Max(0, def.RequiredLevel),
                 BaseStats        = baseStats,
                 Bonuses          = baseStats,    // starts equal to base; scales on upgrade
             };

@@ -66,9 +66,14 @@ namespace Myria.Lib.Core.Systems.Dungeons
         /// </summary>
         public static float LevelStatExponent { get; set; } = 1f;
 
-        /// <summary>The multiplier <see cref="ScaleForLevel"/> applies in <paramref name="dungeon"/>.</summary>
+        /// <summary>The level part of the multiplier <see cref="ScaleForLevel"/> applies in <paramref name="dungeon"/>.</summary>
         public static float LevelStatScale(Dungeon? dungeon, int partyLevel) =>
-            MathF.Pow(LevelRatio(dungeon, partyLevel), LevelStatExponent);
+            MathF.Pow(LevelRatio(dungeon, partyLevel), dungeon is { LevelExponent: > 0 } d ? d.LevelExponent : LevelStatExponent);
+
+        /// <summary>The whole stat multiplier for <paramref name="dungeon"/>'s monsters: level scaling x
+        /// the dungeon's own <see cref="Dungeon.StatScale"/>.</summary>
+        public static float StatScale(Dungeon? dungeon, int partyLevel) =>
+            LevelStatScale(dungeon, partyLevel) * (dungeon?.StatScale ?? 1f);
 
         /// <summary>Levels <paramref name="monster"/> (a fresh instance) up by <paramref name="factor"/>: its
         /// STR, END, INT, SPR and base HP. DEX stays - it decides hit and dodge chances, not power.</summary>
@@ -219,7 +224,7 @@ namespace Myria.Lib.Core.Systems.Dungeons
         {
             var pack = SpawnUnscaled(room);
             var dungeon = room.IsDungeonRoom ? DungeonRegistry.GetDungeonByRoom(room) : null;
-            float level = DungeonRules.LevelStatScale(dungeon, partyLevel);
+            float level = DungeonRules.StatScale(dungeon, partyLevel);
             float hp = DungeonRules.HealthScale(dungeon, partySize);
             float dmg = DungeonRules.DamageScale(dungeon, partySize);
             if (level != 1f || hp != 1f || dmg != 1f)

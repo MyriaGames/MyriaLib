@@ -144,6 +144,10 @@ namespace Myria.Lib.Core.Entities.Characters
         [System.Text.Json.Serialization.JsonIgnore]
         public bool IsAtLevelCap => Level >= Myria.Lib.Core.Services.LevelCap.Max;
 
+        /// <summary>Gear counts once the character reaches its <see cref="EquipmentItem.RequiredLevel"/>.</summary>
+        [System.Text.Json.Serialization.JsonIgnore]
+        public override int GearLevel => Level;
+
         public void GainXp(long amount)
         {
             if (amount <= 0) return;

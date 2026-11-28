@@ -51,9 +51,23 @@ namespace Myria.Lib.Core.Entities.Items
         public float BonusCrit  => Bonuses.Crit;
         public float BonusBlock => Bonuses.Block;
 
-        public bool IsUsableBy(Character character) =>
+        /// <summary>
+        /// The character level needed to equip this piece (v0.3; 0 = none). It comes from the item
+        /// data, so it isn't saved with the item. Gear worn below its level (an old save, a level
+        /// requirement added later) stays equipped but gives nothing until the character gets there.
+        /// </summary>
+        public int RequiredLevel { get; set; }
+
+        /// <summary>Whether <paramref name="character"/>'s class may use this piece.</summary>
+        public bool FitsClass(Character character) =>
             AllowedClasses.Count == 0
             || AllowedClasses.Any(c => c.Equals(character.Class, StringComparison.OrdinalIgnoreCase));
+
+        /// <summary>Whether <paramref name="character"/> has reached <see cref="RequiredLevel"/>.</summary>
+        public bool MeetsLevel(Character character) => character.Level >= RequiredLevel;
+
+        /// <summary>Whether <paramref name="character"/> may equip this piece: right class and level.</summary>
+        public bool IsUsableBy(Character character) => FitsClass(character) && MeetsLevel(character);
 
         public override void Use(Character character) { }
 

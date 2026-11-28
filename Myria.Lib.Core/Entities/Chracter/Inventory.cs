@@ -80,9 +80,14 @@ namespace Myria.Lib.Core.Entities.Characters
                 reason = "Item not found in inventory.";
                 return false;
             }
-            if (!equipment.IsUsableBy(character))
+            if (!equipment.FitsClass(character))
             {
                 reason = "Your class cannot equip this item.";
+                return false;
+            }
+            if (!equipment.MeetsLevel(character))
+            {
+                reason = $"You need level {equipment.RequiredLevel} to equip this item.";
                 return false;
             }
 
@@ -108,7 +113,7 @@ namespace Myria.Lib.Core.Entities.Characters
                 return false;
             }
             
-            if (equipment.IsUsableBy(character))
+            if (equipment.FitsClass(character))
             {
                 System.Diagnostics.Debug.WriteLine($"[Inventory] Equipment IS usable by player (should be false for this check)");
                 return false;

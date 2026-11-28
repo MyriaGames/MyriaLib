@@ -23,5 +23,17 @@ namespace Myria.Lib.Core.Entities.Maps
         /// everything, while where they hit hard nobody gets through alone.</summary>
         public float SoloHealthScale { get; set; } = 1f;
         public float SoloDamageScale { get; set; } = 1f;
+
+        /// <summary>How much stronger this dungeon's monsters are than their templates in STR, END, INT,
+        /// SPR and base HP (v0.3), on top of level scaling. Dungeon gear grows about x3 per dungeon, and
+        /// players' power with it; the monsters keep up through their stats (their defense too, so a
+        /// party's attack doesn't simply outgrow them). 1 = unchanged.</summary>
+        public float StatScale { get; set; } = 1f;
+
+        /// <summary>How steeply this dungeon's monsters grow across its level band (v0.3; see
+        /// <c>DungeonRules.LevelStatExponent</c>, used when 0). Players change gear inside a band - the
+        /// dungeon's own drops are about x3 what they came in with - so the monsters grow faster than
+        /// the level ratio alone.</summary>
+        public float LevelExponent { get; set; }
     }
 }

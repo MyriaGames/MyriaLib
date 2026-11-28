@@ -89,7 +89,7 @@ public class DungeonPartyScalingTests
 
         Assert.Equal(atBottom.Stats.GetBase("STR"), below.Stats.GetBase("STR"));
         float ratio = DungeonRules.LevelStatScale(Grotto, top);
-        Assert.Equal((float)top / bottom, ratio, 3);
+        Assert.Equal(MathF.Pow((float)top / bottom, Grotto.LevelExponent > 0 ? Grotto.LevelExponent : DungeonRules.LevelStatExponent), ratio, 3);
         Assert.InRange(atTop.Stats.GetBase("STR"), (int)(atBottom.Stats.GetBase("STR") * ratio) - 1, (int)(atBottom.Stats.GetBase("STR") * ratio) + 1);
         Assert.Equal(atBottom.Stats.GetBase("DEX"), atTop.Stats.GetBase("DEX"));   // hit/dodge stays
         Assert.True(atTop.MaxHealth > atBottom.MaxHealth);

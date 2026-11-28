@@ -16,6 +16,8 @@ namespace Myria.Lib.Core.Models.BaseModel
         public string? ToolType { get; set; } = null;
         public List<string> AllowedClasses { get; set; } = new();
         public string? UpgradeCategory { get; set; }
+        /// <summary>Equipment: the character level needed to equip it (0 = none).</summary>
+        public int RequiredLevel { get; set; }
 
         // Consumable fields
         public int HealAmount { get; set; }
