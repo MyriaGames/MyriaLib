@@ -28,12 +28,14 @@ namespace Myria.Lib.Core.Systems.Dungeons
         /// them - a 4-5 player group with two healers cleared the Grotto every time using a handful
         /// of potions. Monster HP grows linearly per extra member; their damage grows with the square
         /// of it, so big healer-backed groups still have to work. v0.3 retune (with fights sized to the
-        /// party, see <see cref="PackPerFight"/>): +20% HP and +2% x extra² damage - at the old +30% /
-        /// +3.5% a 5-player group did worse than 3 players in the later dungeons. Each dungeon's own
+        /// party, see <see cref="PackPerFight"/>): +12% HP per member and no extra damage. Rooms hold
+        /// 2-4 monsters, so from 3 players on a group already fights the whole room; any extra scaling
+        /// only added load on the healers, and with one Cleric every extra member made a dungeon harder
+        /// (sims: Aerie 3/4/5 players 57/21/3%). Now larger groups do as well or better. Each dungeon's own
         /// difficulty is in its data (<see cref="Dungeon.HealthScale"/>), tuned with full-run simulations.
         /// </summary>
-        public static float PartyHealthPerMember { get; set; } = 0.20f;
-        public static float PartyDamagePerMemberSquared { get; set; } = 0.02f;
+        public static float PartyHealthPerMember { get; set; } = 0.12f;
+        public static float PartyDamagePerMemberSquared { get; set; } = 0f;
 
         /// <summary>
         /// Solo runs (v0.3): a player alone faces monsters with this much more max HP and damage, in every

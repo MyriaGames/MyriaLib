@@ -7,8 +7,7 @@ using Xunit;
 namespace Myria.Lib.Tests;
 
 /// <summary>
-/// Dungeon packs scale with the party (v0.3): monster HP linearly per extra member, damage with
-/// the square of it; with the party's level inside the dungeon's band; with the dungeon's own
+/// Dungeon packs scale with the party (v0.3): monster HP linearly per extra member; with the party's level inside the dungeon's band; with the dungeon's own
 /// difficulty, and its solo difficulty for a player alone. Fights take one more monster than
 /// there are fighters (2 to 5).
 /// </summary>
@@ -26,10 +25,10 @@ public class DungeonPartyScalingTests
     {
         Assert.Equal(1f, DungeonRules.PartyHealthScale(1));
         Assert.Equal(1f, DungeonRules.PartyDamageScale(1));
-        Assert.Equal(1.2f, DungeonRules.PartyHealthScale(2), 3);
-        Assert.Equal(1.8f, DungeonRules.PartyHealthScale(5), 3);
-        Assert.Equal(1.02f, DungeonRules.PartyDamageScale(2), 3);
-        Assert.Equal(1.32f, DungeonRules.PartyDamageScale(5), 3);
+        Assert.Equal(1.12f, DungeonRules.PartyHealthScale(2), 3);
+        Assert.Equal(1.48f, DungeonRules.PartyHealthScale(5), 3);
+        Assert.Equal(1f, DungeonRules.PartyDamageScale(2), 3);   // rooms don't grow with the party; damage doesn't either
+        Assert.Equal(1f, DungeonRules.PartyDamageScale(5), 3);
     }
 
     [Theory]
