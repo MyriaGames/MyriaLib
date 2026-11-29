@@ -2034,5 +2034,131 @@
         "DropChance": 0.033
       }
     ]
+  },
+  {
+    "Id": 57,
+    "Name": "monster.gloom_lynx.name",
+    "Description": "monster.gloom_lynx.desc",
+    "Type": 0,
+    "Level": 20,
+    "Exp": 176,
+    "Stats": {
+      "Strength": 603,
+      "Dexterity": 115,
+      "Endurance": 659,
+      "Intelligence": 334,
+      "Spirit": 353,
+      "BaseHealth": 364,
+      "BaseMana": 0
+    },
+    "RespawnSeconds": 7
+  },
+  {
+    "Id": 58,
+    "Name": "monster.crag_ogre.name",
+    "Description": "monster.crag_ogre.desc",
+    "Type": 5,
+    "Level": 21,
+    "Exp": 185,
+    "Stats": {
+      "Strength": 665,
+      "Dexterity": 135,
+      "Endurance": 696,
+      "Intelligence": 410,
+      "Spirit": 425,
+      "BaseHealth": 376,
+      "BaseMana": 0
+    },
+    "RespawnSeconds": 7.1
+  },
+  {
+    "Id": 59,
+    "Name": "monster.rime_gargoyle.name",
+    "Description": "monster.rime_gargoyle.desc",
+    "Type": 2,
+    "Level": 23,
+    "Exp": 205,
+    "Stats": {
+      "Strength": 679,
+      "Dexterity": 180,
+      "Endurance": 655,
+      "Intelligence": 903,
+      "Spirit": 958,
+      "BaseHealth": 338,
+      "BaseMana": 60
+    },
+    "RespawnSeconds": 7.4
+  },
+  {
+    "Id": 60,
+    "Name": "monster.highland_yeti.name",
+    "Description": "monster.highland_yeti.desc",
+    "Type": 0,
+    "Level": 24,
+    "Exp": 214,
+    "Stats": {
+      "Strength": 749,
+      "Dexterity": 200,
+      "Endurance": 693,
+      "Intelligence": 638,
+      "Spirit": 627,
+      "BaseHealth": 350,
+      "BaseMana": 0
+    },
+    "RespawnSeconds": 7.6
+  },
+  {
+    "Id": 61,
+    "Name": "monster.thunderhorn_ram.name",
+    "Description": "monster.thunderhorn_ram.desc",
+    "Type": 0,
+    "Level": 25,
+    "Exp": 223,
+    "Stats": {
+      "Strength": 881,
+      "Dexterity": 220,
+      "Endurance": 782,
+      "Intelligence": 600,
+      "Spirit": 700,
+      "BaseHealth": 385,
+      "BaseMana": 0
+    },
+    "RespawnSeconds": 7.7
+  },
+  {
+    "Id": 62,
+    "Name": "monster.pass_reaver.name",
+    "Description": "monster.pass_reaver.desc",
+    "Type": 5,
+    "Level": 27,
+    "Exp": 241,
+    "Stats": {
+      "Strength": 1053,
+      "Dexterity": 255,
+      "Endurance": 860,
+      "Intelligence": 650,
+      "Spirit": 850,
+      "BaseHealth": 405,
+      "BaseMana": 30
+    },
+    "RespawnSeconds": 8
+  },
+  {
+    "Id": 63,
+    "Name": "monster.ashwing_gryphon.name",
+    "Description": "monster.ashwing_gryphon.desc",
+    "Type": 0,
+    "Level": 28,
+    "Exp": 250,
+    "Stats": {
+      "Strength": 1056,
+      "Dexterity": 270,
+      "Endurance": 827,
+      "Intelligence": 650,
+      "Spirit": 850,
+      "BaseHealth": 381,
+      "BaseMana": 0
+    },
+    "RespawnSeconds": 8.2
   }
 ]
