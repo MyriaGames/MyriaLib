@@ -13,18 +13,19 @@ namespace Myria.Lib.Core.Services
     /// </summary>
     public static class SkillLevelingService
     {
-        // Usage-count thresholds per skill level. Placeholder curve - exact numbers are balance
-        // work (see v0.3.md), not yet tuned. Settable like Character.SkillSlotBreakpoints so a mod
-        // or a rebalance pass can replace the curve without a recompile. v0.3 revamp: up to level 50
-        // (the character level cap); a skill never levels past its character (see EffectiveLevelCap).
+        // Usage-count thresholds per skill level (v0.3, 2026-11-29: shortened so skills keep pace with
+        // their character). Level L needs about 5 + 1.25 x L x (L-1) uses: a character needs ~4L kills per
+        // level (50 L^2 XP at ~12L XP a kill) and a skill used in rotation gets ~0.7 uses a kill, so a
+        // regularly used skill reaches the character's level with room to spare (~3,100 uses for 50 of
+        // the ~3,600 a skill gets on the way). A skill never levels past its character (EffectiveLevelCap).
+        // Settable so a mod or a rebalance pass can replace the curve without a recompile.
         public static (int Uses, int Level)[] LevelBreakpoints { get; set; } =
         {
-            (10, 2), (25, 3), (50, 4), (100, 5), (175, 6), (275, 7), (400, 8), (550, 9), (750, 10),
-            (1000, 11), (1300, 12), (1650, 13), (2050, 14), (2500, 15), (3000, 16), (3550, 17), (4150, 18), (4800, 19),
-            (5500, 20), (6200, 21), (6900, 22), (7600, 23), (8300, 24), (9000, 25), (9700, 26), (10400, 27), (11100, 28),
-            (11800, 29), (12500, 30), (13200, 31), (13900, 32), (14600, 33), (15300, 34), (16000, 35), (16700, 36), (17400, 37),
-            (18100, 38), (18800, 39), (19500, 40), (20200, 41), (20900, 42), (21600, 43), (22300, 44), (23000, 45), (23700, 46),
-            (24400, 47), (25100, 48), (25800, 49), (26500, 50)
+            (10, 2), (15, 3), (20, 4), (30, 5), (45, 6), (60, 7), (75, 8), (95, 9), (120, 10), (145, 11),
+            (170, 12), (200, 13), (235, 14), (270, 15), (305, 16), (345, 17), (390, 18), (435, 19), (480, 20), (530, 21),
+            (585, 22), (640, 23), (695, 24), (755, 25), (820, 26), (885, 27), (950, 28), (1020, 29), (1095, 30), (1170, 31),
+            (1245, 32), (1325, 33), (1410, 34), (1495, 35), (1580, 36), (1670, 37), (1765, 38), (1860, 39), (1955, 40), (2055, 41),
+            (2160, 42), (2265, 43), (2370, 44), (2480, 45), (2595, 46), (2710, 47), (2825, 48), (2945, 49), (3070, 50)
         };
 
         /// <summary>Highest skill level (the character level cap).</summary>

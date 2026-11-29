@@ -148,6 +148,25 @@ public class SkillRevampTests
         Assert.Equal(EffectType.Aggro, EffectFactory.GetDefinition("taunt_minor")!.Type);
     }
 
+    /// <summary>The leveling curve keeps pace with the character (2026-11-29): a character needs ~4L kills per
+    /// level (50 L^2 XP at ~12L XP a kill), a skill used in rotation gets ~0.7 uses a kill - from skill
+    /// level 8 on, by every character level the skill has the uses for that level (below, it trails by
+    /// at most two levels).</summary>
+    [Fact]
+    public void SkillLevels_KeepPaceWithTheCharacter()
+    {
+        var usesBy = new double[SkillLevelingService.MaxSkillLevel + 3];
+        for (int level = 2; level < usesBy.Length; level++)
+            usesBy[level] = usesBy[level - 1] + 0.7 * 4 * (level - 1);   // the kills of the level just finished
+        for (int level = 2; level <= SkillLevelingService.MaxSkillLevel; level++)
+        {
+            int needed = SkillLevelingService.LevelBreakpoints.Single(b => b.Level == level).Uses;
+            double have = level >= 8 ? usesBy[level] : usesBy[level + 2];
+            Assert.True(needed <= have, $"skill level {level} needs {needed} uses, a skill has ~{have:0} by then");
+        }
+        Assert.Equal(Enumerable.Range(2, 49), SkillLevelingService.LevelBreakpoints.Select(b => b.Level));
+    }
+
     /// <summary>Every damaging skill has Damage, every healing skill a Heal - nothing scales from a factor.</summary>
     [Fact]
     public void SkillData_UsesDamageAndHeal()
