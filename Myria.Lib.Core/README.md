@@ -50,7 +50,7 @@ MyriaLib is a good fit if you're building:
 
 It's *not* a fit if you need real-time/physics-driven combat, or if you want a fully code-first content pipeline (everything here assumes JSON authoring, with the mod system built on the same assumption).
 
-MyriaLib targets **.NET 8**.
+MyriaLib targets **.NET 10**.
 
 ---
 
