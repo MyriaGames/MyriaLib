@@ -301,7 +301,7 @@
       "co1_trusted"
     ],
     "RequiredKills": {
-      "18": 8
+      "28": 8
     },
     "RequiredItems": {},
     "RewardXp": 1800,
@@ -445,7 +445,7 @@
       "corrupted_heart"
     ],
     "RequiredKills": {
-      "13": 5
+      "32": 3
     },
     "RequiredItems": {},
     "RewardXp": 17000,
@@ -485,8 +485,8 @@
     "RepeatDailyLimit": 1,
     "RepeatTotalLimit": 0,
     "RequiredKills": {
-      "18": 5,
-      "11": 5
+      "9": 5,
+      "30": 5
     },
     "RequiredItems": {},
     "RewardXp": 7000,
@@ -1244,7 +1244,7 @@
     "ReturnNpcId": "villager_ceralith",
     "RequiredLevel": 15,
     "RequiredKills": {
-      "11": 20
+      "14": 20
     },
     "RequiredItems": {},
     "RewardXp": 13840,
@@ -1637,7 +1637,7 @@
       "harpy_crossings"
     ],
     "RequiredKills": {
-      "11": 10
+      "26": 3
     },
     "RequiredItems": {},
     "RewardXp": 72000,
@@ -1673,7 +1673,7 @@
       "ancient_guardians"
     ],
     "RequiredKills": {
-      "18": 3
+      "27": 1
     },
     "RequiredItems": {},
     "RewardXp": 130000,
@@ -1994,8 +1994,8 @@
     "RepeatMaxLevel": 15,
     "RepeatTotalLimit": 0,
     "RequiredKills": {
-      "35": 3,
-      "8": 3
+      "8": 3,
+      "35": 3
     },
     "RequiredItems": {},
     "RewardXp": 320,
