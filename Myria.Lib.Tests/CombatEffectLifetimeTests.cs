@@ -36,7 +36,7 @@ public class CombatEffectLifetimeTests
     {
         Id = "test_bolt", Name = "Bolt", Description = "", ManaCost = 10,
         Type = SkillType.Magical, Target = SkillTarget.SingleEnemy,
-        ScalingFactor = 1f, StatToScaleFrom = "INT"
+        Damage = 20f, StatToScaleFrom = "INT"
     };
 
     [Fact]
