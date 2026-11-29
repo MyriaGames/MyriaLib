@@ -87,7 +87,17 @@
       "BaseHealth": 114,
       "BaseMana": 20
     },
-    "RespawnSeconds": 5.8
+    "RespawnSeconds": 5.8,
+    "UniqueLootTable": [
+      {
+        "ItemId": "stone_fragment",
+        "DropChance": 0.3
+      },
+      {
+        "ItemId": "earth_essence",
+        "DropChance": 0.25
+      }
+    ]
   },
   {
     "Id": 17,
@@ -147,7 +157,7 @@
     "Id": 12,
     "Name": "monster.maka_maka_scout.name",
     "Description": "monster.maka_maka_scout.desc",
-    "Type": 4,
+    "Type": 5,
     "Level": 7,
     "Exp": 56,
     "Stats": {
@@ -159,7 +169,17 @@
       "BaseHealth": 42,
       "BaseMana": 20
     },
-    "RespawnSeconds": 5
+    "RespawnSeconds": 5,
+    "UniqueLootTable": [
+      {
+        "ItemId": "feral_leather",
+        "DropChance": 0.3
+      },
+      {
+        "ItemId": "water_bead",
+        "DropChance": 0.15
+      }
+    ]
   },
   {
     "Id": 13,
@@ -177,13 +197,19 @@
       "BaseHealth": 41,
       "BaseMana": 40
     },
-    "RespawnSeconds": 5.2
+    "RespawnSeconds": 5.2,
+    "UniqueLootTable": [
+      {
+        "ItemId": "water_bead",
+        "DropChance": 0.3
+      }
+    ]
   },
   {
     "Id": 11,
     "Name": "monster.maka_maka_hunter.name",
     "Description": "monster.maka_maka_hunter.desc",
-    "Type": 4,
+    "Type": 5,
     "Level": 9,
     "Exp": 76,
     "Stats": {
@@ -195,7 +221,17 @@
       "BaseHealth": 41,
       "BaseMana": 30
     },
-    "RespawnSeconds": 5.4
+    "RespawnSeconds": 5.4,
+    "UniqueLootTable": [
+      {
+        "ItemId": "feral_leather",
+        "DropChance": 0.35
+      },
+      {
+        "ItemId": "water_bead",
+        "DropChance": 0.2
+      }
+    ]
   },
   {
     "Id": 14,
@@ -461,13 +497,19 @@
       "BaseHealth": 174,
       "BaseMana": 25
     },
-    "RespawnSeconds": 5.8
+    "RespawnSeconds": 5.8,
+    "UniqueLootTable": [
+      {
+        "ItemId": "fire_ash",
+        "DropChance": 0.25
+      }
+    ]
   },
   {
     "Id": 20,
     "Name": "monster.bandit_marauder.name",
     "Description": "monster.bandit_marauder.desc",
-    "Type": 4,
+    "Type": 5,
     "Level": 14,
     "Exp": 124,
     "Stats": {
@@ -479,7 +521,17 @@
       "BaseHealth": 139,
       "BaseMana": 0
     },
-    "RespawnSeconds": 6.1
+    "RespawnSeconds": 6.1,
+    "UniqueLootTable": [
+      {
+        "ItemId": "bolt_of_cloth",
+        "DropChance": 0.3
+      },
+      {
+        "ItemId": "fire_ash",
+        "DropChance": 0.15
+      }
+    ]
   },
   {
     "Id": 21,
@@ -569,7 +621,13 @@
       "BaseHealth": 356,
       "BaseMana": 60
     },
-    "RespawnSeconds": 7.9
+    "RespawnSeconds": 7.9,
+    "UniqueLootTable": [
+      {
+        "ItemId": "wind_whisper",
+        "DropChance": 0.3
+      }
+    ]
   },
   {
     "Id": 26,
@@ -859,7 +917,7 @@
     "Id": 35,
     "Name": "monster.maka_maka_youth.name",
     "Description": "monster.maka_maka_youth.desc",
-    "Type": 4,
+    "Type": 5,
     "Level": 4,
     "Exp": 36,
     "Stats": {
@@ -871,7 +929,17 @@
       "BaseHealth": 25,
       "BaseMana": 10
     },
-    "RespawnSeconds": 4.6
+    "RespawnSeconds": 4.6,
+    "UniqueLootTable": [
+      {
+        "ItemId": "feral_leather",
+        "DropChance": 0.25
+      },
+      {
+        "ItemId": "water_bead",
+        "DropChance": 0.1
+      }
+    ]
   },
   {
     "Id": 36,
