@@ -8,8 +8,8 @@
     "MaxLevel": 50,
     "HealthScale": 2.484,
     "DamageScale": 1.776,
-    "SoloHealthScale": 1.154,
-    "SoloDamageScale": 1.207,
+    "SoloHealthScale": 1.083,
+    "SoloDamageScale": 1.133,
     "StatScale": 8.8,
     "LevelExponent": 6.48
   },
@@ -33,10 +33,10 @@
     "RoomIds": [ 81, 82, 83, 84, 85, 86, 87, 88, 89 ],
     "MinLevel": 20,
     "MaxLevel": 30,
-    "HealthScale": 1.182,
-    "DamageScale": 0.852,
-    "SoloHealthScale": 1.556,
-    "SoloDamageScale": 1.492,
+    "HealthScale": 1.307,
+    "DamageScale": 0.942,
+    "SoloHealthScale": 1.438,
+    "SoloDamageScale": 1.38,
     "StatScale": 1.6,
     "LevelExponent": 3.34
   },
@@ -49,8 +49,8 @@
     "MaxLevel": 40,
     "HealthScale": 2.06,
     "DamageScale": 1.536,
-    "SoloHealthScale": 1.178,
-    "SoloDamageScale": 1.227,
+    "SoloHealthScale": 1.249,
+    "SoloDamageScale": 1.301,
     "StatScale": 3.5,
     "LevelExponent": 4.38
   }

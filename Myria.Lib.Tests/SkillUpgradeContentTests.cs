@@ -34,8 +34,12 @@ public class SkillUpgradeContentTests
         foreach (var s in _skills)
         {
             Assert.True(s.UpgradeOptions.Count > 0, $"{s.Id} has no upgrade options");
-            var levels = s.UpgradeOptions.Select(o => o.RequiredLevel).ToHashSet();
-            Assert.True(levels.Contains(1) && levels.Contains(6) && levels.Contains(11),
+            var levels = s.UpgradeOptions.Select(o => Math.Max(o.RequiredLevel, s.MinLevel)).ToHashSet();
+            bool tiers = s.MinLevel <= 1
+                ? levels.Contains(1) && levels.Contains(6) && levels.Contains(11)
+                // a skill learnt late has its tiers from its unlock level on (25/30/35, 35/40/45, 45/48/50)
+                : levels.Contains(s.MinLevel) && levels.Count >= 3 && levels.Max() <= MaxSkillLevel;
+            Assert.True(tiers,
                 $"{s.Id} is missing a tier (has levels {string.Join(",", levels.Order())})");
         }
     }

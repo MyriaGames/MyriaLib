@@ -63,11 +63,24 @@ namespace Myria.Lib.Core.Services
             var progress = character.SkillProgress.FirstOrDefault(p => p.SkillId == skillId);
             if (progress == null)
             {
-                progress = new SkillProgress { SkillId = skillId };
+                progress = new SkillProgress { SkillId = skillId, Level = MinLevelOf(skillId) };
                 character.SkillProgress.Add(progress);
             }
             return progress;
         }
+
+        /// <summary>
+        /// The level <paramref name="usageCount"/> uses give a skill unlocked at character level
+        /// <paramref name="minLevel"/> (v0.3, 2026-11-29): it starts at its unlock level and climbs the curve
+        /// from there - a skill learnt at 25 is level 25 at once and its next levels come quickly, so a
+        /// late skill isn't stuck far below its character. Skills from level 1 work as before.
+        /// </summary>
+        public static int ResolveLevel(int usageCount, int minLevel) =>
+            Math.Max(1, minLevel) - 1 + ResolveLevel(usageCount);
+
+        /// <summary>The skill's unlock level (1 when unknown).</summary>
+        public static int MinLevelOf(string skillId) =>
+            Math.Max(1, Myria.Lib.Core.Services.Builder.SkillFactory.GetSkill(skillId)?.MinLevel ?? 1);
 
         public static int ResolveLevel(int usageCount)
         {
@@ -85,8 +98,10 @@ namespace Myria.Lib.Core.Services
         public static void RecalculateLevelAndPoints(Character character, string skillId)
         {
             var progress = GetOrCreate(character, skillId);
-            progress.Level = Math.Min(ResolveLevel(progress.UsageCount), EffectiveLevelCap(character));
-            int earned = Math.Max(0, (progress.Level - 1) * PointsPerLevel);
+            int minLevel = MinLevelOf(skillId);
+            progress.Level = Math.Min(ResolveLevel(progress.UsageCount, minLevel), EffectiveLevelCap(character));
+            // points for the levels gained since the unlock (a late skill doesn't start with a pile of them)
+            int earned = Math.Max(0, (progress.Level - minLevel) * PointsPerLevel);
             progress.UnspentPoints = Math.Max(0, earned - progress.PurchasedUpgradeIds.Count);
         }
 
@@ -175,7 +190,7 @@ namespace Myria.Lib.Core.Services
         {
             var progress = character.SkillProgress.FirstOrDefault(p => p.SkillId == baseSkill.Id);
             // never past the character's level (a stored level from before a cap counts as capped)
-            int level = Math.Min(progress?.Level ?? 1, EffectiveLevelCap(character));
+            int level = Math.Min(progress?.Level ?? Math.Max(1, baseSkill.MinLevel), EffectiveLevelCap(character));
 
             // 0 at level 1, 1 once the cost fade is over at NerfFadeReferenceLevel.
             float fade = NerfFadeReferenceLevel <= 1 ? 1f

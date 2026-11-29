@@ -167,6 +167,48 @@ public class SkillRevampTests
         Assert.Equal(Enumerable.Range(2, 49), SkillLevelingService.LevelBreakpoints.Select(b => b.Level));
     }
 
+    /// <summary>A skill learnt late (v0.3, 2026-11-29: unlocked at 25/35/45) starts at its unlock level, climbs
+    /// from there, and earns points only for the levels after its unlock.</summary>
+    [Fact]
+    public void ALateSkill_StartsAtItsUnlockLevel()
+    {
+        var c = TestHelpers.CreateCharacter(level: 40);
+        c.Class = "Knight";
+        var judgement = SkillFactory.GetSkill("judgement")!;
+        Assert.Equal(35, judgement.MinLevel);
+
+        var fresh = SkillLevelingService.ResolveEffectiveSkill(c, judgement);
+        Assert.Equal(judgement.Damage * SkillLevelingService.LevelPower(35), fresh.Damage, 1);
+
+        var progress = SkillLevelingService.GetOrCreate(c, judgement.Id);
+        Assert.Equal(35, progress.Level);
+        Assert.Equal(0, progress.UnspentPoints);
+        progress.UsageCount = SkillLevelingService.LevelBreakpoints.First(b => b.Level == 4).Uses;
+        SkillLevelingService.RecalculateLevelAndPoints(c, judgement.Id);
+        Assert.Equal(38, progress.Level);                                   // 3 levels of uses on top of 35
+        Assert.Equal(3 * SkillLevelingService.PointsPerLevel, progress.UnspentPoints);
+
+        progress.UsageCount = SkillLevelingService.LevelBreakpoints.First(b => b.Level == 20).Uses;
+        SkillLevelingService.RecalculateLevelAndPoints(c, judgement.Id);
+        Assert.Equal(40, progress.Level);                                   // never past the character
+    }
+
+    /// <summary>Every class has eight skills: the five from level 1 and three new ones at 25, 35 and 45.</summary>
+    [Fact]
+    public void EveryClass_LearnsThreeMoreSkills_At25_35_45()
+    {
+        foreach (var cls in new[] { "Knight", "Barbarian", "Fighter", "SoulsKnight", "Rogue", "Archer", "Hunter", "Cleric", "ArcanMage", "ElementalMage", "Druid" })
+        {
+            var late = SkillFactory.All.Where(s => s.Class == cls && s.MinLevel > 1).Select(s => s.MinLevel).OrderBy(l => l);
+            Assert.Equal(new[] { 25, 35, 45 }, late);
+        }
+        var c = TestHelpers.CreateCharacter(level: 30);
+        c.Class = "Cleric";
+        SkillFactory.UpdateSkills(c);
+        Assert.Contains(c.Skills, s => s.Id == "purify");
+        Assert.DoesNotContain(c.Skills, s => s.Id == "sanctuary");
+    }
+
     /// <summary>Every damaging skill has Damage, every healing skill a Heal - nothing scales from a factor.</summary>
     [Fact]
     public void SkillData_UsesDamageAndHeal()

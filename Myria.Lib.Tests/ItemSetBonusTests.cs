@@ -178,15 +178,20 @@ public class ItemSetBonusTests
         }
     }
 
-    /// <summary>Every set boosts a different skill per class, as far as the class has skills (5 each so far:
-    /// the first five sets never repeat one).</summary>
+    /// <summary>Every set boosts a different skill per class (2026-11-29: three new skills per class, so
+    /// no set repeats one) - and a skill the character already has when the set can be worn.</summary>
     [Fact]
-    public void EachSet_BoostsADifferentSkill()
+    public void EachSet_BoostsADifferentSkill_ThatTheWearerHas()
     {
-        var lead = ItemSetRegistry.All
-            .Select(s => s.Tiers.First().Bonuses.ToDictionary(b => SkillFactory.GetSkill(b.SkillId)!.Class, b => b.SkillId)).ToList();
+        var sets = ItemSetRegistry.All;
+        var lead = sets.Select(s => s.Tiers.First().Bonuses.ToDictionary(b => SkillFactory.GetSkill(b.SkillId)!.Class, b => b.SkillId)).ToList();
         foreach (var cls in lead[0].Keys)
-            Assert.Equal(5, lead.Take(5).Select(l => l[cls]).Distinct().Count());
+            Assert.Equal(sets.Count, lead.Select(l => l[cls]).Distinct().Count());
+        for (int i = 0; i < sets.Count; i++)
+        {
+            int setLevel = Piece(sets[i].Items[0]).RequiredLevel;
+            Assert.All(lead[i].Values, id => Assert.True(SkillFactory.GetSkill(id)!.MinLevel <= setLevel, $"{sets[i].Id}: {id}"));
+        }
     }
 
     /// <summary>The effect bonus is the same in every set: Rare +20%, Epic +25%.</summary>

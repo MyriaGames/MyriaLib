@@ -23,7 +23,7 @@
     "Description": "A powerful toxin dealing heavy damage each turn.",
     "Type": "Poison",
     "Duration": 7,
-    "Magnitude": 20,
+    "Magnitude": 45,
     "StatName": ""
   },
   {
@@ -68,7 +68,7 @@
     "Description": "Restores a steady amount of HP each turn for an extended duration.",
     "Type": "HpRegen",
     "Duration": 10,
-    "Magnitude": 15,
+    "Magnitude": 20,
     "StatName": ""
   },
   {
@@ -176,7 +176,7 @@
     "Description": "Greatly increases physical attack for a short time.",
     "Type": "StatBuff",
     "Duration": 3,
-    "Magnitude": 20,
+    "Magnitude": 70,
     "StatName": "ATK"
   },
   {
@@ -212,7 +212,7 @@
     "Description": "Sharply increases physical defense for one turn.",
     "Type": "StatBuff",
     "Duration": 1,
-    "Magnitude": 20,
+    "Magnitude": 60,
     "StatName": "DEF"
   },
   {
@@ -221,7 +221,7 @@
     "Description": "Sharply increases magic defense for one turn.",
     "Type": "StatBuff",
     "Duration": 1,
-    "Magnitude": 20,
+    "Magnitude": 60,
     "StatName": "MDEF"
   },
   {
