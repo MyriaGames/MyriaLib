@@ -30,8 +30,9 @@ namespace Myria.Lib.Core.Services.Formatter
             };
             int first = Array.FindIndex(seq, x => x.val != 0);
             if (first < 0) return $"0 B";
-            int second = Math.Min(first + 1, seq.Length - 1);
-            if (seq[second].val == 0) return $"{seq[first].val.ToString("N0", nfi)} {seq[first].unit}";
+            int second = first + 1;
+            // Bronze only (no second unit) or a zero second unit: just the first ("60 B", not "60 B 60 B").
+            if (second >= seq.Length || seq[second].val == 0) return $"{seq[first].val.ToString("N0", nfi)} {seq[first].unit}";
             return $"{seq[first].val.ToString("N0", nfi)} {seq[first].unit} {seq[second].val.ToString("N0", nfi)} {seq[second].unit}";
         }
 

@@ -1242,13 +1242,13 @@
     "Description": "quest.boar_hunting.desc",
     "GiverNpcId": "villager_lumina",
     "ReturnNpcId": "villager_ceralith",
-    "RequiredLevel": 15,
+    "RequiredLevel": 9,
     "RequiredKills": {
       "14": 20
     },
     "RequiredItems": {},
-    "RewardXp": 13840,
-    "RewardGold": 1250,
+    "RewardXp": 5000,
+    "RewardGold": 400,
     "AcceptDialog": [
       {
         "Speaker": "npc",

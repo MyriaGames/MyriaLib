@@ -70,6 +70,16 @@ public class MoneyTests
         var money = Money.FromComponents(0, 0, 1, 0, 0); // 1 gold = 1,000,000 bronze
         Assert.Equal("1,000,000 Bronze", money.ToString("B", System.Globalization.CultureInfo.InvariantCulture));
     }
+
+    [Theory]
+    [InlineData(60L, "60 B")]                 // bronze only: printed once (was "60 B 60 B", MONO-012)
+    [InlineData(1_060L, "1 S 60 B")]
+    [InlineData(2_000_000L, "2 G")]           // zero second unit is left out
+    [InlineData(0L, "0 B")]
+    public void ToString_CompactFormat_ShowsAtMostTwoUnits(long bronze, string expected)
+    {
+        Assert.Equal(expected, new Money(bronze).ToString("C", System.Globalization.CultureInfo.InvariantCulture));
+    }
 }
 
 public class MoneyBagTests
