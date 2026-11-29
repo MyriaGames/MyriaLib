@@ -73,7 +73,12 @@ namespace Myria.Lib.Core.Entities.Characters
 
         /// <summary>Equips exactly <paramref name="equipment"/> (an instance in this inventory),
         /// putting whatever was in its slot back into the inventory.</summary>
-        public bool SwapEquipment(EquipmentItem? equipment, Character character, out string? reason)
+        public bool SwapEquipment(EquipmentItem? equipment, Character character, out string? reason) =>
+            SwapEquipment(equipment, character, null, out reason);
+
+        /// <summary>Equips <paramref name="equipment"/> into <paramref name="slotKey"/> (one of its slots,
+        /// e.g. a particular ring slot) - or, without one, its first free slot.</summary>
+        public bool SwapEquipment(EquipmentItem? equipment, Character character, string? slotKey, out string? reason)
         {
             if (equipment is null || !Items.Contains(equipment))
             {
@@ -93,109 +98,37 @@ namespace Myria.Lib.Core.Entities.Characters
 
             System.Diagnostics.Debug.WriteLine($"[Inventory] Swapping {equipment.SlotType} slot: {equipment.Name}");
 
-            var previous = character.Equipped.GetValueOrDefault(equipment.SlotType);
-            character.Equipped[equipment.SlotType] = equipment;
+            string? slot = character.EquipSlotFor(equipment, slotKey);
+            if (slot is null)
+            {
+                reason = slotKey is null ? "This item can't be equipped." : "This item doesn't fit that slot.";
+                return false;
+            }
+            // v0.3 revamp: a two-handed weapon and an off-hand piece don't go together
+            if (equipment.SlotType == EquipmentType.OffHand && character.WeaponSlot is { TwoHanded: true })
+            {
+                reason = "Your weapon needs both hands.";
+                return false;
+            }
+            var previous = character.Equipped.GetValueOrDefault(slot);
+            var offHand = equipment.SlotType == EquipmentType.Weapon && equipment.TwoHanded ? character.OffHandSlot : null;
+            character.Equipped[slot] = equipment;
             RemoveItem(equipment);
             if (previous != null) AddItem(previous, character);
+            if (offHand != null)
+            {
+                character.OffHandSlot = null;
+                AddItem(offHand, character);
+            }
             reason = null;
             return true;
         }
+        /// <summary>Unequips the worn piece named <paramref name="itemname"/> (any slot) into the bag.</summary>
         public bool UnequipItem(string itemname, Character character)
         {
-            System.Diagnostics.Debug.WriteLine($"[Inventory] UnequipItem called for: {itemname}");
-            
-            var match = InventoryUtils.ResolveInventoryItem(itemname, character);
-            System.Diagnostics.Debug.WriteLine($"[Inventory] Resolved item: {match?.Name ?? "NULL"}");
-            
-            if (match is not EquipmentItem equipment)
-            {
-                System.Diagnostics.Debug.WriteLine($"[Inventory] Item is not EquipmentItem");
-                return false;
-            }
-            
-            if (equipment.FitsClass(character))
-            {
-                System.Diagnostics.Debug.WriteLine($"[Inventory] Equipment IS usable by player (should be false for this check)");
-                return false;
-            }
-
-            System.Diagnostics.Debug.WriteLine($"[Inventory] Equipment found: {equipment.Name}, SlotType: {equipment.SlotType}");
-            
-            switch (equipment.SlotType)
-            {
-                case EquipmentType.Weapon:
-                    {
-                        System.Diagnostics.Debug.WriteLine($"[Inventory] Unequipping from Weapon slot");
-                        
-                        if (character.WeaponSlot == null)
-                        {
-                            System.Diagnostics.Debug.WriteLine($"[Inventory] Weapon slot is empty");
-                            return false;
-                        }
-                        
-                        EquipmentItem we = character.WeaponSlot;
-                        System.Diagnostics.Debug.WriteLine($"[Inventory] Adding unequipped weapon to inventory: {we.Name}");
-                        
-                        if (AddItem(we, character))
-                        {
-                            System.Diagnostics.Debug.WriteLine($"[Inventory] Item added successfully, clearing weapon slot");
-                            character.WeaponSlot = null;
-                            return true;
-                        }
-                        
-                        System.Diagnostics.Debug.WriteLine($"[Inventory] Failed to add item to inventory (inventory full?)");
-                        return false;
-                    }
-                case EquipmentType.Armor:
-                    {
-                        System.Diagnostics.Debug.WriteLine($"[Inventory] Unequipping from Armor slot");
-                        
-                        if (character.ArmorSlot == null)
-                        {
-                            System.Diagnostics.Debug.WriteLine($"[Inventory] Armor slot is empty");
-                            return false;
-                        }
-                        
-                        EquipmentItem arm = character.ArmorSlot;
-                        System.Diagnostics.Debug.WriteLine($"[Inventory] Adding unequipped armor to inventory: {arm.Name}");
-                        
-                        if (AddItem(arm, character))
-                        { 
-                            System.Diagnostics.Debug.WriteLine($"[Inventory] Item added successfully, clearing armor slot");
-                            character.ArmorSlot = null;
-                            return true;
-                        }
-                        
-                        System.Diagnostics.Debug.WriteLine($"[Inventory] Failed to add item to inventory (inventory full?)");
-                        return false;
-                    }
-                case EquipmentType.Accessory:
-                    {
-                        System.Diagnostics.Debug.WriteLine($"[Inventory] Unequipping from Accessory slot");
-                        
-                        if (character.AccessorySlot == null)
-                        {
-                            System.Diagnostics.Debug.WriteLine($"[Inventory] Accessory slot is empty");
-                            return false;
-                        }
-                        
-                        EquipmentItem accs = character.AccessorySlot;
-                        System.Diagnostics.Debug.WriteLine($"[Inventory] Adding unequipped accessory to inventory: {accs.Name}");
-                        
-                        if (AddItem(accs, character))
-                        {
-                            System.Diagnostics.Debug.WriteLine($"[Inventory] Item added successfully, clearing accessory slot");
-                            character.AccessorySlot = null;
-                            return true;
-                        }
-                        
-                        System.Diagnostics.Debug.WriteLine($"[Inventory] Failed to add item to inventory (inventory full?)");
-                        return false;
-                    }
-            }
-            
-            System.Diagnostics.Debug.WriteLine($"[Inventory] UnequipItem failed - unknown slot type");
-            return false;
+            var slot = character.Equipped.FirstOrDefault(kv =>
+                kv.Value?.Name.Equals(itemname, StringComparison.OrdinalIgnoreCase) == true).Key;
+            return slot is not null && UnequipSlot(slot, character);
         }
 
         /// <summary>
@@ -204,11 +137,8 @@ namespace Myria.Lib.Core.Entities.Characters
         /// is already empty or the inventory has no room for the returned item.
         /// <para>
         /// This is the single implementation single-player (EquipmentViewModel.ExecuteUnequip) and
-        /// multiplayer (GameHub.UnequipItem) both now call — previously each had its own identical
-        /// by-slot-type logic hand-duplicated independently. Not to be confused with the older
-        /// <see cref="UnequipItem(string, Character)"/> overload above, which resolves by item name
-        /// against the loose inventory list — that can never actually match an equipped item (it
-        /// isn't in that list) and is unrelated to this method.
+        /// multiplayer (GameHub.UnequipItem) both call. <paramref name="slotType"/> is a slot key
+        /// (EquipmentType.AllSlots: Weapon, OffHand, ..., Ring1-Ring6, Accessory, Tool:Ore, ...).
         /// </para>
         /// </summary>
         public bool UnequipSlot(string slotType, Character character)

@@ -31,25 +31,38 @@ public class CombatApiTests
     }
 
     [Fact]
-    public void SkillDamage_IsRawSquaredOverRawPlusDefense()
+    public void SkillDamage_IsAttackPlusDamage_ThroughTheArmorCurve()
     {
         var caster = new Character("C", new Stats()) { Class = "Fighter" };
-        var skill = new Skill { Id = "x", ScalingFactor = 2f, StatToScaleFrom = "ATK", Type = SkillType.Physical };
+        var skill = new Skill { Id = "x", Damage = 40f, StatToScaleFrom = "ATK", Type = SkillType.Physical };
         var target = new TestCombatant { TotalPhysicalDefense = 50 };
 
-        float raw = caster.TotalPhysicalAttack * 2f;
-        Assert.Equal(Math.Max(1, (int)(raw * raw / (raw + 50))), CombatSystem.SkillDamage(caster, skill, target));
+        float atk = caster.TotalPhysicalAttack;
+        Assert.Equal(Math.Max(1, (int)((atk + 40f) * atk / (atk + 50f))), CombatSystem.SkillDamage(caster, skill, target));
         Assert.Equal(0, CombatSystem.SkillDamage(caster, new Skill { IsHealing = true, StatToScaleFrom = "SPR" }, target));
     }
 
     [Fact]
-    public void SkillStats_MapIntToMatk_AndEffectsToThePrimaryStat()
+    public void SkillStats_MapIntToMatk()
     {
         var caster = new Character("C", new Stats()) { Class = "Druid" };
-        var skill = new Skill { StatToScaleFrom = "INT", ScalingFactor = 1.5f, IsHealing = true };
+        var skill = new Skill { StatToScaleFrom = "INT", Heal = 100f, IsHealing = true };
 
         Assert.Equal(caster.TotalMagicAttack, CombatSystem.SkillBaseStat(caster, skill));
-        Assert.Equal(caster.TotalINT, CombatSystem.SkillEffectStat(caster, skill));
-        Assert.Equal((int)(caster.TotalMagicAttack * 1.5f), CombatSystem.SkillHeal(caster, skill));
+    }
+
+    /// <summary>v0.3 revamp: the skill's Heal is the heal; the healer's stat adds up to 10%, approached
+    /// but never reached - Heal x (1 + 10% x S / (S + Heal)).</summary>
+    [Fact]
+    public void SkillHeal_IsTheSkillsHeal_StatsAddLessThanTenPercent()
+    {
+        var caster = new Character("C", new Stats()) { Class = "Cleric" };
+        var skill = new Skill { StatToScaleFrom = "SPR", Heal = 100f, IsHealing = true };
+        float s = CombatSystem.SkillBaseStat(caster, skill);
+        Assert.Equal((int)(100f * (1f + 0.1f * s / (s + 100f))), CombatSystem.SkillHeal(caster, skill));
+
+        caster.Stats.SetBase("SPR", 1_000_000);
+        int huge = CombatSystem.SkillHeal(caster, skill);
+        Assert.InRange(huge, 100, 109);
     }
 }

@@ -30,7 +30,7 @@ public class RuneEvaluatorTests
         CoreWordId = "ember",
         Class = "RunicMage",
         BaseManaCost = 20,
-        BaseScalingFactor = 1.0f,
+        BaseDamage = 100f,
         StatToScaleFrom = "MATK",
         Target = "SingleEnemy",
         IsHealing = false,
@@ -63,8 +63,8 @@ public class RuneEvaluatorTests
             var result = RuneEvaluator.Evaluate(MakeTestRune(), new List<RuneWord> { words[1] });
 
             Assert.NotNull(result);
-            // Same family always resolves to Support: 1.0 + 1 * SupportBonus(0.25) = 1.25
-            Assert.Equal(1.25f, result!.ScalingFactor, precision: 3);
+            // Same family always resolves to Support: 100 x (1 + 1 * SupportBonus(0.25)) = 125
+            Assert.Equal(125f, result!.Damage, precision: 3);
             Assert.Equal(20, result.ManaCost); // unchanged — no Neutral pairs
             Assert.Equal("Test Rune: Blaze", result.Name);
             Assert.Equal("rune_test_rune_blaze", result.Id);
@@ -89,8 +89,8 @@ public class RuneEvaluatorTests
             var result = RuneEvaluator.Evaluate(MakeTestRune(), new List<RuneWord> { words[1] });
 
             Assert.NotNull(result);
-            // 1.0 + 1 * ContradictionBonus(0.20) = 1.20
-            Assert.Equal(1.20f, result!.ScalingFactor, precision: 3);
+            // 100 x (1 + 1 * ContradictionBonus(0.20)) = 120
+            Assert.Equal(120f, result!.Damage, precision: 3);
             Assert.Equal(20, result.ManaCost);
         });
     }
@@ -110,7 +110,7 @@ public class RuneEvaluatorTests
             var result = RuneEvaluator.Evaluate(MakeTestRune(), new List<RuneWord> { words[1] });
 
             Assert.NotNull(result);
-            Assert.Equal(1.0f, result!.ScalingFactor, precision: 3); // Neutral doesn't touch scaling
+            Assert.Equal(100f, result!.Damage, precision: 3); // Neutral doesn't touch damage
             // Both words in the pair count toward the penalty once each: 20 + 2 * NeutralMpPenalty(15) = 50
             Assert.Equal(50, result.ManaCost);
         });
@@ -136,7 +136,7 @@ public class RuneEvaluatorTests
             var result = RuneEvaluator.Evaluate(MakeTestRune(), new List<RuneWord> { words[1] });
 
             Assert.NotNull(result);
-            Assert.Equal(1.25f, result!.ScalingFactor, precision: 3); // Support, not Neutral
+            Assert.Equal(125f, result!.Damage, precision: 3); // Support, not Neutral
             Assert.Equal(20, result.ManaCost); // no Neutral penalty applied
         });
     }

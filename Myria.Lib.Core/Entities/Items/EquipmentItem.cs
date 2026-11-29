@@ -6,6 +6,8 @@ namespace Myria.Lib.Core.Entities.Items
     public class EquipmentItem : Item
     {
         public string SlotType { get; set; } = Myria.Lib.Core.Systems.Enums.EquipmentType.Weapon;
+        /// <summary>A two-handed primary weapon: the off-hand slot stays empty while it is worn.</summary>
+        public bool TwoHanded { get; set; }
         public override int BuyPrice { get; set; } = 300;
 
         /// <summary>Equipment doesn't stack: each piece carries its own upgrade level and craft

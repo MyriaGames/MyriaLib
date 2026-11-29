@@ -305,40 +305,124 @@
     },
     "UniqueLootTable": [
       {
-        "ItemId": "wardens_bone_aegis",
-        "DropChance": 0.05
+        "ItemId": "gravewarden_greataxe",
+        "DropChance": 0.015
       },
       {
-        "ItemId": "lich_shroud",
-        "DropChance": 0.05
+        "ItemId": "gravewarden_hatchet",
+        "DropChance": 0.015
       },
       {
-        "ItemId": "soulbound_phylactery",
-        "DropChance": 0.05
+        "ItemId": "gravewarden_shield",
+        "DropChance": 0.015
       },
       {
         "ItemId": "gravewarden_blade",
-        "DropChance": 0.05
+        "DropChance": 0.015
       },
       {
         "ItemId": "bonewhisper_bow",
-        "DropChance": 0.05
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "gravewarden_parrying_dagger",
+        "DropChance": 0.015
       },
       {
         "ItemId": "soulreaver_dirk",
-        "DropChance": 0.05
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "gravewarden_scepter",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "gravewarden_tome",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "gravewarden_orb",
+        "DropChance": 0.015
       },
       {
         "ItemId": "lichbone_staff",
-        "DropChance": 0.05
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "gravewarden_plate_helm",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "gravewarden_plate_gloves",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "gravewarden_plate_pants",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "gravewarden_plate_boots",
+        "DropChance": 0.015
       },
       {
         "ItemId": "gravewarden_plate",
-        "DropChance": 0.05
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "gravewarden_leather_hood",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "gravewarden_leather_gloves",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "gravewarden_leather_pants",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "gravewarden_leather_boots",
+        "DropChance": 0.015
       },
       {
         "ItemId": "shadowbone_jerkin",
-        "DropChance": 0.05
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "gravewarden_cloth_circlet",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "gravewarden_cloth_gloves",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "gravewarden_cloth_pants",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "gravewarden_cloth_boots",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "lich_shroud",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "wardens_bone_aegis",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "soulbound_phylactery",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "gravewarden_ring",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "gravewarden_signet",
+        "DropChance": 0.015
       }
     ],
     "RespawnSeconds": 8
@@ -524,40 +608,124 @@
     "RespawnSeconds": 8,
     "UniqueLootTable": [
       {
-        "ItemId": "crimsonwing_mail",
-        "DropChance": 0.08
+        "ItemId": "crimsonwing_greataxe",
+        "DropChance": 0.024
+      },
+      {
+        "ItemId": "crimsonwing_hatchet",
+        "DropChance": 0.024
+      },
+      {
+        "ItemId": "crimsonwing_shield",
+        "DropChance": 0.024
       },
       {
         "ItemId": "crimsonwing_blade",
-        "DropChance": 0.08
-      },
-      {
-        "ItemId": "crimsonwing_pendant",
-        "DropChance": 0.08
+        "DropChance": 0.024
       },
       {
         "ItemId": "crimsonwing_bow",
-        "DropChance": 0.08
+        "DropChance": 0.024
+      },
+      {
+        "ItemId": "crimsonwing_parrying_dagger",
+        "DropChance": 0.024
       },
       {
         "ItemId": "crimsonwing_talon",
-        "DropChance": 0.08
+        "DropChance": 0.024
+      },
+      {
+        "ItemId": "crimsonwing_scepter",
+        "DropChance": 0.024
+      },
+      {
+        "ItemId": "crimsonwing_tome",
+        "DropChance": 0.024
+      },
+      {
+        "ItemId": "crimsonwing_orb",
+        "DropChance": 0.024
       },
       {
         "ItemId": "crimsonwing_staff",
-        "DropChance": 0.08
+        "DropChance": 0.024
+      },
+      {
+        "ItemId": "crimsonwing_plate_helm",
+        "DropChance": 0.024
+      },
+      {
+        "ItemId": "crimsonwing_plate_gloves",
+        "DropChance": 0.024
+      },
+      {
+        "ItemId": "crimsonwing_plate_pants",
+        "DropChance": 0.024
+      },
+      {
+        "ItemId": "crimsonwing_plate_boots",
+        "DropChance": 0.024
+      },
+      {
+        "ItemId": "crimsonwing_mail",
+        "DropChance": 0.024
+      },
+      {
+        "ItemId": "crimsonwing_leather_hood",
+        "DropChance": 0.024
+      },
+      {
+        "ItemId": "crimsonwing_leather_gloves",
+        "DropChance": 0.024
+      },
+      {
+        "ItemId": "crimsonwing_leather_pants",
+        "DropChance": 0.024
+      },
+      {
+        "ItemId": "crimsonwing_leather_boots",
+        "DropChance": 0.024
       },
       {
         "ItemId": "crimsonwing_jerkin",
-        "DropChance": 0.08
+        "DropChance": 0.024
+      },
+      {
+        "ItemId": "crimsonwing_cloth_circlet",
+        "DropChance": 0.024
+      },
+      {
+        "ItemId": "crimsonwing_cloth_gloves",
+        "DropChance": 0.024
+      },
+      {
+        "ItemId": "crimsonwing_cloth_pants",
+        "DropChance": 0.024
+      },
+      {
+        "ItemId": "crimsonwing_cloth_boots",
+        "DropChance": 0.024
       },
       {
         "ItemId": "crimsonwing_robe",
-        "DropChance": 0.08
+        "DropChance": 0.024
+      },
+      {
+        "ItemId": "crimsonwing_pendant",
+        "DropChance": 0.024
       },
       {
         "ItemId": "crimsonwing_talisman",
-        "DropChance": 0.08
+        "DropChance": 0.024
+      },
+      {
+        "ItemId": "crimsonwing_ring",
+        "DropChance": 0.024
+      },
+      {
+        "ItemId": "crimsonwing_signet",
+        "DropChance": 0.024
       }
     ]
   },
@@ -850,36 +1018,120 @@
     "RespawnSeconds": 5.9,
     "UniqueLootTable": [
       {
+        "ItemId": "breswelc_greataxe",
+        "DropChance": 0.014
+      },
+      {
+        "ItemId": "breswelc_hatchet",
+        "DropChance": 0.014
+      },
+      {
+        "ItemId": "breswelc_shield",
+        "DropChance": 0.014
+      },
+      {
         "ItemId": "breswelc_greatblade",
-        "DropChance": 0.05
+        "DropChance": 0.014
       },
       {
         "ItemId": "breswelc_spinebow",
-        "DropChance": 0.05
+        "DropChance": 0.014
+      },
+      {
+        "ItemId": "breswelc_parrying_dagger",
+        "DropChance": 0.014
       },
       {
         "ItemId": "serpent_fang",
-        "DropChance": 0.05
+        "DropChance": 0.014
+      },
+      {
+        "ItemId": "breswelc_scepter",
+        "DropChance": 0.014
+      },
+      {
+        "ItemId": "breswelc_tome",
+        "DropChance": 0.014
+      },
+      {
+        "ItemId": "breswelc_orb",
+        "DropChance": 0.014
       },
       {
         "ItemId": "breswelc_coral_staff",
-        "DropChance": 0.05
+        "DropChance": 0.014
+      },
+      {
+        "ItemId": "breswelc_plate_helm",
+        "DropChance": 0.014
+      },
+      {
+        "ItemId": "breswelc_plate_gloves",
+        "DropChance": 0.014
+      },
+      {
+        "ItemId": "breswelc_plate_pants",
+        "DropChance": 0.014
+      },
+      {
+        "ItemId": "breswelc_plate_boots",
+        "DropChance": 0.014
       },
       {
         "ItemId": "breswelc_scale_plate",
-        "DropChance": 0.05
+        "DropChance": 0.014
+      },
+      {
+        "ItemId": "breswelc_leather_hood",
+        "DropChance": 0.014
+      },
+      {
+        "ItemId": "breswelc_leather_gloves",
+        "DropChance": 0.014
+      },
+      {
+        "ItemId": "breswelc_leather_pants",
+        "DropChance": 0.014
+      },
+      {
+        "ItemId": "breswelc_leather_boots",
+        "DropChance": 0.014
       },
       {
         "ItemId": "breswelc_scale_jerkin",
-        "DropChance": 0.05
+        "DropChance": 0.014
+      },
+      {
+        "ItemId": "breswelc_cloth_circlet",
+        "DropChance": 0.014
+      },
+      {
+        "ItemId": "breswelc_cloth_gloves",
+        "DropChance": 0.014
+      },
+      {
+        "ItemId": "breswelc_cloth_pants",
+        "DropChance": 0.014
+      },
+      {
+        "ItemId": "breswelc_cloth_boots",
+        "DropChance": 0.014
       },
       {
         "ItemId": "breswelc_tide_robe",
-        "DropChance": 0.05
+        "DropChance": 0.014
       },
       {
         "ItemId": "breswelc_scale_charm",
-        "DropChance": 0.05
+        "DropChance": 0.014
+      },
+      {
+        "ItemId": "breswelc_ring",
+        "DropChance": 0.014
+      },
+      {
+        "ItemId": "breswelc_signet",
+        "DropChance": 0.014
       }
     ]
   },
@@ -974,36 +1226,120 @@
     "RespawnSeconds": 7.2,
     "UniqueLootTable": [
       {
-        "ItemId": "thornguard_plate",
-        "DropChance": 0.1
+        "ItemId": "thornguard_greataxe",
+        "DropChance": 0.028
       },
       {
-        "ItemId": "thornguard_rod",
-        "DropChance": 0.1
+        "ItemId": "thornguard_hatchet",
+        "DropChance": 0.028
       },
       {
-        "ItemId": "thornguard_bow",
-        "DropChance": 0.1
+        "ItemId": "thornguard_shield",
+        "DropChance": 0.028
       },
       {
         "ItemId": "thornguard_blade",
-        "DropChance": 0.1
+        "DropChance": 0.028
+      },
+      {
+        "ItemId": "thornguard_bow",
+        "DropChance": 0.028
+      },
+      {
+        "ItemId": "thornguard_parrying_dagger",
+        "DropChance": 0.028
       },
       {
         "ItemId": "thornguard_spike",
-        "DropChance": 0.1
+        "DropChance": 0.028
+      },
+      {
+        "ItemId": "thornguard_scepter",
+        "DropChance": 0.028
+      },
+      {
+        "ItemId": "thornguard_tome",
+        "DropChance": 0.028
+      },
+      {
+        "ItemId": "thornguard_orb",
+        "DropChance": 0.028
+      },
+      {
+        "ItemId": "thornguard_rod",
+        "DropChance": 0.028
+      },
+      {
+        "ItemId": "thornguard_plate_helm",
+        "DropChance": 0.028
+      },
+      {
+        "ItemId": "thornguard_plate_gloves",
+        "DropChance": 0.028
+      },
+      {
+        "ItemId": "thornguard_plate_pants",
+        "DropChance": 0.028
+      },
+      {
+        "ItemId": "thornguard_plate_boots",
+        "DropChance": 0.028
+      },
+      {
+        "ItemId": "thornguard_plate",
+        "DropChance": 0.028
+      },
+      {
+        "ItemId": "thornguard_leather_hood",
+        "DropChance": 0.028
+      },
+      {
+        "ItemId": "thornguard_leather_gloves",
+        "DropChance": 0.028
+      },
+      {
+        "ItemId": "thornguard_leather_pants",
+        "DropChance": 0.028
+      },
+      {
+        "ItemId": "thornguard_leather_boots",
+        "DropChance": 0.028
       },
       {
         "ItemId": "thornguard_jerkin",
-        "DropChance": 0.1
+        "DropChance": 0.028
+      },
+      {
+        "ItemId": "thornguard_cloth_circlet",
+        "DropChance": 0.028
+      },
+      {
+        "ItemId": "thornguard_cloth_gloves",
+        "DropChance": 0.028
+      },
+      {
+        "ItemId": "thornguard_cloth_pants",
+        "DropChance": 0.028
+      },
+      {
+        "ItemId": "thornguard_cloth_boots",
+        "DropChance": 0.028
       },
       {
         "ItemId": "thornguard_robe",
-        "DropChance": 0.1
+        "DropChance": 0.028
+      },
+      {
+        "ItemId": "thornguard_amulet",
+        "DropChance": 0.028
       },
       {
         "ItemId": "thornguard_ring",
-        "DropChance": 0.1
+        "DropChance": 0.028
+      },
+      {
+        "ItemId": "thornguard_signet",
+        "DropChance": 0.028
       }
     ]
   },
@@ -1026,36 +1362,120 @@
     "RespawnSeconds": 7.6,
     "UniqueLootTable": [
       {
-        "ItemId": "wardens_thornmail",
-        "DropChance": 0.06
+        "ItemId": "rootwarden_greataxe",
+        "DropChance": 0.017
       },
       {
-        "ItemId": "rootmother_heartwood",
-        "DropChance": 0.06
+        "ItemId": "rootwarden_hatchet",
+        "DropChance": 0.017
       },
       {
-        "ItemId": "blightbane_bow",
-        "DropChance": 0.06
+        "ItemId": "rootwarden_shield",
+        "DropChance": 0.017
       },
       {
         "ItemId": "rootwarden_cleaver",
-        "DropChance": 0.06
+        "DropChance": 0.017
+      },
+      {
+        "ItemId": "blightbane_bow",
+        "DropChance": 0.017
+      },
+      {
+        "ItemId": "rootwarden_parrying_dagger",
+        "DropChance": 0.017
       },
       {
         "ItemId": "thornroot_dirk",
-        "DropChance": 0.06
+        "DropChance": 0.017
+      },
+      {
+        "ItemId": "rootwarden_scepter",
+        "DropChance": 0.017
+      },
+      {
+        "ItemId": "rootwarden_tome",
+        "DropChance": 0.017
+      },
+      {
+        "ItemId": "rootwarden_orb",
+        "DropChance": 0.017
+      },
+      {
+        "ItemId": "rootmother_heartwood",
+        "DropChance": 0.017
+      },
+      {
+        "ItemId": "rootwarden_plate_helm",
+        "DropChance": 0.017
+      },
+      {
+        "ItemId": "rootwarden_plate_gloves",
+        "DropChance": 0.017
+      },
+      {
+        "ItemId": "rootwarden_plate_pants",
+        "DropChance": 0.017
+      },
+      {
+        "ItemId": "rootwarden_plate_boots",
+        "DropChance": 0.017
+      },
+      {
+        "ItemId": "wardens_thornmail",
+        "DropChance": 0.017
+      },
+      {
+        "ItemId": "rootwarden_leather_hood",
+        "DropChance": 0.017
+      },
+      {
+        "ItemId": "rootwarden_leather_gloves",
+        "DropChance": 0.017
+      },
+      {
+        "ItemId": "rootwarden_leather_pants",
+        "DropChance": 0.017
+      },
+      {
+        "ItemId": "rootwarden_leather_boots",
+        "DropChance": 0.017
       },
       {
         "ItemId": "rootwarden_jerkin",
-        "DropChance": 0.06
+        "DropChance": 0.017
+      },
+      {
+        "ItemId": "rootwarden_cloth_circlet",
+        "DropChance": 0.017
+      },
+      {
+        "ItemId": "rootwarden_cloth_gloves",
+        "DropChance": 0.017
+      },
+      {
+        "ItemId": "rootwarden_cloth_pants",
+        "DropChance": 0.017
+      },
+      {
+        "ItemId": "rootwarden_cloth_boots",
+        "DropChance": 0.017
       },
       {
         "ItemId": "mossweave_robe",
-        "DropChance": 0.06
+        "DropChance": 0.017
+      },
+      {
+        "ItemId": "rootwarden_amulet",
+        "DropChance": 0.017
       },
       {
         "ItemId": "rootwarden_band",
-        "DropChance": 0.06
+        "DropChance": 0.017
+      },
+      {
+        "ItemId": "rootwarden_ring",
+        "DropChance": 0.017
       }
     ]
   },
@@ -1150,40 +1570,124 @@
     "RespawnSeconds": 8,
     "UniqueLootTable": [
       {
-        "ItemId": "crimson_scale_mail",
-        "DropChance": 0.05
+        "ItemId": "emberscale_greataxe",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "emberscale_hatchet",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "emberscale_shield",
+        "DropChance": 0.015
       },
       {
         "ItemId": "embermaw_greatblade",
-        "DropChance": 0.05
-      },
-      {
-        "ItemId": "emberheart_amulet",
-        "DropChance": 0.05
+        "DropChance": 0.015
       },
       {
         "ItemId": "cinderwing_bow",
-        "DropChance": 0.05
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "emberscale_parrying_dagger",
+        "DropChance": 0.015
       },
       {
         "ItemId": "cinder_fang",
-        "DropChance": 0.05
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "emberscale_scepter",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "emberscale_tome",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "emberscale_orb",
+        "DropChance": 0.015
       },
       {
         "ItemId": "ashglass_staff",
-        "DropChance": 0.05
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "emberscale_plate_helm",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "emberscale_plate_gloves",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "emberscale_plate_pants",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "emberscale_plate_boots",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "crimson_scale_mail",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "emberscale_leather_hood",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "emberscale_leather_gloves",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "emberscale_leather_pants",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "emberscale_leather_boots",
+        "DropChance": 0.015
       },
       {
         "ItemId": "crimson_scale_jerkin",
-        "DropChance": 0.05
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "emberscale_cloth_circlet",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "emberscale_cloth_gloves",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "emberscale_cloth_pants",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "emberscale_cloth_boots",
+        "DropChance": 0.015
       },
       {
         "ItemId": "ashweave_robe",
-        "DropChance": 0.05
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "emberheart_amulet",
+        "DropChance": 0.015
       },
       {
         "ItemId": "drakescale_talisman",
-        "DropChance": 0.05
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "emberscale_ring",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "emberscale_signet",
+        "DropChance": 0.015
       }
     ]
   },
@@ -1206,40 +1710,124 @@
     "RespawnSeconds": 8,
     "UniqueLootTable": [
       {
-        "ItemId": "sepulcher_seal",
-        "DropChance": 0.06
+        "ItemId": "sepulcher_greataxe",
+        "DropChance": 0.018
       },
       {
-        "ItemId": "sepulcher_robe",
-        "DropChance": 0.06
+        "ItemId": "sepulcher_hatchet",
+        "DropChance": 0.018
       },
       {
-        "ItemId": "sepulcher_amulet",
-        "DropChance": 0.06
+        "ItemId": "sepulcher_shield",
+        "DropChance": 0.018
       },
       {
         "ItemId": "sepulcher_sword",
-        "DropChance": 0.06
+        "DropChance": 0.018
       },
       {
         "ItemId": "sepulcher_bow",
-        "DropChance": 0.06
+        "DropChance": 0.018
+      },
+      {
+        "ItemId": "sepulcher_parrying_dagger",
+        "DropChance": 0.018
       },
       {
         "ItemId": "sepulcher_dirk",
-        "DropChance": 0.06
+        "DropChance": 0.018
+      },
+      {
+        "ItemId": "sepulcher_scepter",
+        "DropChance": 0.018
+      },
+      {
+        "ItemId": "sepulcher_tome",
+        "DropChance": 0.018
+      },
+      {
+        "ItemId": "sepulcher_orb",
+        "DropChance": 0.018
       },
       {
         "ItemId": "sepulcher_staff",
-        "DropChance": 0.06
+        "DropChance": 0.018
+      },
+      {
+        "ItemId": "sepulcher_plate_helm",
+        "DropChance": 0.018
+      },
+      {
+        "ItemId": "sepulcher_plate_gloves",
+        "DropChance": 0.018
+      },
+      {
+        "ItemId": "sepulcher_plate_pants",
+        "DropChance": 0.018
+      },
+      {
+        "ItemId": "sepulcher_plate_boots",
+        "DropChance": 0.018
       },
       {
         "ItemId": "sepulcher_plate",
-        "DropChance": 0.06
+        "DropChance": 0.018
+      },
+      {
+        "ItemId": "sepulcher_leather_hood",
+        "DropChance": 0.018
+      },
+      {
+        "ItemId": "sepulcher_leather_gloves",
+        "DropChance": 0.018
+      },
+      {
+        "ItemId": "sepulcher_leather_pants",
+        "DropChance": 0.018
+      },
+      {
+        "ItemId": "sepulcher_leather_boots",
+        "DropChance": 0.018
       },
       {
         "ItemId": "sepulcher_jerkin",
-        "DropChance": 0.06
+        "DropChance": 0.018
+      },
+      {
+        "ItemId": "sepulcher_cloth_circlet",
+        "DropChance": 0.018
+      },
+      {
+        "ItemId": "sepulcher_cloth_gloves",
+        "DropChance": 0.018
+      },
+      {
+        "ItemId": "sepulcher_cloth_pants",
+        "DropChance": 0.018
+      },
+      {
+        "ItemId": "sepulcher_cloth_boots",
+        "DropChance": 0.018
+      },
+      {
+        "ItemId": "sepulcher_robe",
+        "DropChance": 0.018
+      },
+      {
+        "ItemId": "sepulcher_seal",
+        "DropChance": 0.018
+      },
+      {
+        "ItemId": "sepulcher_amulet",
+        "DropChance": 0.018
+      },
+      {
+        "ItemId": "sepulcher_ring",
+        "DropChance": 0.018
+      },
+      {
+        "ItemId": "sepulcher_signet",
+        "DropChance": 0.018
       }
     ]
   },
@@ -1262,36 +1850,120 @@
     "RespawnSeconds": 5.9,
     "UniqueLootTable": [
       {
+        "ItemId": "siltshell_greataxe",
+        "DropChance": 0.033
+      },
+      {
+        "ItemId": "siltshell_hatchet",
+        "DropChance": 0.033
+      },
+      {
+        "ItemId": "siltshell_shield",
+        "DropChance": 0.033
+      },
+      {
         "ItemId": "siltshell_cleaver",
-        "DropChance": 0.12
+        "DropChance": 0.033
       },
       {
         "ItemId": "siltshell_bow",
-        "DropChance": 0.12
+        "DropChance": 0.033
+      },
+      {
+        "ItemId": "siltshell_parrying_dagger",
+        "DropChance": 0.033
       },
       {
         "ItemId": "siltshell_dirk",
-        "DropChance": 0.12
+        "DropChance": 0.033
+      },
+      {
+        "ItemId": "siltshell_scepter",
+        "DropChance": 0.033
+      },
+      {
+        "ItemId": "siltshell_tome",
+        "DropChance": 0.033
+      },
+      {
+        "ItemId": "siltshell_orb",
+        "DropChance": 0.033
       },
       {
         "ItemId": "siltshell_wand",
-        "DropChance": 0.12
+        "DropChance": 0.033
+      },
+      {
+        "ItemId": "siltshell_plate_helm",
+        "DropChance": 0.033
+      },
+      {
+        "ItemId": "siltshell_plate_gloves",
+        "DropChance": 0.033
+      },
+      {
+        "ItemId": "siltshell_plate_pants",
+        "DropChance": 0.033
+      },
+      {
+        "ItemId": "siltshell_plate_boots",
+        "DropChance": 0.033
       },
       {
         "ItemId": "siltshell_plate",
-        "DropChance": 0.12
+        "DropChance": 0.033
+      },
+      {
+        "ItemId": "siltshell_leather_hood",
+        "DropChance": 0.033
+      },
+      {
+        "ItemId": "siltshell_leather_gloves",
+        "DropChance": 0.033
+      },
+      {
+        "ItemId": "siltshell_leather_pants",
+        "DropChance": 0.033
+      },
+      {
+        "ItemId": "siltshell_leather_boots",
+        "DropChance": 0.033
       },
       {
         "ItemId": "siltshell_jerkin",
-        "DropChance": 0.12
+        "DropChance": 0.033
+      },
+      {
+        "ItemId": "siltshell_cloth_circlet",
+        "DropChance": 0.033
+      },
+      {
+        "ItemId": "siltshell_cloth_gloves",
+        "DropChance": 0.033
+      },
+      {
+        "ItemId": "siltshell_cloth_pants",
+        "DropChance": 0.033
+      },
+      {
+        "ItemId": "siltshell_cloth_boots",
+        "DropChance": 0.033
       },
       {
         "ItemId": "siltshell_robe",
-        "DropChance": 0.12
+        "DropChance": 0.033
+      },
+      {
+        "ItemId": "siltshell_amulet",
+        "DropChance": 0.033
       },
       {
         "ItemId": "siltshell_band",
-        "DropChance": 0.12
+        "DropChance": 0.033
+      },
+      {
+        "ItemId": "siltshell_ring",
+        "DropChance": 0.033
       }
     ]
   }

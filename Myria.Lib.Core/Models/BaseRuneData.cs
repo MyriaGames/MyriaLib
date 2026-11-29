@@ -21,7 +21,10 @@ namespace Myria.Lib.Core.Models
         public string Class { get; set; } = "";
 
         public int BaseManaCost { get; set; }
-        public float BaseScalingFactor { get; set; } = 1.0f;
+        /// <summary>Damage the rune adds to the caster's attack (like Skill.Damage).</summary>
+        public float BaseDamage { get; set; }
+        /// <summary>Heal of a healing rune (like Skill.Heal).</summary>
+        public float BaseHeal { get; set; }
 
         /// <summary>"ATK", "MATK", "INT", "SPR", etc. — same keys as <see cref="Skill.StatToScaleFrom"/>.</summary>
         public string StatToScaleFrom { get; set; } = "MATK";

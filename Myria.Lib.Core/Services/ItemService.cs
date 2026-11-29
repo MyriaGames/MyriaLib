@@ -15,14 +15,8 @@ namespace Myria.Lib.Core.Services
                 i.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
 
             if (item != null) return item;
-            if (character.WeaponSlot?.Name.Equals(name, StringComparison.OrdinalIgnoreCase) == true)
-                return character.WeaponSlot;
-            if (character.ArmorSlot?.Name.Equals(name, StringComparison.OrdinalIgnoreCase) == true)
-                return character.ArmorSlot;
-            if (character.AccessorySlot?.Name.Equals(name, StringComparison.OrdinalIgnoreCase) == true)
-                return character.AccessorySlot;
-
-            return null;
+            return character.Equipped.Values.FirstOrDefault(e =>
+                e?.Name.Equals(name, StringComparison.OrdinalIgnoreCase) == true);
         }
 
         public static Item? GetItemByNameFromInventory(string name, Inventory inventory)

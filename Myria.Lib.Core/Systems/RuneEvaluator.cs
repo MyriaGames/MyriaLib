@@ -13,10 +13,10 @@ namespace Myria.Lib.Core.Systems
     {
         // ── Tuneable constants ────────────────────────────────────────────────────
 
-        /// <summary>ScalingFactor added per Support word pair.</summary>
+        /// <summary>Damage/heal added per Support word pair, as a fraction of the base rune's.</summary>
         public static float SupportBonus { get; set; } = 0.25f;
 
-        /// <summary>Flat damage bonus added per Contradiction word pair (applied as a ScalingFactor offset).</summary>
+        /// <summary>Damage/heal added per Contradiction word pair, as a fraction of the base rune's.</summary>
         public static float ContradictionBonus { get; set; } = 0.20f;
 
         /// <summary>MP cost added per Neutral word (for each word that contributed at least one Neutral pair).</summary>
@@ -42,7 +42,7 @@ namespace Myria.Lib.Core.Systems
             // Evaluate all unique pairs
             var pairs = GetAllPairs(allWordIds);
 
-            float   scalingFactor = baseRune.BaseScalingFactor;
+            float   power         = 1f;
             int     manaCost      = baseRune.BaseManaCost;
             var     target        = baseRune.Target;
             bool    isAoe         = false;
@@ -75,8 +75,8 @@ namespace Myria.Lib.Core.Systems
             }
 
             // Apply modifiers
-            scalingFactor += supportCount       * SupportBonus;
-            scalingFactor += contradictionCount * ContradictionBonus;
+            power += supportCount       * SupportBonus;
+            power += contradictionCount * ContradictionBonus;
             manaCost      += neutralWords.Count * NeutralMpPenalty;
 
             // Check for AoE via specific word tags (words whose family implies area)
@@ -90,7 +90,8 @@ namespace Myria.Lib.Core.Systems
                 Name            = BuildName(baseRune, addedWords),
                 Description     = baseRune.Description,
                 ManaCost        = manaCost,
-                ScalingFactor   = scalingFactor,
+                Damage          = baseRune.BaseDamage * power,
+                Heal            = baseRune.BaseHeal * power,
                 StatToScaleFrom = baseRune.StatToScaleFrom,
                 Target          = target,
                 IsHealing       = baseRune.IsHealing,

@@ -84,17 +84,30 @@ public class GatherServiceTests
     }
 
     [Fact]
-    public void Gather_WithRequiredToolInInventory_Succeeds()
+    public void Gather_WithTheToolInItsToolSlot_Succeeds()
     {
         var character = TestHelpers.CreateCharacter();
-        var pickaxe = new EquipmentItem { Id = "pickaxe", Name = "Pickaxe" };
-        character.Inventory.Items.Add(pickaxe);
+        var pickaxe = new EquipmentItem { Id = "pickaxe", Name = "Pickaxe", SlotType = EquipmentType.Tool, ToolType = GatheringType.Ore };
+        character.Equip(pickaxe);
+        Assert.Same(pickaxe, character.InSlot(EquipmentType.ToolSlot(GatheringType.Ore)));
         var room = MakeRoom(
             new GatheringSpot { Id = "vein", Name = "Vein", Description = "", Type = GatheringType.Ore, GatheredItemId = "stone_fragment", RequiredToolId = "pickaxe" });
 
         var outcome = GatherService.Gather(character, room);
 
         Assert.Equal(GatherResult.Success, outcome.Result);
+    }
+
+    /// <summary>v0.3 revamp: a tool counts once it is worn in its tool slot, not while it sits in the bag.</summary>
+    [Fact]
+    public void Gather_WithTheToolOnlyInTheBag_HasNoTool()
+    {
+        var character = TestHelpers.CreateCharacter();
+        character.Inventory.Items.Add(new EquipmentItem { Id = "pickaxe", Name = "Pickaxe", SlotType = EquipmentType.Tool, ToolType = GatheringType.Ore });
+        var room = MakeRoom(
+            new GatheringSpot { Id = "vein", Name = "Vein", Description = "", Type = GatheringType.Ore, GatheredItemId = "stone_fragment", RequiredToolId = "pickaxe" });
+
+        Assert.Equal(GatherResult.NoTool, GatherService.Gather(character, room).Result);
     }
 
     [Fact]

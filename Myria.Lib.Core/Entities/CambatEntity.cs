@@ -65,30 +65,51 @@ namespace Myria.Lib.Core.Entities
 
         public bool IsAlive => CurrentHealth > 0;
 
-        // Genuinely extensible backing store — a mod can add any slot-type key at runtime and
-        // GetBonusFromGear picks it up immediately. Not itself serialized: the 3 named properties
-        // below are the JSON wire format (existing save files have "WeaponSlot"/"ArmorSlot"/
-        // "AccessorySlot" as top-level keys with no "Equipped" key), so their setters are what
-        // actually populate this dictionary on load. A slot added only via this dictionary won't
-        // survive save/load or appear in any UI yet — that needs matching DB/UI/ItemFactory work.
+        // Every worn piece by slot key (EquipmentType.AllSlots: Weapon, OffHand, Helmet, Armor, Gloves,
+        // Pants, Boots, Ring1-Ring6, Accessory, Tool:Ore/Tree/Herb - v0.3 revamp). Serialized as
+        // "Equipment" (a JSON save holds every slot); GetBonusFromGear sums whatever is in it.
         [JsonIgnore]
         public Dictionary<string, EquipmentItem?> Equipped { get; } = new(StringComparer.OrdinalIgnoreCase);
 
+        /// <summary>The JSON form of <see cref="Equipped"/> (empty slots left out).</summary>
+        [JsonPropertyName("Equipment")]
+        public Dictionary<string, EquipmentItem> Equipment
+        {
+            get => Equipped.Where(kv => kv.Value != null).ToDictionary(kv => kv.Key, kv => kv.Value!, StringComparer.OrdinalIgnoreCase);
+            set { Equipped.Clear(); foreach (var (slot, item) in value ?? new()) Equipped[slot] = item; }
+        }
+
+        /// <summary>The primary weapon (main hand).</summary>
+        [JsonIgnore]
         public EquipmentItem? WeaponSlot
         {
             get => Equipped.GetValueOrDefault(EquipmentType.Weapon);
             set => Equipped[EquipmentType.Weapon] = value;
         }
+        /// <summary>The secondary weapon (off-hand).</summary>
+        [JsonIgnore]
+        public EquipmentItem? OffHandSlot
+        {
+            get => Equipped.GetValueOrDefault(EquipmentType.OffHand);
+            set => Equipped[EquipmentType.OffHand] = value;
+        }
+        /// <summary>The chestplate.</summary>
+        [JsonIgnore]
         public EquipmentItem? ArmorSlot
         {
             get => Equipped.GetValueOrDefault(EquipmentType.Armor);
             set => Equipped[EquipmentType.Armor] = value;
         }
+        /// <summary>The amulet.</summary>
+        [JsonIgnore]
         public EquipmentItem? AccessorySlot
         {
             get => Equipped.GetValueOrDefault(EquipmentType.Accessory);
             set => Equipped[EquipmentType.Accessory] = value;
         }
+
+        /// <summary>The piece in slot <paramref name="slotKey"/> (null when empty).</summary>
+        public EquipmentItem? InSlot(string slotKey) => Equipped.GetValueOrDefault(slotKey);
 
         /// <summary>
         /// Each combat value comes from one stat (v0.3): STR -> ATK, END -> DEF, INT -> MATK,

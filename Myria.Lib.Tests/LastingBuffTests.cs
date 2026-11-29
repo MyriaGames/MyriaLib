@@ -30,8 +30,8 @@ public class LastingBuffTests : IDisposable
 
     private static Skill Vigor(float scaling = 1f) => new()
     {
-        Id = "verdant_vigor", Name = "Verdant Vigor", ManaCost = 25, ScalingFactor = scaling,
-        LastingBuff = new LastingBuffDefinition { HpPercent = 0.05f, MpPercent = 0.05f, DurationMinutes = 60 },
+        Id = "verdant_vigor", Name = "Verdant Vigor", ManaCost = 25,
+        LastingBuff = new LastingBuffDefinition { HpPercent = 0.05f * scaling, MpPercent = 0.05f * scaling, DurationMinutes = 60 },
     };
 
     [Fact]

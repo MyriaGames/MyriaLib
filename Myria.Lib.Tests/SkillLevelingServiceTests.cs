@@ -7,7 +7,7 @@ namespace Myria.Lib.Tests;
 
 public class SkillLevelingServiceTests
 {
-    private static Skill MakeSkill(string id = "test_skill", float scalingFactor = 10f) => new()
+    private static Skill MakeSkill(string id = "test_skill", float damage = 10f) => new()
     {
         Id = id,
         Name = id,
@@ -15,14 +15,14 @@ public class SkillLevelingServiceTests
         ManaCost = 5,
         Type = SkillType.Physical,
         Target = "SingleEnemy",
-        ScalingFactor = scalingFactor,
+        Damage = damage,
         StatToScaleFrom = "ATK",
     };
 
     [Fact]
     public void GrantUsage_BelowFirstBreakpoint_StaysLevel1_NoPoints()
     {
-        var character = TestHelpers.CreateCharacter();
+        var character = TestHelpers.CreateCharacter(level: 50);
         var skill = MakeSkill();
 
         for (int i = 0; i < SkillLevelingService.LevelBreakpoints[0].Uses - 1; i++)
@@ -36,7 +36,7 @@ public class SkillLevelingServiceTests
     [Fact]
     public void GrantUsage_ReachingBreakpoint_LevelsUpAndGrantsPoints()
     {
-        var character = TestHelpers.CreateCharacter();
+        var character = TestHelpers.CreateCharacter(level: 50);
         var skill = MakeSkill();
 
         int usesForLevel2 = SkillLevelingService.LevelBreakpoints[0].Uses;
@@ -51,9 +51,9 @@ public class SkillLevelingServiceTests
     [Fact]
     public void TrySpendPoint_WithNoUnspentPoints_Fails()
     {
-        var character = TestHelpers.CreateCharacter();
+        var character = TestHelpers.CreateCharacter(level: 50);
         var skill = MakeSkill();
-        skill.UpgradeOptions.Add(new SkillUpgradeOption { Id = "more_power", ScalingFactorDelta = 2f });
+        skill.UpgradeOptions.Add(new SkillUpgradeOption { Id = "more_power", PowerPercent = 0.05f });
 
         bool ok = SkillLevelingService.TrySpendPoint(character, skill, "more_power", out var error);
 
@@ -64,7 +64,7 @@ public class SkillLevelingServiceTests
     [Fact]
     public void TrySpendPoint_UnknownUpgradeId_Fails()
     {
-        var character = TestHelpers.CreateCharacter();
+        var character = TestHelpers.CreateCharacter(level: 50);
         var skill = MakeSkill();
         LevelUpOnce(character, skill.Id);
 
@@ -77,9 +77,9 @@ public class SkillLevelingServiceTests
     [Fact]
     public void TrySpendPoint_Valid_ConsumesPointAndRecordsPurchase()
     {
-        var character = TestHelpers.CreateCharacter();
+        var character = TestHelpers.CreateCharacter(level: 50);
         var skill = MakeSkill();
-        skill.UpgradeOptions.Add(new SkillUpgradeOption { Id = "more_power", ScalingFactorDelta = 2f });
+        skill.UpgradeOptions.Add(new SkillUpgradeOption { Id = "more_power", PowerPercent = 0.05f });
         LevelUpOnce(character, skill.Id);
 
         bool ok = SkillLevelingService.TrySpendPoint(character, skill, "more_power", out var error);
@@ -94,9 +94,9 @@ public class SkillLevelingServiceTests
     [Fact]
     public void TrySpendPoint_RepeatableUpgrade_CanBePurchasedMultipleTimes()
     {
-        var character = TestHelpers.CreateCharacter();
+        var character = TestHelpers.CreateCharacter(level: 50);
         var skill = MakeSkill();
-        skill.UpgradeOptions.Add(new SkillUpgradeOption { Id = "more_power", ScalingFactorDelta = 2f }); // no AddedEffects - unlimited by default
+        skill.UpgradeOptions.Add(new SkillUpgradeOption { Id = "more_power", PowerPercent = 0.05f }); // no AddedEffects - unlimited by default
         LevelUpOnce(character, skill.Id);
         LevelUpOnce(character, skill.Id); // two points earned total
 
@@ -113,7 +113,7 @@ public class SkillLevelingServiceTests
     [Fact]
     public void TrySpendPoint_EffectGrantingUpgrade_DefaultsToMaxPurchasesOne_Fails()
     {
-        var character = TestHelpers.CreateCharacter();
+        var character = TestHelpers.CreateCharacter(level: 50);
         var skill = MakeSkill();
         skill.UpgradeOptions.Add(new SkillUpgradeOption
         {
@@ -133,9 +133,9 @@ public class SkillLevelingServiceTests
     [Fact]
     public void TrySpendPoint_BelowRequiredLevel_Fails()
     {
-        var character = TestHelpers.CreateCharacter();
+        var character = TestHelpers.CreateCharacter(level: 50);
         var skill = MakeSkill();
-        skill.UpgradeOptions.Add(new SkillUpgradeOption { Id = "tier2_power", ScalingFactorDelta = 2f, RequiredLevel = 11 });
+        skill.UpgradeOptions.Add(new SkillUpgradeOption { Id = "tier2_power", PowerPercent = 0.05f, RequiredLevel = 11 });
         LevelUpOnce(character, skill.Id); // level 2 - well below RequiredLevel 11
 
         bool ok = SkillLevelingService.TrySpendPoint(character, skill, "tier2_power", out var error);
@@ -145,17 +145,17 @@ public class SkillLevelingServiceTests
     }
 
     [Fact]
-    public void ResolveEffectiveSkill_NoProgress_AppliesFullBaseNerf()
+    public void ResolveEffectiveSkill_NoProgress_HasTheAuthoredDamage_ButTheCostFade()
     {
-        var character = TestHelpers.CreateCharacter();
-        var skill = MakeSkill(scalingFactor: 10f); // ManaCost 5, Cooldown 0 (default)
+        var character = TestHelpers.CreateCharacter(level: 50);
+        var skill = MakeSkill(damage: 10f); // ManaCost 5, Cooldown 0 (default)
 
         var effective = SkillLevelingService.ResolveEffectiveSkill(character, skill);
 
-        Assert.NotSame(skill, effective); // level 1 is fully nerfed relative to the target/authored numbers
-        Assert.Equal(10f, skill.ScalingFactor); // base template untouched
+        Assert.NotSame(skill, effective); // level 1 still costs more than the authored numbers
+        Assert.Equal(10f, skill.Damage); // base template untouched
         Assert.Equal(5, skill.ManaCost);
-        Assert.Equal(10f * (1f - SkillLevelingService.BaseScalingNerfFraction), effective.ScalingFactor, precision: 3);
+        Assert.Equal(10f, effective.Damage, precision: 3);   // Damage is authored at level 1
         Assert.Equal((int)Math.Round(5 * (1f + SkillLevelingService.BaseManaCostSurchargeFraction)), effective.ManaCost);
         Assert.Equal(SkillLevelingService.BaseCooldownBonusTurns, effective.Cooldown);
     }
@@ -163,9 +163,9 @@ public class SkillLevelingServiceTests
     [Fact]
     public void ResolveEffectiveSkill_AfterLevelingAndUpgrading_ReturnsDistinctBoostedClone_DoesNotMutateBase()
     {
-        var character = TestHelpers.CreateCharacter();
-        var skill = MakeSkill(scalingFactor: 10f);
-        skill.UpgradeOptions.Add(new SkillUpgradeOption { Id = "more_power", ScalingFactorDelta = 3f, ManaCostDelta = 1 });
+        var character = TestHelpers.CreateCharacter(level: 50);
+        var skill = MakeSkill(damage: 10f);
+        skill.UpgradeOptions.Add(new SkillUpgradeOption { Id = "more_power", PowerPercent = 0.1f, ManaCostDelta = 1 });
         LevelUpOnce(character, skill.Id);
         Assert.True(SkillLevelingService.TrySpendPoint(character, skill, "more_power", out _));
 
@@ -173,29 +173,26 @@ public class SkillLevelingServiceTests
         var progress = SkillLevelingService.GetOrCreate(character, skill.Id);
 
         Assert.NotSame(skill, effective);
-        Assert.Equal(10f, skill.ScalingFactor); // base template untouched
+        Assert.Equal(10f, skill.Damage); // base template untouched
         Assert.Equal(5, skill.ManaCost);
 
-        // Same fade formula ResolveEffectiveSkill uses, at whatever level LevelUpOnce actually reached,
-        // plus the purchased upgrade's own deltas on top.
+        // The level's power growth times the purchased +10%, plus the cost fade at that level.
         float fade = Math.Clamp((progress.Level - 1) / (float)(SkillLevelingService.NerfFadeReferenceLevel - 1), 0f, 1f);
-        float expectedScaling = progress.Level < SkillLevelingService.NerfFadeReferenceLevel
-            ? 10f * (1f - SkillLevelingService.BaseScalingNerfFraction * (1f - fade))
-            : 10f * (1f + SkillLevelingService.BaselineScalingGrowthPerLevel * (progress.Level - SkillLevelingService.NerfFadeReferenceLevel));
+        float expectedDamage = 10f * SkillLevelingService.LevelPower(progress.Level) * 1.1f;
         int expectedManaCost = progress.Level < SkillLevelingService.NerfFadeReferenceLevel
             ? (int)Math.Round(5 * (1f + SkillLevelingService.BaseManaCostSurchargeFraction * (1f - fade)))
             : 5;
 
-        Assert.Equal(expectedScaling + 3f, effective.ScalingFactor, precision: 3);
+        Assert.Equal(expectedDamage, effective.Damage, precision: 3);
         Assert.Equal(expectedManaCost + 1, effective.ManaCost);
         Assert.Equal(skill.Id, effective.Id);
     }
 
     [Fact]
-    public void ResolveEffectiveSkill_PastReferenceLevel_GrowsBeyondTarget()
+    public void ResolveEffectiveSkill_EveryLevel_GrowsThePower()
     {
-        var character = TestHelpers.CreateCharacter();
-        var skill = MakeSkill(scalingFactor: 10f);
+        var character = TestHelpers.CreateCharacter(level: 50);
+        var skill = MakeSkill(damage: 10f);
 
         // Level up well past NerfFadeReferenceLevel into the "continue upgrading" territory.
         var progress = SkillLevelingService.GetOrCreate(character, skill.Id);
@@ -205,19 +202,39 @@ public class SkillLevelingServiceTests
 
         var effective = SkillLevelingService.ResolveEffectiveSkill(character, skill);
 
-        // Beyond the reference level the base-nerf is fully gone and it grows past the target instead.
-        float expected = 10f * (1f + SkillLevelingService.BaselineScalingGrowthPerLevel * (12 - SkillLevelingService.NerfFadeReferenceLevel));
-        Assert.Equal(expected, effective.ScalingFactor, precision: 3);
-        Assert.True(effective.ScalingFactor > 10f);
+        // v0.3 revamp: each skill level multiplies the power by (1 + PowerGrowthPerLevel), no points needed.
+        float expected = 10f * MathF.Pow(1f + SkillLevelingService.PowerGrowthPerLevel, 11);
+        Assert.Equal(expected, effective.Damage, precision: 2);
+        Assert.True(effective.Damage > 10f * 3f);
         Assert.Equal(5, effective.ManaCost); // no further mana discount past target from leveling alone
+    }
+
+    /// <summary>v0.3 revamp: a skill levels by use up to its character's level (max 50), never past it.</summary>
+    [Fact]
+    public void SkillLevel_IsCappedAtTheCharactersLevel()
+    {
+        var character = TestHelpers.CreateCharacter(level: 8);
+        var skill = MakeSkill(damage: 10f);
+        var progress = SkillLevelingService.GetOrCreate(character, skill.Id);
+        progress.UsageCount = SkillLevelingService.LevelBreakpoints.First(b => b.Level == 20).Uses;
+        SkillLevelingService.RecalculateLevelAndPoints(character, skill.Id);
+
+        Assert.Equal(8, progress.Level);
+        Assert.Equal(7 * SkillLevelingService.PointsPerLevel, progress.UnspentPoints);
+        Assert.Equal(10f * SkillLevelingService.LevelPower(8), SkillLevelingService.ResolveEffectiveSkill(character, skill).Damage, precision: 3);
+
+        character.Level = 30;   // the uses were already there: leveling the character frees the skill
+        SkillLevelingService.RecalculateLevelAndPoints(character, skill.Id);
+        Assert.Equal(20, progress.Level);
+        Assert.Equal(50, SkillLevelingService.LevelBreakpoints.Max(b => b.Level));
     }
 
     [Fact]
     public void Respec_ClearsPurchasedUpgrades_ButKeepsLevelAndUsage()
     {
-        var character = TestHelpers.CreateCharacter();
+        var character = TestHelpers.CreateCharacter(level: 50);
         var skill = MakeSkill();
-        skill.UpgradeOptions.Add(new SkillUpgradeOption { Id = "more_power", ScalingFactorDelta = 2f });
+        skill.UpgradeOptions.Add(new SkillUpgradeOption { Id = "more_power", PowerPercent = 0.05f });
         LevelUpOnce(character, skill.Id);
         Assert.True(SkillLevelingService.TrySpendPoint(character, skill, "more_power", out _));
 

@@ -5,20 +5,12 @@ namespace Myria.Lib.Tests;
 
 public class CombatSystemTests
 {
+    /// <summary>v0.3 revamp: damage = raw x K / (K + DEF), K = the attacker's attack value.</summary>
     [Fact]
-    public void DamageSteepness_IsSettable_AndAffectsExponentialDamage()
+    public void Mitigate_DefenseEqualToTheAttack_HalvesTheRawDamage()
     {
-        float original = CombatSystem.DamageSteepness;
-        try
-        {
-            // Zero steepness collapses the exponential term to 1 regardless of the atk/def gap.
-            CombatSystem.DamageSteepness = 0f;
-            Assert.Equal(40f, CombatSystem.ExponentialDamage(100f, 0f), precision: 3);
-        }
-        finally
-        {
-            CombatSystem.DamageSteepness = original;
-        }
+        Assert.Equal(100f, CombatSystem.Mitigate(200f, 100f, 100f), precision: 3);
+        Assert.Equal(150f, CombatSystem.Mitigate(200f, 300f, 100f), precision: 3);   // DEF a third of the attack: -25%
     }
 
     [Fact]
@@ -44,34 +36,31 @@ public class CombatSystemTests
     }
 
     [Fact]
-    public void ExponentialDamage_EqualAttackAndDefense_IsExactlyFortyPercentOfAttack()
+    public void Mitigate_HugeDefense_NeverReachesZero()
     {
-        // Gap is zero, so the exponential term is exp(0) = 1.
-        Assert.Equal(40f, CombatSystem.ExponentialDamage(100f, 100f), precision: 3);
+        Assert.True(CombatSystem.Mitigate(100f, 100f, 1_000_000f) > 0f);
     }
 
     [Fact]
-    public void ExponentialDamage_ZeroAttack_IsZeroRegardlessOfDefense()
+    public void Mitigate_ZeroAttack_IsZeroRegardlessOfDefense()
     {
-        Assert.Equal(0f, CombatSystem.ExponentialDamage(0f, 100f));
+        Assert.Equal(0f, CombatSystem.Mitigate(100f, 0f, 100f));
     }
 
     [Fact]
-    public void ExponentialDamage_ZeroDefense_MatchesFormulaWithFullExponentialBonus()
+    public void Mitigate_ZeroDefense_IsTheFullRawDamage()
     {
-        // atk * 0.4 * exp(0.8 * (atk - 0) / (atk + 0)) = atk * 0.4 * exp(0.8)
-        float expected = 100f * 0.4f * MathF.Exp(0.8f);
-        Assert.Equal(expected, CombatSystem.ExponentialDamage(100f, 0f), precision: 3);
+        Assert.Equal(150f, CombatSystem.Mitigate(150f, 100f, 0f), precision: 3);
     }
 
     [Fact]
-    public void ExponentialDamage_ZeroSum_ReturnsZeroInsteadOfDividingByZero()
+    public void Mitigate_NothingAtAll_ReturnsZeroInsteadOfDividingByZero()
     {
-        Assert.Equal(0f, CombatSystem.ExponentialDamage(0f, 0f));
+        Assert.Equal(0f, CombatSystem.Mitigate(0f, 0f, 0f));
     }
 
     [Fact]
-    public void CalculateDamage_GuaranteedHitNoBlockNoMagic_ReturnsExactExponentialDamage()
+    public void CalculateDamage_GuaranteedHitNoBlockNoMagic_ReturnsTheFormula()
     {
         var attacker = new TestCombatant
         {
@@ -87,11 +76,11 @@ public class CombatSystemTests
             BlockChance = 0f,          // never blocks
         };
 
-        // Equal physical atk/def -> ExponentialDamage(100,100) == 40; magic side is 0
-        // attack -> 0 damage; CalculateDamage takes the max of the two, then floors to int.
+        // No weapon: raw = ATK + 1 = 101, K = ATK = 100, DEF 100 -> 101 x 100 / 200 = 50.5; the magic
+        // side (no MATK) is 0; CalculateDamage takes the max of the two, then floors to int.
         int dmg = CombatSystem.CalculateDamage(attacker, defender);
 
-        Assert.Equal(40, dmg);
+        Assert.Equal(50, dmg);
     }
 
     [Fact]

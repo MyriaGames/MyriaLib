@@ -11,5 +11,6 @@ namespace Myria.Lib.Core.Entities.Effects
         Resurrection,   // on death, revives at Magnitude% of max HP (only if allies remain alive)
         LifeSteal,      // instantaneous: heals caster for Magnitude fraction of damage dealt by the triggering skill
         ManaSiphon,     // instantaneous: restores caster mana for Magnitude fraction of damage dealt by the triggering skill
+        Aggro,          // the host generates Magnitude more aggro (fraction: 0.5 = +50%; negative = less) in group fights
     }
 }

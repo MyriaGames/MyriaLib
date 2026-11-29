@@ -30,9 +30,12 @@ public class GatheringTypeTests
     }
 
     [Fact]
-    public void HasToolFor_Herb_AlwaysTrue_RegardlessOfInventory()
+    public void HasToolFor_Herb_NeedsTheSickle()
     {
+        // v0.3 revamp: herbs got their own tool
         var character = TestHelpers.CreateCharacter();
+        Assert.False(character.HasToolFor(GatheringType.Herb));
+        character.Equip(Assert.IsType<EquipmentItem>(ItemFactory.CreateItem("herbalist_sickle")));
         Assert.True(character.HasToolFor(GatheringType.Herb));
     }
 

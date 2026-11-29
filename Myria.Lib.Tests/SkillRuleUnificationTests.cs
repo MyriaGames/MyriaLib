@@ -30,24 +30,27 @@ public class SkillRuleUnificationTests
     private static Skill Drain(string target, string effectId) => new()
     {
         Id = "drain_test", Name = "Drain", Description = "", ManaCost = 0,
-        Type = SkillType.Magical, Target = target, ScalingFactor = 1f, StatToScaleFrom = "MATK",
+        Type = SkillType.Magical, Target = target, Damage = 20f, StatToScaleFrom = "MATK",
         Effects = { new SkillEffectEntry { EffectId = effectId } },
     };
 
     [Fact]
-    public void SoloSkill_DealsSkillDamage()
+    public void SoloSkill_DealsSkillDamage_ThroughTheAttackRolls()
     {
         var ch = TestHelpers.CreateCharacter(level: 10);
         var enemy = Dummy();
         var enc = new CombatEncounter(ch, enemy);
         var skill = new Skill { Id = "hit", Name = "Hit", Description = "", Type = SkillType.Physical,
-            Target = SkillTarget.SingleEnemy, ScalingFactor = 1.5f, StatToScaleFrom = "ATK" };
+            Target = SkillTarget.SingleEnemy, Damage = 30f, StatToScaleFrom = "ATK" };
 
         int expected = CombatSystem.SkillDamage(ch, skill, enemy);
         int before = enemy.CurrentHealth;
         Assert.True(enc.CharacterBeginCast(skill));
 
-        Assert.Equal(expected, before - enemy.CurrentHealth);
+        // v0.3 revamp: skills roll like attacks - a hit (the dummy can't dodge or block) or a crit
+        int dealt = before - enemy.CurrentHealth;
+        bool crit = enc.Log.Any(e => e.Key == "pg.fight.log.skillCrit");
+        Assert.Equal(crit ? (int)(CombatSystem.SkillDamageBeforeRolls(ch, skill, enemy) * CombatSystem.CritMultiplier) : expected, dealt);
     }
 
     [Fact]
@@ -63,7 +66,7 @@ public class SkillRuleUnificationTests
         Assert.True(enc.CharacterCastSkill(ch.Name, skill, 0));
 
         int total = monsters.Sum(m => m.MaxHealth - m.CurrentHealth);
-        var effect = EffectFactory.CreateEffect("lifesteal_soul", skill.Id, skill.ScalingFactor, CombatSystem.SkillEffectStat(ch, skill))!;
+        var effect = EffectFactory.CreateEffect("lifesteal_soul", skill)!;
         // Read the heal from the log: the monsters act after the cast and change the caster's HP.
         var entry = Assert.Single(enc.Log, e => e.Key == "pg.fight.effect.lifesteal");
         Assert.Equal(Math.Max(1, (int)(total * effect.Magnitude)), (int)entry.Args[1]);
@@ -77,7 +80,7 @@ public class SkillRuleUnificationTests
     {
         var ch = TestHelpers.CreateCharacter(level: 10);
         var heal = new Skill { Id = "heal_test", Name = "Heal", Description = "", IsHealing = true,
-            Target = SkillTarget.Self, ScalingFactor = 2f, StatToScaleFrom = "SPR" };
+            Target = SkillTarget.Self, Heal = 40f, StatToScaleFrom = "SPR" };
         int bare = CombatSystem.SkillHeal(ch, heal);
         Assert.Equal(ch.TotalSPR, ch.SpiritPower);
 

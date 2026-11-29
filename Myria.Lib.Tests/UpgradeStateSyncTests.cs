@@ -57,7 +57,7 @@ public class UpgradeStateSyncTests
     public void AnEquipmentPush_KeepsTheEquippedPiecesUpgrade()
     {
         var character = TestHelpers.CreateCharacter();
-        character.ApplySyncedEquipment(new EquippedSnapshot("iron_sword", null, null, WeaponUpgradeLevel: 3, WeaponCraftQuality: 1.2f));
+        character.ApplySyncedEquipment(new EquippedSnapshot(new() { new EquippedPiece("Weapon", "iron_sword", 3, 1.2f) }));
 
         Assert.Equal(3, character.WeaponSlot!.UpgradeLevel);
         Assert.Equal(Upgraded("iron_sword", 3, 1.2f).BonusATK, character.WeaponSlot.BonusATK);

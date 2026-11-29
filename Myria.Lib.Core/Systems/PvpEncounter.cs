@@ -188,14 +188,21 @@ namespace Myria.Lib.Core.Systems
 
                 bool offensive = skill.Target is SkillTarget.SingleEnemy or SkillTarget.AllEnemies;
                 int totalDamage = 0;
+                var missed = new HashSet<Character>();   // a skill that misses doesn't put its effects on that target
                 foreach (var t in primary)
                 {
-                    if (offensive) { totalDamage += SkillDamage(skill, caster, t); HandleDowned(t); }
+                    if (offensive)
+                    {
+                        int dmg = SkillDamage(skill, caster, t);
+                        if (dmg <= 0) missed.Add(t);
+                        totalDamage += dmg;
+                        HandleDowned(t);
+                    }
                     else SkillHeal(skill, caster, t);
                     if (IsFinished) break;
                 }
 
-                ApplySkillEffects(skill, caster, primary, allies, totalDamage);
+                ApplySkillEffects(skill, caster, primary.Where(t => !missed.Contains(t)).ToList(), allies, totalDamage);
                 if (!IsFinished) EndAction(caster);
                 return true;
             }
@@ -337,11 +344,14 @@ namespace Myria.Lib.Core.Systems
         private int SkillDamage(Skill skill, Character caster, Character target)
         {
             if (skill.IsHealing) return 0;
-            float raw = ResolveBaseStat(skill, caster) * skill.ScalingFactor;
-            float def = skill.Type == SkillType.Physical ? target.TotalPhysicalDefense : target.TotalMagicDefense;
-            int dmg = Math.Max(1, (int)(raw * (raw / (raw + def))));   // same formula as group combat
+            var (dmg, isCrit) = CombatSystem.SkillStrike(caster, skill, target);   // the shared rule: can miss and crit
+            if (dmg <= 0)
+            {
+                Log.Add(new CombatLogEntry("pg.fight.log.skillMiss", caster.Name, skill.Name));
+                return 0;
+            }
             target.TakeDamage(dmg);
-            Log.Add(new CombatLogEntry("pg.fight.log.skillHit", caster.Name, skill.Name, dmg));
+            Log.Add(new CombatLogEntry(isCrit ? "pg.fight.log.skillCrit" : "pg.fight.log.skillHit", caster.Name, skill.Name, dmg));
             return dmg;
         }
 
@@ -353,7 +363,7 @@ namespace Myria.Lib.Core.Systems
                 Log.Add(new CombatLogEntry("pg.fight.log.lastingBuff", caster.Name, target.Name, skill.Name, skill.LastingBuff!.DurationMinutes));
             }
             if (!skill.IsHealing) return;
-            int heal = CombatEntity.ScaleHeal((int)(ResolveBaseStat(skill, caster) * skill.ScalingFactor));
+            int heal = CombatSystem.SkillHeal(caster, skill);
             int healed = Math.Min(heal, target.MaxHealth - target.CurrentHealth);
             target.Heal(healed);
             Log.Add(new CombatLogEntry("pg.fight.log.heal", caster.Name, healed));
@@ -361,12 +371,11 @@ namespace Myria.Lib.Core.Systems
 
         private void ApplySkillEffects(Skill skill, Character caster, List<Character> primary, IReadOnlyList<Character> allies, int totalDamage)
         {
-            int effectStat = ResolveEffectStat(skill, caster);
             foreach (var entry in skill.Effects)
             {
                 // v0.3: lifesteal / mana siphon heal the caster once from the skill's total damage, not once
                 // per host (an area skill used to heal once per enemy hit).
-                var drain = EffectFactory.CreateEffect(entry.EffectId, skill, effectStat);
+                var drain = EffectFactory.CreateEffect(entry.EffectId, skill);
                 if (drain == null) continue;
                 if (drain.Type == EffectType.LifeSteal)
                 {
@@ -391,7 +400,7 @@ namespace Myria.Lib.Core.Systems
                 };
                 foreach (var host in hosts)
                 {
-                    var effect = EffectFactory.CreateEffect(entry.EffectId, skill, effectStat);
+                    var effect = EffectFactory.CreateEffect(entry.EffectId, skill);
                     if (effect == null) continue;
                     effect.SourceCharacterName = caster.Name;
 
@@ -448,8 +457,7 @@ namespace Myria.Lib.Core.Systems
             CheckFinished(); // nobody left who can act
         }
 
-        private static int ResolveBaseStat(Skill skill, Character c) => CombatSystem.SkillBaseStat(c, skill);
 
-        private static int ResolveEffectStat(Skill skill, Character c) => CombatSystem.SkillEffectStat(c, skill);
+
     }
 }

@@ -5,7 +5,7 @@
     "Description": "A mild toxin dealing small damage each turn.",
     "Type": "Poison",
     "Duration": 3,
-    "Magnitude": 5.0,
+    "Magnitude": 14,
     "StatName": ""
   },
   {
@@ -14,7 +14,7 @@
     "Description": "A potent toxin dealing moderate damage each turn.",
     "Type": "Poison",
     "Duration": 5,
-    "Magnitude": 12.0,
+    "Magnitude": 27,
     "StatName": ""
   },
   {
@@ -23,7 +23,7 @@
     "Description": "A powerful toxin dealing heavy damage each turn.",
     "Type": "Poison",
     "Duration": 7,
-    "Magnitude": 20.0,
+    "Magnitude": 20,
     "StatName": ""
   },
   {
@@ -32,7 +32,7 @@
     "Description": "Stuns the target for one turn.",
     "Type": "Stun",
     "Duration": 2,
-    "Magnitude": 0.0,
+    "Magnitude": 0,
     "StatName": ""
   },
   {
@@ -41,7 +41,7 @@
     "Description": "Silences the target for two turns, preventing skill use.",
     "Type": "Silence",
     "Duration": 3,
-    "Magnitude": 0.0,
+    "Magnitude": 0,
     "StatName": ""
   },
   {
@@ -50,7 +50,7 @@
     "Description": "Restores a small amount of HP each turn.",
     "Type": "HpRegen",
     "Duration": 3,
-    "Magnitude": 10.0,
+    "Magnitude": 23,
     "StatName": ""
   },
   {
@@ -59,7 +59,7 @@
     "Description": "Restores a moderate amount of HP each turn.",
     "Type": "HpRegen",
     "Duration": 5,
-    "Magnitude": 25.0,
+    "Magnitude": 25,
     "StatName": ""
   },
   {
@@ -68,7 +68,7 @@
     "Description": "Restores a steady amount of HP each turn for an extended duration.",
     "Type": "HpRegen",
     "Duration": 10,
-    "Magnitude": 15.0,
+    "Magnitude": 15,
     "StatName": ""
   },
   {
@@ -77,7 +77,7 @@
     "Description": "Restores a small amount of mana each turn.",
     "Type": "ManaRegen",
     "Duration": 3,
-    "Magnitude": 5.0,
+    "Magnitude": 20,
     "StatName": ""
   },
   {
@@ -86,7 +86,7 @@
     "Description": "Temporarily increases STR by 10.",
     "Type": "StatBuff",
     "Duration": 3,
-    "Magnitude": 10.0,
+    "Magnitude": 10,
     "StatName": "STR"
   },
   {
@@ -95,7 +95,7 @@
     "Description": "Temporarily increases DEX by 10.",
     "Type": "StatBuff",
     "Duration": 3,
-    "Magnitude": 10.0,
+    "Magnitude": 36,
     "StatName": "DEX"
   },
   {
@@ -113,7 +113,7 @@
     "Description": "Temporarily improves aim significantly.",
     "Type": "StatBuff",
     "Duration": 3,
-    "Magnitude": 12.0,
+    "Magnitude": 45,
     "StatName": "AIM"
   },
   {
@@ -122,7 +122,7 @@
     "Description": "Temporarily increases physical defense.",
     "Type": "StatBuff",
     "Duration": 3,
-    "Magnitude": 12.0,
+    "Magnitude": 27,
     "StatName": "DEF"
   },
   {
@@ -131,7 +131,7 @@
     "Description": "Temporarily increases magic defense.",
     "Type": "StatBuff",
     "Duration": 3,
-    "Magnitude": 12.0,
+    "Magnitude": 27,
     "StatName": "MDEF"
   },
   {
@@ -140,7 +140,7 @@
     "Description": "Temporarily reduces physical defense.",
     "Type": "StatBuff",
     "Duration": 2,
-    "Magnitude": -12.0,
+    "Magnitude": -32,
     "StatName": "DEF"
   },
   {
@@ -149,7 +149,7 @@
     "Description": "Temporarily reduces magic defense.",
     "Type": "StatBuff",
     "Duration": 2,
-    "Magnitude": -12.0,
+    "Magnitude": -53,
     "StatName": "MDEF"
   },
   {
@@ -158,7 +158,7 @@
     "Description": "Temporarily reduces STR.",
     "Type": "StatBuff",
     "Duration": 3,
-    "Magnitude": -8.0,
+    "Magnitude": -8,
     "StatName": "STR"
   },
   {
@@ -167,7 +167,7 @@
     "Description": "Temporarily increases physical attack.",
     "Type": "StatBuff",
     "Duration": 3,
-    "Magnitude": 10.0,
+    "Magnitude": 38,
     "StatName": "ATK"
   },
   {
@@ -176,7 +176,7 @@
     "Description": "Greatly increases physical attack for a short time.",
     "Type": "StatBuff",
     "Duration": 3,
-    "Magnitude": 20.0,
+    "Magnitude": 20,
     "StatName": "ATK"
   },
   {
@@ -185,7 +185,7 @@
     "Description": "Temporarily increases magic attack.",
     "Type": "StatBuff",
     "Duration": 3,
-    "Magnitude": 10.0,
+    "Magnitude": 55,
     "StatName": "MATK"
   },
   {
@@ -194,7 +194,7 @@
     "Description": "Temporarily reduces physical attack.",
     "Type": "StatBuff",
     "Duration": 3,
-    "Magnitude": -10.0,
+    "Magnitude": -27,
     "StatName": "ATK"
   },
   {
@@ -212,7 +212,7 @@
     "Description": "Sharply increases physical defense for one turn.",
     "Type": "StatBuff",
     "Duration": 1,
-    "Magnitude": 20.0,
+    "Magnitude": 20,
     "StatName": "DEF"
   },
   {
@@ -221,7 +221,7 @@
     "Description": "Sharply increases magic defense for one turn.",
     "Type": "StatBuff",
     "Duration": 1,
-    "Magnitude": 20.0,
+    "Magnitude": 20,
     "StatName": "MDEF"
   },
   {
@@ -230,7 +230,7 @@
     "Description": "A brief surge of healing energy that restores HP once.",
     "Type": "HpRegen",
     "Duration": 1,
-    "Magnitude": 12.0,
+    "Magnitude": 38,
     "StatName": ""
   },
   {
@@ -239,7 +239,7 @@
     "Description": "Temporarily improves evasion.",
     "Type": "StatBuff",
     "Duration": 3,
-    "Magnitude": 12.0,
+    "Magnitude": 12,
     "StatName": "EVA"
   },
   {
@@ -248,7 +248,7 @@
     "Description": "A brief electric burn that deals minor damage once.",
     "Type": "Poison",
     "Duration": 1,
-    "Magnitude": 8.0,
+    "Magnitude": 26,
     "StatName": ""
   },
   {
@@ -266,7 +266,7 @@
     "Description": "Stuns the target for two turns.",
     "Type": "Stun",
     "Duration": 4,
-    "Magnitude": 0.0,
+    "Magnitude": 0,
     "StatName": ""
   },
   {
@@ -275,7 +275,7 @@
     "Description": "Temporarily reduces aim.",
     "Type": "StatBuff",
     "Duration": 2,
-    "Magnitude": -12.0,
+    "Magnitude": -31,
     "StatName": "AIM"
   },
   {
@@ -284,7 +284,7 @@
     "Description": "Silences the target for one turn, preventing skill use.",
     "Type": "Silence",
     "Duration": 1,
-    "Magnitude": 0.0,
+    "Magnitude": 0,
     "StatName": ""
   },
   {
@@ -293,7 +293,7 @@
     "Description": "A toxin that deals damage each turn, stronger with the Rogue's agility.",
     "Type": "Poison",
     "Duration": 5,
-    "Magnitude": 3.0,
+    "Magnitude": 11,
     "StatName": ""
   },
   {
@@ -302,7 +302,7 @@
     "Description": "A bleeding wound that deals small damage each turn.",
     "Type": "Poison",
     "Duration": 3,
-    "Magnitude": 0.8,
+    "Magnitude": 3.3,
     "StatName": ""
   },
   {
@@ -311,7 +311,7 @@
     "Description": "Temporarily increases attack.",
     "Type": "StatBuff",
     "Duration": 3,
-    "Magnitude": 1.5,
+    "Magnitude": 6.6,
     "StatName": "ATK"
   },
   {
@@ -320,7 +320,7 @@
     "Description": "Temporarily increases DEX.",
     "Type": "StatBuff",
     "Duration": 3,
-    "Magnitude": 1.0,
+    "Magnitude": 3.7,
     "StatName": "DEX"
   },
   {
@@ -329,7 +329,7 @@
     "Description": "Temporarily improves evasion.",
     "Type": "StatBuff",
     "Duration": 3,
-    "Magnitude": 0.9,
+    "Magnitude": 3.4,
     "StatName": "EVA"
   },
   {
@@ -338,7 +338,7 @@
     "Description": "Temporarily reduces physical defense.",
     "Type": "StatBuff",
     "Duration": 2,
-    "Magnitude": -1.5,
+    "Magnitude": -6.3,
     "StatName": "DEF"
   },
   {
@@ -347,7 +347,7 @@
     "Description": "Temporarily increases STR.",
     "Type": "StatBuff",
     "Duration": 3,
-    "Magnitude": 1.0,
+    "Magnitude": 4,
     "StatName": "STR"
   },
   {
@@ -356,7 +356,7 @@
     "Description": "Temporarily increases attack.",
     "Type": "StatBuff",
     "Duration": 3,
-    "Magnitude": 2.8,
+    "Magnitude": 8.4,
     "StatName": "ATK"
   },
   {
@@ -365,7 +365,7 @@
     "Description": "Temporarily increases physical defense.",
     "Type": "StatBuff",
     "Duration": 3,
-    "Magnitude": 2.6,
+    "Magnitude": 8.3,
     "StatName": "DEF"
   },
   {
@@ -374,7 +374,7 @@
     "Description": "Temporarily reduces physical defense.",
     "Type": "StatBuff",
     "Duration": 2,
-    "Magnitude": -2.3,
+    "Magnitude": -8.3,
     "StatName": "DEF"
   },
   {
@@ -383,7 +383,7 @@
     "Description": "Temporarily increases STR.",
     "Type": "StatBuff",
     "Duration": 3,
-    "Magnitude": 0.8,
+    "Magnitude": 4.6,
     "StatName": "STR"
   },
   {
@@ -392,7 +392,7 @@
     "Description": "Temporarily increases attack.",
     "Type": "StatBuff",
     "Duration": 3,
-    "Magnitude": 2.3,
+    "Magnitude": 9,
     "StatName": "ATK"
   },
   {
@@ -401,7 +401,7 @@
     "Description": "Greatly increases attack for a while.",
     "Type": "StatBuff",
     "Duration": 3,
-    "Magnitude": 2.7,
+    "Magnitude": 15,
     "StatName": "ATK"
   },
   {
@@ -410,7 +410,7 @@
     "Description": "Temporarily reduces physical defense.",
     "Type": "StatBuff",
     "Duration": 2,
-    "Magnitude": -2.7,
+    "Magnitude": -7.7,
     "StatName": "DEF"
   },
   {
@@ -419,7 +419,7 @@
     "Description": "Temporarily reduces STR.",
     "Type": "StatBuff",
     "Duration": 3,
-    "Magnitude": -0.8,
+    "Magnitude": -3.1,
     "StatName": "STR"
   },
   {
@@ -428,7 +428,7 @@
     "Description": "Temporarily reduces aim.",
     "Type": "StatBuff",
     "Duration": 2,
-    "Magnitude": -1.0,
+    "Magnitude": -3.9,
     "StatName": "AIM"
   },
   {
@@ -437,7 +437,7 @@
     "Description": "Temporarily increases DEX.",
     "Type": "StatBuff",
     "Duration": 3,
-    "Magnitude": 1.0,
+    "Magnitude": 2.6,
     "StatName": "DEX"
   },
   {
@@ -446,7 +446,7 @@
     "Description": "Temporarily improves evasion.",
     "Type": "StatBuff",
     "Duration": 3,
-    "Magnitude": 1.0,
+    "Magnitude": 2.6,
     "StatName": "EVA"
   },
   {
@@ -455,7 +455,16 @@
     "Description": "Nature's lasting regeneration, restoring HP each turn.",
     "Type": "HpRegen",
     "Duration": 4,
-    "Magnitude": 20,
+    "Magnitude": 25,
+    "StatName": ""
+  },
+  {
+    "Id": "taunt_minor",
+    "Name": "Taunting",
+    "Description": "Draws the enemies' attention: generates 50% more aggro.",
+    "Type": "Aggro",
+    "Duration": 3,
+    "Magnitude": 0.5,
     "StatName": ""
   }
 ]

@@ -459,12 +459,10 @@ namespace Myria.Lib.Core.Entities.Characters
         /// </summary>
         public void ApplySyncedEquipment(EquippedSnapshot equipment)
         {
-            WeaponSlot    = ResolveEquippedSlot(equipment.WeaponItemId, equipment.WeaponUpgradeLevel, equipment.WeaponCraftQuality);
-            ArmorSlot     = ResolveEquippedSlot(equipment.ArmorItemId, equipment.ArmorUpgradeLevel, equipment.ArmorCraftQuality);
-            AccessorySlot = ResolveEquippedSlot(equipment.AccessoryItemId, equipment.AccessoryUpgradeLevel, equipment.AccessoryCraftQuality);
-
-            static EquipmentItem? ResolveEquippedSlot(string? itemId, int level, float quality) =>
-                itemId is not null ? ItemFactory.CreateItem(itemId, 1, level, quality) as EquipmentItem : null;
+            Equipped.Clear();
+            foreach (var piece in equipment.Pieces ?? new())
+                if (ItemFactory.CreateItem(piece.ItemId, 1, piece.UpgradeLevel, piece.CraftQuality) is EquipmentItem item)
+                    Equipped[piece.Slot] = item;
         }
 
         /// <summary>
@@ -527,15 +525,38 @@ namespace Myria.Lib.Core.Entities.Characters
             Experience -= actualLoss;
         }
         /// <summary>
-        /// equips an equipment item to its slot
+        /// Equips <paramref name="item"/> (not taken from the bag - see Inventory.SwapEquipment for that)
+        /// into its slot - the first free one for rings - putting what it replaces into the bag. A
+        /// two-handed weapon also clears the off-hand.
         /// </summary>
-        /// <param name="item">item to equip</param>
-        public void Equip(EquipmentItem item)
+        public void Equip(EquipmentItem item, string? slotKey = null)
         {
-            if (Equipped.GetValueOrDefault(item.SlotType) is { } previous)
+            string? slot = EquipSlotFor(item, slotKey);
+            if (slot is null) return;
+            if (Equipped.GetValueOrDefault(slot) is { } previous)
                 Inventory.AddItem(previous, this);
-            Equipped[item.SlotType] = item;
+            if (item.SlotType == EquipmentType.Weapon && item.TwoHanded && OffHandSlot is { } off)
+            {
+                Inventory.AddItem(off, this);
+                OffHandSlot = null;
+            }
+            Equipped[slot] = item;
         }
+
+        /// <summary>The slot <paramref name="item"/> goes into: <paramref name="requested"/> if that is one
+        /// of its slots, otherwise its first free slot, otherwise its first slot; null if it has none.</summary>
+        public string? EquipSlotFor(EquipmentItem item, string? requested = null)
+        {
+            var slots = EquipmentType.SlotsFor(item.SlotType, item.ToolType);
+            if (slots.Count == 0) return null;
+            if (requested is not null)
+                return slots.FirstOrDefault(s => string.Equals(s, requested, StringComparison.OrdinalIgnoreCase));
+            return slots.FirstOrDefault(s => Equipped.GetValueOrDefault(s) is null) ?? slots[0];
+        }
+
+        /// <summary>The slot key <paramref name="item"/> (this exact instance) is worn in, or null.</summary>
+        public string? SlotOf(EquipmentItem item) =>
+            Equipped.FirstOrDefault(kv => ReferenceEquals(kv.Value, item)).Key;
         /// <summary>
         /// updates stats for an Level up
         /// </summary>
@@ -570,15 +591,11 @@ namespace Myria.Lib.Core.Entities.Characters
         }
 
         /// <summary>
-        /// Returns true if the player has a tool that enables the given gathering type —
-        /// checks both the inventory bag and the equipped weapon slot.
+        /// Returns true if the player wears a tool for the given gathering type in its tool slot
+        /// (v0.3 revamp: tools have their own slots, one per type - herbs need a sickle too).
         /// </summary>
-        public bool HasToolFor(string type)
-        {
-            if (type == GatheringType.Herb) return true;
-            return Inventory.Items.Any(i => i.ToolType == type)
-                || WeaponSlot?.ToolType == type;
-        }
+        public bool HasToolFor(string type) =>
+            Equipped.GetValueOrDefault(EquipmentType.ToolSlot(type))?.ToolType == type;
 
         /// <summary>
         /// Reverts any quest that is marked Completed but whose requirements are not actually met.

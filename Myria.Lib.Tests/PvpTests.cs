@@ -91,7 +91,7 @@ public class PvpTests
         {
             Id = "test_heal", Name = "Test Heal", Description = "", ManaCost = 0,
             Type = SkillType.Magical, Target = SkillTarget.SingleAlly, IsHealing = true,
-            ScalingFactor = 5f, StatToScaleFrom = "SPR",
+            Heal = 50f, StatToScaleFrom = "SPR",
         };
 
         while (Current(enc) != a1) enc.Attack(enc.CurrentTurnCharacterName, 0);

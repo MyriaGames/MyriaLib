@@ -28,7 +28,7 @@ namespace Myria.Lib.Core.Entities.Items
     public class SkillSetBonus
     {
         public string SkillId { get; set; } = "";
-        /// <summary>Damage (or healing) and effect strength, through the skill's ScalingFactor.</summary>
+        /// <summary>Damage (or healing) as a fraction: 0.15 = +15% of the skill's Damage/Heal. Effects stay.</summary>
         public float Power { get; set; }
         public float ManaCost { get; set; }
         public int Cooldown { get; set; }
@@ -39,5 +39,7 @@ namespace Myria.Lib.Core.Entities.Items
         public int EffectDuration { get; set; }
         /// <summary>Real-clock minutes added to the skill's lasting buff.</summary>
         public int BuffMinutes { get; set; }
+        /// <summary>Added to the skill's AggroModifier (group fights: aggro per use = 1 + AggroModifier).</summary>
+        public float Aggro { get; set; }
     }
 }

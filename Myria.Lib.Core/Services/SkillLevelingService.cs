@@ -15,38 +15,45 @@ namespace Myria.Lib.Core.Services
     {
         // Usage-count thresholds per skill level. Placeholder curve - exact numbers are balance
         // work (see v0.3.md), not yet tuned. Settable like Character.SkillSlotBreakpoints so a mod
-        // or a rebalance pass can replace the curve without a recompile. Raised from a level-10 cap
-        // to level 20 so skills keep leveling well past the point their base-nerf fade (see below)
-        // has fully worn off, instead of stalling out at exactly "back to normal".
+        // or a rebalance pass can replace the curve without a recompile. v0.3 revamp: up to level 50
+        // (the character level cap); a skill never levels past its character (see EffectiveLevelCap).
         public static (int Uses, int Level)[] LevelBreakpoints { get; set; } =
         {
             (10, 2), (25, 3), (50, 4), (100, 5), (175, 6), (275, 7), (400, 8), (550, 9), (750, 10),
-            (1000, 11), (1300, 12), (1650, 13), (2050, 14), (2500, 15), (3000, 16), (3550, 17),
-            (4150, 18), (4800, 19), (5500, 20)
+            (1000, 11), (1300, 12), (1650, 13), (2050, 14), (2500, 15), (3000, 16), (3550, 17), (4150, 18), (4800, 19),
+            (5500, 20), (6200, 21), (6900, 22), (7600, 23), (8300, 24), (9000, 25), (9700, 26), (10400, 27), (11100, 28),
+            (11800, 29), (12500, 30), (13200, 31), (13900, 32), (14600, 33), (15300, 34), (16000, 35), (16700, 36), (17400, 37),
+            (18100, 38), (18800, 39), (19500, 40), (20200, 41), (20900, 42), (21600, 43), (22300, 44), (23000, 45), (23700, 46),
+            (24400, 47), (25100, 48), (25800, 49), (26500, 50)
         };
 
-        // Points granted per level gained, and the automatic per-level ScalingFactor growth applied
-        // once a skill has out-leveled its base-nerf fade (levels past NerfFadeReferenceLevel) - a
-        // percentage of the skill's own target ScalingFactor, not a flat amount, so it scales
-        // sensibly across weak and strong skills alike. Both placeholders, balance work.
+        /// <summary>Highest skill level (the character level cap).</summary>
+        public const int MaxSkillLevel = 50;
+
+        /// <summary>
+        /// Power growth per skill level (v0.3 revamp, user decision 2026-11-29): every level multiplies a
+        /// skill's Damage, Heal and flat effect values by (1 + this), compounding - level 1 is the
+        /// authored value. 0.14 keeps pace with gear, which grows ~250x from level 10 to 50 (placeholder).
+        /// </summary>
+        public static float PowerGrowthPerLevel { get; set; } = 0.14f;
+
+        /// <summary>The multiplier skill level <paramref name="level"/> gives Damage, Heal and flat effects.</summary>
+        public static float LevelPower(int level) => MathF.Pow(1f + PowerGrowthPerLevel, Math.Max(0, level - 1));
+
+        // Points granted per level gained (spent on upgrades: small power percentages, mana, cooldown,
+        // aggro, added effects). Placeholder, balance work.
         public const int PointsPerLevel = 1;
-        public const float BaselineScalingGrowthPerLevel = 0.05f;
 
         // Flat cost to respec one skill's purchased upgrades, in BRONZE (what MoneyBag.TrySpend takes).
         // 100 silver: meant to hurt but stay reachable (kills drop 25-75 bronze) - placeholder, balance work.
         public static long RespecCostBronze => 100 * Money.BRONZE_PER_SILVER;
 
-        // ── Base-nerf fade ──────────────────────────────────────────────────────────────────────
-        // A skill's authored numbers in skills.json (ScalingFactor/ManaCost/Cooldown) are treated as
-        // its TARGET values - what it plays like once leveled up a bit - not its raw level-1 values.
-        // An unleveled skill is deliberately weaker, costlier, and slower to reuse than that target,
-        // fading linearly back up to the authored numbers by NerfFadeReferenceLevel, then continuing
-        // to grow beyond them for every level past that (via BaselineScalingGrowthPerLevel above).
-        // This is what actually makes leveling/upgrading matter - previously the authored numbers
-        // were used as-is from level 1, which is what made every skill already feel strong before any
-        // real progression. All four constants are placeholders pending balance tuning.
+        // ── Cost fade ───────────────────────────────────────────────────────────────────────────
+        // A skill's authored ManaCost/Cooldown are its TARGET values: an unleveled skill is pricier and
+        // slower to reuse, fading linearly to the authored numbers by NerfFadeReferenceLevel. (Its power
+        // no longer fades: Damage/Heal are authored at level 1 and grow with every level, see
+        // PowerGrowthPerLevel.) Placeholders pending balance tuning.
         public const int NerfFadeReferenceLevel = 5;
-        public const float BaseScalingNerfFraction = 0.35f;        // e.g. 0.35 = 35% weaker than target at level 1
         public const float BaseManaCostSurchargeFraction = 0.5f;   // e.g. 0.5 = 50% pricier than target at level 1
         public const int BaseCooldownBonusTurns = 2;                // extra cooldown turns added at level 1
 
@@ -77,10 +84,13 @@ namespace Myria.Lib.Core.Services
         public static void RecalculateLevelAndPoints(Character character, string skillId)
         {
             var progress = GetOrCreate(character, skillId);
-            progress.Level = ResolveLevel(progress.UsageCount);
+            progress.Level = Math.Min(ResolveLevel(progress.UsageCount), EffectiveLevelCap(character));
             int earned = Math.Max(0, (progress.Level - 1) * PointsPerLevel);
             progress.UnspentPoints = Math.Max(0, earned - progress.PurchasedUpgradeIds.Count);
         }
+
+        /// <summary>A skill can't level past its character, nor past <see cref="MaxSkillLevel"/>.</summary>
+        public static int EffectiveLevelCap(Character character) => Math.Clamp(character.Level, 1, MaxSkillLevel);
 
         /// <summary>Call exactly once per successful cast of this skill in combat (not on mere
         /// lookup/resolution - see ResolveEffectiveSkill, which is side-effect-free).</summary>
@@ -163,17 +173,15 @@ namespace Myria.Lib.Core.Services
         public static Skill ResolveEffectiveSkill(Character character, Skill baseSkill)
         {
             var progress = character.SkillProgress.FirstOrDefault(p => p.SkillId == baseSkill.Id);
-            int level = progress?.Level ?? 1;
+            // never past the character's level (a stored level from before a cap counts as capped)
+            int level = Math.Min(progress?.Level ?? 1, EffectiveLevelCap(character));
 
-            // 0 at level 1, 1 once the base-nerf has fully faded at NerfFadeReferenceLevel.
+            // 0 at level 1, 1 once the cost fade is over at NerfFadeReferenceLevel.
             float fade = NerfFadeReferenceLevel <= 1 ? 1f
                 : Math.Clamp((level - 1) / (float)(NerfFadeReferenceLevel - 1), 0f, 1f);
 
-            float targetScaling = baseSkill.ScalingFactor;
-            float fadedScaling = level < NerfFadeReferenceLevel
-                ? targetScaling * (1f - BaseScalingNerfFraction * (1f - fade))
-                : targetScaling * (1f + BaselineScalingGrowthPerLevel * Math.Max(0, level - NerfFadeReferenceLevel));
-            float scalingDelta = fadedScaling - targetScaling;
+            float levelPower = LevelPower(level);
+            float upgradePower = 0f, aggroDelta = 0f;
 
             int targetManaCost = baseSkill.ManaCost;
             int fadedManaCost = level < NerfFadeReferenceLevel
@@ -195,7 +203,8 @@ namespace Myria.Lib.Core.Services
                     var upgrade = baseSkill.UpgradeOptions.FirstOrDefault(u => u.Id == upgradeId);
                     if (upgrade == null) continue; // stale/removed upgrade id (e.g. content changed) - skip, don't throw
 
-                    scalingDelta += upgrade.ScalingFactorDelta;
+                    upgradePower += upgrade.PowerPercent;
+                    aggroDelta += upgrade.AggroDelta;
                     manaCostDelta += upgrade.ManaCostDelta;
                     cooldownDelta += upgrade.CooldownDelta;
                     castTimeDelta += upgrade.CastTimeDelta;
@@ -206,17 +215,22 @@ namespace Myria.Lib.Core.Services
 
             // v0.3 gear sets: bonuses from the character's equipped set pieces.
             var setBonus = Myria.Lib.Core.Services.Regestries.ItemSetRegistry.BonusFor(character, baseSkill.Id);
-            scalingDelta += baseSkill.ScalingFactor * setBonus.Power;
             manaCostDelta += (int)Math.Round(baseSkill.ManaCost * setBonus.ManaCost);
             cooldownDelta += setBonus.Cooldown;
+            aggroDelta += setBonus.Aggro;
 
-            if (scalingDelta == 0f && manaCostDelta == 0 && cooldownDelta == 0 && castTimeDelta == 0
-                && recoveryTimeDelta == 0 && addedEffects.Count == 0
-                && setBonus.EffectPower == 0f && setBonus.EffectDuration == 0 && setBonus.BuffMinutes == 0)
-                return baseSkill; // nerf constants disabled and nothing purchased - raw template is exact
+            float upgrades = 1f + upgradePower;
+            float power = levelPower * upgrades * (1f + setBonus.Power);
+            float effects = levelPower * upgrades * (1f + setBonus.EffectPower);
+            float percents = upgrades * (1f + setBonus.EffectPower);
 
-            return baseSkill.CloneWithDeltas(scalingDelta, manaCostDelta, cooldownDelta, castTimeDelta,
-                recoveryTimeDelta, addedEffects, setBonus.EffectPower, setBonus.EffectDuration, setBonus.BuffMinutes);
+            if (power == 1f && effects == 1f && percents == 1f && manaCostDelta == 0 && cooldownDelta == 0
+                && castTimeDelta == 0 && recoveryTimeDelta == 0 && addedEffects.Count == 0
+                && setBonus.EffectDuration == 0 && setBonus.BuffMinutes == 0 && aggroDelta == 0f)
+                return baseSkill; // level 1, nothing purchased, no set - the template is exact
+
+            return baseSkill.CloneWithDeltas(power, effects, percents, manaCostDelta, cooldownDelta, castTimeDelta,
+                recoveryTimeDelta, addedEffects, setBonus.EffectPower, setBonus.EffectDuration, setBonus.BuffMinutes, aggroDelta);
         }
     }
 }

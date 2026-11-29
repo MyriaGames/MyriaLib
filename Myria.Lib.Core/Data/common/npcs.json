@@ -183,7 +183,11 @@
     "services": [
       "learn_job",
       "craft",
-      "shop_general"
+      "shop_general",
+      "shop_equipment"
+    ],
+    "itemNames": [
+      "herbalist_sickle"
     ]
   },
   {

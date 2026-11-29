@@ -23,7 +23,7 @@ public class SkillRangeTests
         ManaCost = 5,
         Type = SkillType.Physical,
         Target = "SingleEnemy",
-        ScalingFactor = 1f,
+        Damage = 10f,
         StatToScaleFrom = "ATK",
         Range = range,
     };
@@ -44,7 +44,7 @@ public class SkillRangeTests
         var skill = MakeSkill(9f);
 
         var clone = skill.CloneWithDeltas(
-            scalingFactorDelta: 0.5f, manaCostDelta: 1, cooldownDelta: 0,
+            powerMultiplier: 1.5f, effectMultiplier: 1f, percentMultiplier: 1f, manaCostDelta: 1, cooldownDelta: 0,
             castTimeDelta: 0, recoveryTimeDelta: 0, addedEffects: Array.Empty<SkillEffectEntry>());
 
         Assert.Equal(9f, clone.Range);

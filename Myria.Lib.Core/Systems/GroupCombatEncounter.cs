@@ -260,7 +260,7 @@ namespace Myria.Lib.Core.Systems
             var target = GetMonster(targetMonsterIndex);
             if (target == null || !target.IsAlive) return false;
 
-            attacker.AggroLevel += 1f;
+            AddAggro(attacker, 1f);
 
             var (dmg, isCrit) = CombatSystem.CalculateDamageWithCrit(attacker, target);
             if (dmg <= 0)
@@ -328,7 +328,7 @@ namespace Myria.Lib.Core.Systems
                 casterCooldowns[skill.Id] = skill.Cooldown + 1;
             }
             SkillLevelingService.GrantUsage(caster, skill.Id);
-            caster.AggroLevel += 1f + skill.AggroModifier;
+            AddAggro(caster, 1f + skill.AggroModifier);
 
             // Resolve primary effect targets based on skill targeting.
             List<CombatEntity> primaryTargets = skill.Target switch
@@ -345,6 +345,7 @@ namespace Myria.Lib.Core.Systems
             };
 
             int totalDamageForLifesteal = 0;
+            var missed = new HashSet<CombatEntity>();   // a skill that misses doesn't put its effects on that target
 
             switch (skill.Target)
             {
@@ -366,14 +367,14 @@ namespace Myria.Lib.Core.Systems
                 case SkillTarget.SingleEnemy:
                     var enemy = GetMonster(targetIndex);
                     if (enemy == null || !enemy.IsAlive) { caster.SpendMana(-skill.ManaCost); return false; }
-                    totalDamageForLifesteal += ExecuteSkillOnMonster(skill, caster, enemy);
+                    totalDamageForLifesteal += ExecuteSkillOnMonster(skill, caster, enemy, missed);
                     HandleMonsterDeath(enemy);
                     break;
 
                 case SkillTarget.AllEnemies:
                     foreach (var m in Monsters.Where(m => m.IsAlive).ToList())
                     {
-                        totalDamageForLifesteal += ExecuteSkillOnMonster(skill, caster, m);
+                        totalDamageForLifesteal += ExecuteSkillOnMonster(skill, caster, m, missed);
                         HandleMonsterDeath(m);
                         if (IsFinished) break;
                     }
@@ -388,12 +389,11 @@ namespace Myria.Lib.Core.Systems
             }
 
             // Apply data-driven effects to resolved targets.
-            int effectStat = ResolveEffectStat(skill, caster);
             foreach (var entry in skill.Effects)
             {
                 // v0.3: lifesteal / mana siphon heal the caster once from the skill's total damage, not once
                 // per host (an area skill used to heal once per enemy hit).
-                var drain = EffectFactory.CreateEffect(entry.EffectId, skill, effectStat);
+                var drain = EffectFactory.CreateEffect(entry.EffectId, skill);
                 if (drain == null) continue;
                 if (drain.Type == EffectType.LifeSteal)
                 {
@@ -414,12 +414,12 @@ namespace Myria.Lib.Core.Systems
                 {
                     EffectTarget.Caster    => new List<CombatEntity> { caster },
                     EffectTarget.AllAllies => Characters.Where(c => c.IsAlive).Cast<CombatEntity>().ToList(),
-                    _                      => primaryTargets
+                    _                      => primaryTargets.Where(t => !missed.Contains(t)).ToList()
                 };
 
                 foreach (var host in hosts)
                 {
-                    var effect = EffectFactory.CreateEffect(entry.EffectId, skill, effectStat);
+                    var effect = EffectFactory.CreateEffect(entry.EffectId, skill);
                     if (effect == null) continue;
                     effect.SourceCharacterName = caster.Name;
 
@@ -486,20 +486,33 @@ namespace Myria.Lib.Core.Systems
                 Log.Add(new CombatLogEntry("pg.fight.log.lastingBuff", caster.Name, target.Name, skill.Name, skill.LastingBuff!.DurationMinutes));
             }
             if (!skill.IsHealing) return;
-            int baseStat = ResolveBaseStat(skill, caster);
-            int heal     = CombatEntity.ScaleHeal((int)(baseStat * skill.ScalingFactor));
+            int heal     = CombatSystem.SkillHeal(caster, skill);
             int healed   = Math.Min(heal, target.MaxHealth - target.CurrentHealth);
             target.Heal(healed);
             Log.Add(new CombatLogEntry("pg.fight.log.heal", caster.Name, healed));
         }
 
-        private int ExecuteSkillOnMonster(Skill skill, Character caster, ICombatant target)
+        private int ExecuteSkillOnMonster(Skill skill, Character caster, Monster target, HashSet<CombatEntity> missed)
         {
             if (skill.IsHealing) return 0;
-            int dmg = CombatSystem.SkillDamage(caster, skill, target);
+            var (dmg, isCrit) = CombatSystem.SkillStrike(caster, skill, target);
+            if (dmg <= 0)
+            {
+                missed.Add(target);
+                Log.Add(new CombatLogEntry("pg.fight.log.skillMiss", caster.Name, skill.Name));
+                return 0;
+            }
             target.TakeDamage(dmg);
-            Log.Add(new CombatLogEntry("pg.fight.log.skillHit", caster.Name, skill.Name, dmg));
+            Log.Add(new CombatLogEntry(isCrit ? "pg.fight.log.skillCrit" : "pg.fight.log.skillHit", caster.Name, skill.Name, dmg));
             return dmg;
+        }
+
+        /// <summary>Adds aggro to <paramref name="character"/>, raised (or lowered) by its Aggro effects:
+        /// each adds its magnitude as a fraction (0.5 = +50%), never below no aggro at all.</summary>
+        private static void AddAggro(Character character, float amount)
+        {
+            float boost = character.ActiveEffects.Where(e => e.Type == EffectType.Aggro && e.TurnsRemaining > 0).Sum(e => e.Magnitude);
+            character.AggroLevel += amount * Math.Max(0f, 1f + boost);
         }
 
         /// <summary>Who gets every drop of this fight (a party's loot master in a dungeon). Null, or
@@ -629,7 +642,7 @@ namespace Myria.Lib.Core.Systems
             {
                 var source = living.FirstOrDefault(c => c.Name == effect.SourceCharacterName);
                 if (source != null)
-                    source.AggroLevel += 0.5f;
+                    AddAggro(source, 0.5f);
             }
 
             bool monsterStunned = EffectProcessor.IsStunned(monster);
@@ -704,8 +717,6 @@ namespace Myria.Lib.Core.Systems
         private Character? GetCharacter(int index) =>
             index >= 0 && index < Characters.Count ? Characters[index] : null;
 
-        private static int ResolveBaseStat(Skill skill, Character character) => CombatSystem.SkillBaseStat(character, skill);
 
-        private static int ResolveEffectStat(Skill skill, Character character) => CombatSystem.SkillEffectStat(character, skill);
     }
 }

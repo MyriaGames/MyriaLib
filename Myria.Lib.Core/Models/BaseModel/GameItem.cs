@@ -30,6 +30,7 @@ namespace Myria.Lib.Core.Models.BaseModel
         // Raw JSON value (items.json stores this as a plain int, e.g. 2) — converted to the new
         // string-based EquipmentType via EquipmentType.FromLegacyInt when building an EquipmentItem.
         public int SlotType { get; set; }
+        public bool TwoHanded { get; set; }
         public int BaseBonusHP { get; set; }
         public int BaseBonusMP { get; set; }
         public int BaseBonusSTR { get; set; }

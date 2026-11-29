@@ -78,11 +78,10 @@ namespace Myria.Lib.Core.Services
             _                  => ""
         };
 
-        /// <summary>Whether the character has the spot's tool (in the bag or equipped as weapon).</summary>
+        /// <summary>Whether the character wears a tool for the spot (v0.3 revamp: in its tool slot - any
+        /// tool of the spot's type; a spot without a RequiredToolId needs none).</summary>
         public static bool HasTool(Character character, GatheringSpot spot) =>
-            string.IsNullOrEmpty(spot.RequiredToolId)
-            || character.Inventory.Items.Any(i => i.Id == spot.RequiredToolId)
-            || character.WeaponSlot?.Id == spot.RequiredToolId;
+            string.IsNullOrEmpty(spot.RequiredToolId) || character.HasToolFor(spot.Type);
 
         /// <summary>Whether the character's job skill is high enough for the spot (v0.3).</summary>
         public static bool HasSkill(Character character, GatheringSpot spot)

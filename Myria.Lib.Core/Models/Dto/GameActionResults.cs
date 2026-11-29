@@ -69,15 +69,23 @@ namespace Myria.Lib.Core.Models.Dto
     /// recomputes it locally via RuneManager.Reevaluate after applying.</summary>
     public record RuneSnapshot(string Id, string BaseRuneId, List<string> AddedWordIds);
 
+    /// <summary>One worn piece: its slot key (see EquipmentType.AllSlots), item id, upgrade level and
+    /// craft quality.</summary>
+    public record EquippedPiece(string Slot, string ItemId, int UpgradeLevel = 0, float CraftQuality = 1f);
+
     /// <summary>
-    /// Which item (if any) occupies each equip slot - null slot means empty - with its upgrade
-    /// level and craft quality. (These used to be left out on the grounds that equipped items can't
-    /// be upgraded - but an item upgraded in the bag and then equipped came back as a plain +0 copy.)
+    /// Every occupied equip slot (v0.3 revamp: 17 slots - a slot that isn't listed is empty), with
+    /// each piece's upgrade level and craft quality (an item upgraded in the bag and then equipped
+    /// must not come back as a plain +0 copy).
     /// </summary>
-    public record EquippedSnapshot(string? WeaponItemId, string? ArmorItemId, string? AccessoryItemId,
-        int WeaponUpgradeLevel = 0, float WeaponCraftQuality = 1f,
-        int ArmorUpgradeLevel = 0, float ArmorCraftQuality = 1f,
-        int AccessoryUpgradeLevel = 0, float AccessoryCraftQuality = 1f);
+    public record EquippedSnapshot(List<EquippedPiece> Pieces)
+    {
+        /// <summary>What <paramref name="entity"/> wears now.</summary>
+        public static EquippedSnapshot Of(Myria.Lib.Core.Entities.CombatEntity entity) => new(
+            entity.Equipped.Where(kv => kv.Value != null)
+                .Select(kv => new EquippedPiece(kv.Key, kv.Value!.Id, kv.Value.UpgradeLevel, kv.Value.CraftQuality))
+                .ToList());
+    }
 
     /// <summary>One skill's leveling progress - id-keyed, so the client reconciles by SkillId
     /// rather than assuming list order/count matches. Level/UnspentPoints are the server's

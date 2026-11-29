@@ -21,8 +21,16 @@ public class GrottoLootAndShopTests
     private static readonly string[] SelectableClasses =
         { "Knight", "Barbarian", "Fighter", "SoulsKnight", "Rogue", "Archer", "Hunter", "Cleric", "ArcanMage", "ElementalMage", "Druid" };
 
+    // v0.3 revamp: a full set covers every piece; the off-hand only for the classes that use one
     private static readonly string[] Slots =
-        { Myria.Lib.Core.Systems.Enums.EquipmentType.Weapon, Myria.Lib.Core.Systems.Enums.EquipmentType.Armor, Myria.Lib.Core.Systems.Enums.EquipmentType.Accessory };
+    {
+        Myria.Lib.Core.Systems.Enums.EquipmentType.Weapon, Myria.Lib.Core.Systems.Enums.EquipmentType.Helmet,
+        Myria.Lib.Core.Systems.Enums.EquipmentType.Armor, Myria.Lib.Core.Systems.Enums.EquipmentType.Gloves,
+        Myria.Lib.Core.Systems.Enums.EquipmentType.Pants, Myria.Lib.Core.Systems.Enums.EquipmentType.Boots,
+        Myria.Lib.Core.Systems.Enums.EquipmentType.Ring, Myria.Lib.Core.Systems.Enums.EquipmentType.Accessory,
+    };
+
+    private static readonly string[] OffHandClasses = { "Knight", "SoulsKnight", "Fighter", "Rogue", "Cleric", "ElementalMage" };
 
     private static List<EquipmentItem> Loot(int monsterId) =>
         MonsterService.GetMonsterById(monsterId)!.UniqueLootTable
@@ -37,10 +45,15 @@ public class GrottoLootAndShopTests
     public void EachSet_HasAWeaponArmourAndAccessory_ForEveryClass(int monsterId)
     {
         var set = Loot(monsterId);
-        Assert.Equal(8, set.Count);
+        Assert.Equal(29, set.Count);
         foreach (var cls in SelectableClasses)
+        {
             foreach (var slot in Slots)
                 Assert.True(set.Any(i => i.SlotType == slot && i.AllowedClasses.Contains(cls)), $"{cls} has nothing in slot {slot} from monster {monsterId}");
+            bool offHand = set.Any(i => i.SlotType == Myria.Lib.Core.Systems.Enums.EquipmentType.OffHand && i.AllowedClasses.Contains(cls));
+            Assert.Equal(OffHandClasses.Contains(cls), offHand);
+        }
+        Assert.Equal(2, set.Count(i => i.SlotType == Myria.Lib.Core.Systems.Enums.EquipmentType.Ring));   // two rings at most
     }
 
     [Fact]
@@ -50,7 +63,7 @@ public class GrottoLootAndShopTests
         var boss = Loot(OldBreswelc);
         foreach (var b in boss)
         {
-            var match = stage.Single(s => s.SlotType == b.SlotType && s.AllowedClasses.SequenceEqual(b.AllowedClasses));
+            var match = stage.Where(s => s.SlotType == b.SlotType && s.AllowedClasses.SequenceEqual(b.AllowedClasses)).MaxBy(Power)!;
             Assert.True(Power(b) > Power(match) * 1.3, $"{b.Id} vs {match.Id}");
         }
         float stageChance = MonsterService.GetMonsterById(SiltMatron)!.UniqueLootTable.Min(e => e.DropChance);
@@ -67,7 +80,7 @@ public class GrottoLootAndShopTests
     }
 
     /// <summary>Everything NPCs sell without a level requirement (NPC stock and the equipment shop) is
-    /// middle tier - the level 10-50 Common tiers (v0.3, 2026-11-29) are priced by level - and every
+    /// middle tier (v0.3 revamp: the Novice pieces) - the level 10-50 Common tiers (v0.3, 2026-11-29) are priced by level - and every
     /// selectable class can buy something for each slot.</summary>
     [Fact]
     public void NpcShops_SellOnlyTheMiddleTier_AndCoverEveryClassAndSlot()
@@ -78,7 +91,8 @@ public class GrottoLootAndShopTests
             .Select(id => ItemFactory.CreateItem(id) as EquipmentItem).OfType<EquipmentItem>()
             .Where(e => e.ToolType is null).DistinctBy(e => e.Id).ToList();
 
-        Assert.All(sold.Where(e => e.RequiredLevel == 0), e => Assert.InRange(e.BuyPrice, 150, 600));
+        // a level-0 piece costs its share of a full loadout (a ring a tenth of an amulet's worth)
+        Assert.All(sold.Where(e => e.RequiredLevel == 0), e => Assert.InRange(e.BuyPrice, 1, 600));
         foreach (var cls in SelectableClasses)
             foreach (var slot in Slots)
                 Assert.True(sold.Any(i => i.SlotType == slot && i.AllowedClasses.Contains(cls)), $"NPCs sell {cls} nothing for slot {slot}");

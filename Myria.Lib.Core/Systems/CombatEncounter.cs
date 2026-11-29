@@ -232,6 +232,7 @@ namespace Myria.Lib.Core.Systems
                 : Enemy;
 
             int damageDealt = 0;
+            bool missed = false;   // a skill that misses doesn't put its effects on the enemy
 
             switch (skill.Target)
             {
@@ -244,20 +245,21 @@ namespace Myria.Lib.Core.Systems
                 case SkillTarget.AllEnemies:
                 case SkillTarget.SingleEnemy:
                 default:
-                    damageDealt = ExecuteSkillOnEnemy(skill, Enemy);
+                    damageDealt = ExecuteSkillOnEnemy(skill, Enemy, out missed);
                     break;
             }
 
             // Apply data-driven effects.
-            int effectStat = ResolveEffectStat(skill);
             foreach (var entry in skill.Effects)
             {
                 var effectHost = entry.ApplyTo == EffectTarget.Caster || entry.ApplyTo == EffectTarget.AllAllies
                     ? (Myria.Lib.Core.Entities.CombatEntity)Character
                     : primaryTarget;
 
-                var effect = EffectFactory.CreateEffect(entry.EffectId, skill, effectStat);
+                var effect = EffectFactory.CreateEffect(entry.EffectId, skill);
                 if (effect == null) continue;
+                bool drains = effect.Type is EffectType.LifeSteal or EffectType.ManaSiphon;
+                if (missed && !drains && effectHost == Enemy) continue;
 
                 if (effect.Type == EffectType.LifeSteal)
                 {
@@ -291,8 +293,7 @@ namespace Myria.Lib.Core.Systems
             }
             if (skill.IsHealing)
             {
-                int baseStat = ResolveSkillBaseStat(skill);
-                int heal = Myria.Lib.Core.Entities.CombatEntity.ScaleHeal((int)(baseStat * skill.ScalingFactor));
+                int heal = CombatSystem.SkillHeal(Character, skill);
                 int healed = Math.Min(heal, Character.MaxHealth - Character.CurrentHealth);
                 Character.Heal(healed);
                 Log.Add(new CombatLogEntry("pg.fight.log.heal", Character.Name, healed));
@@ -300,20 +301,23 @@ namespace Myria.Lib.Core.Systems
             // Non-healing Self/Ally/AllAllies skills rely entirely on their Effects entries.
         }
 
-        private int ExecuteSkillOnEnemy(Skill skill, ICombatant target)
+        private int ExecuteSkillOnEnemy(Skill skill, ICombatant target, out bool missed)
         {
+            missed = false;
             if (skill.IsHealing) return 0;
 
-            // v0.3: one skill rule for solo, group and PvP fights (was ExponentialDamage here).
-            int dmg = CombatSystem.SkillDamage(Character, skill, target);
+            // v0.3: one rule for attacks and skills in solo, group and PvP fights - skills can miss and crit.
+            var (dmg, isCrit) = CombatSystem.SkillStrike(Character, skill, target);
+            if (dmg <= 0)
+            {
+                missed = true;
+                Log.Add(new CombatLogEntry("pg.fight.log.skillMiss", Character.Name, skill.Name));
+                return 0;
+            }
             target.TakeDamage(dmg);
-            Log.Add(new CombatLogEntry("pg.fight.log.skillHit", Character.Name, skill.Name, dmg));
+            Log.Add(new CombatLogEntry(isCrit ? "pg.fight.log.skillCrit" : "pg.fight.log.skillHit", Character.Name, skill.Name, dmg));
             return dmg;
         }
-
-        private int ResolveSkillBaseStat(Skill skill) => CombatSystem.SkillBaseStat(Character, skill);
-
-        private int ResolveEffectStat(Skill skill) => CombatSystem.SkillEffectStat(Character, skill);
 
         /// <summary>Decrements every active per-skill cooldown by one turn, removing any that
         /// reach zero. Called exactly once per completed player action (see ExecuteSkill's remark

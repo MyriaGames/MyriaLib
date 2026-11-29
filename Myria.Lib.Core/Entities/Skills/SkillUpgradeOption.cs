@@ -14,7 +14,11 @@ namespace Myria.Lib.Core.Entities.Skills
         public string Id { get; set; } = "";
         public string Description { get; set; } = "";
 
-        public float ScalingFactorDelta { get; set; } = 0f;
+        /// <summary>Extra power as a fraction (0.05 = +5% Damage, Heal and effect strength), added up over
+        /// purchases. Small on purpose: skill levels already grow a skill's power by themselves.</summary>
+        public float PowerPercent { get; set; } = 0f;
+        /// <summary>Added to the skill's AggroModifier (group fights: aggro per use = 1 + AggroModifier).</summary>
+        public float AggroDelta { get; set; } = 0f;
         public int ManaCostDelta { get; set; } = 0;      // negative = cheaper
         public int CooldownDelta { get; set; } = 0;      // negative = shorter
         public int CastTimeDelta { get; set; } = 0;
@@ -36,8 +40,8 @@ namespace Myria.Lib.Core.Entities.Skills
 
         /// <summary>New effects this upgrade grants on top of the skill's own Effects list (e.g. an
         /// upgrade that adds a stun chance to a skill that didn't have one). To make an *existing*
-        /// effect stronger, use ScalingFactorDelta instead - effect magnitude already scales from
-        /// the skill's ScalingFactor (see EffectFactory.CreateEffect), so this only needs to cover
+        /// effect stronger, use PowerPercent instead - effect magnitudes grow with the skill's
+        /// power (see EffectFactory.CreateEffect), so this only needs to cover
         /// genuinely new effects, not strengthening ones the skill already has.</summary>
         public List<SkillEffectEntry> AddedEffects { get; set; } = new();
     }

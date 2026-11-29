@@ -26,8 +26,25 @@ namespace Myria.Lib.Core.Entities.Skills
         [JsonConverter(typeof(SkillTargetJsonConverter))]
         public string Target { get; set; }
 
-        public float ScalingFactor { get; set; }
+        /// <summary>Damage the skill adds to the caster's attack value (raw = attack + Damage, see
+        /// CombatSystem.SkillDamageBeforeRolls). The authored value is the one at skill level 1; the
+        /// effective skill carries it grown by skill level, power upgrades and gear sets.</summary>
+        public float Damage { get; set; }
+
+        /// <summary>A healing skill's heal (the caster's stats add at most 10%, see CombatSystem.SkillHeal).
+        /// Authored at skill level 1, grown like <see cref="Damage"/> on the effective skill.</summary>
+        public float Heal { get; set; }
+
+        /// <summary>The attack value the skill strikes or heals with (ATK, MATK, DEX, SPR, ...).</summary>
         public string StatToScaleFrom { get; set; } = "ATK";
+
+        /// <summary>Multiplier on the fixed magnitudes of this skill's flat effects (poison, regeneration,
+        /// stat buffs): skill level growth x power upgrades x gear-set effect power. 1 on templates.</summary>
+        public float EffectScale { get; set; } = 1f;
+
+        /// <summary>Multiplier on percentage effects (lifesteal, mana siphon, resurrection, aggro) and the
+        /// lasting buff: power upgrades x gear-set effect power - skill levels don't grow percentages.</summary>
+        public float PercentEffectScale { get; set; } = 1f;
 
         public int MinLevel { get; set; } = 1;
 
@@ -64,9 +81,8 @@ namespace Myria.Lib.Core.Entities.Skills
         /// <see cref="LastingBuffDefinition"/>. Null for every skill without one.</summary>
         public LastingBuffDefinition? LastingBuff { get; set; }
 
-        /// <summary>Extra strength of this skill's effects (fraction, from gear sets), on top of
-        /// ScalingFactor - see <see cref="Services.Builder.EffectFactory.CreateEffect(string, Skill, int)"/>.
-        /// Lasting buffs already have it folded into <see cref="LastingBuff"/>.</summary>
+        /// <summary>Extra strength of this skill's effects (fraction, from gear sets) - already folded into
+        /// <see cref="EffectScale"/>, <see cref="PercentEffectScale"/> and <see cref="LastingBuff"/>; kept for display.</summary>
         public float EffectPowerBonus { get; set; }
 
         /// <summary>Turns added to each effect this skill applies (from gear sets).</summary>
@@ -75,16 +91,20 @@ namespace Myria.Lib.Core.Entities.Skills
         /// <summary>Returns a copy of this Skill with the given deltas applied - used by
         /// SkillLevelingService to build a character-specific effective Skill instance without
         /// mutating the shared template every character of this class points to.</summary>
-        public Skill CloneWithDeltas(float scalingFactorDelta, int manaCostDelta, int cooldownDelta,
-            int castTimeDelta, int recoveryTimeDelta, IEnumerable<SkillEffectEntry> addedEffects,
-            float effectPowerDelta = 0f, int effectDurationDelta = 0, int buffMinutesDelta = 0)
+        /// <param name="powerMultiplier">On Damage and Heal (skill level x upgrades x set Power).</param>
+        /// <param name="effectMultiplier">On flat effect magnitudes (skill level x upgrades x set effect power).</param>
+        /// <param name="percentMultiplier">On percentage effects and the lasting buff (upgrades x set effect power).</param>
+        public Skill CloneWithDeltas(float powerMultiplier, float effectMultiplier, float percentMultiplier,
+            int manaCostDelta, int cooldownDelta, int castTimeDelta, int recoveryTimeDelta,
+            IEnumerable<SkillEffectEntry> addedEffects, float effectPowerDelta = 0f, int effectDurationDelta = 0,
+            int buffMinutesDelta = 0, float aggroDelta = 0f)
         {
             var lasting = LastingBuff;
-            if (lasting != null && (effectPowerDelta != 0f || buffMinutesDelta != 0))
+            if (lasting != null && (percentMultiplier != 1f || buffMinutesDelta != 0))
                 lasting = new LastingBuffDefinition
                 {
-                    HpPercent = lasting.HpPercent * (1f + effectPowerDelta),
-                    MpPercent = lasting.MpPercent * (1f + effectPowerDelta),
+                    HpPercent = lasting.HpPercent * percentMultiplier,
+                    MpPercent = lasting.MpPercent * percentMultiplier,
                     DurationMinutes = Math.Max(1, lasting.DurationMinutes + buffMinutesDelta),
                 };
             var clone = new Skill
@@ -100,11 +120,14 @@ namespace Myria.Lib.Core.Entities.Skills
                 ManaCost = Math.Max(0, ManaCost + manaCostDelta),
                 Type = Type,
                 Target = Target,
-                ScalingFactor = ScalingFactor + scalingFactorDelta,
+                Damage = Damage * powerMultiplier,
+                Heal = Heal * powerMultiplier,
                 StatToScaleFrom = StatToScaleFrom,
+                EffectScale = EffectScale * effectMultiplier,
+                PercentEffectScale = PercentEffectScale * percentMultiplier,
                 MinLevel = MinLevel,
                 Range = Range,
-                AggroModifier = AggroModifier,
+                AggroModifier = AggroModifier + aggroDelta,
                 Effects = new List<SkillEffectEntry>(Effects),
                 Effect = Effect,
                 UpgradeOptions = UpgradeOptions,

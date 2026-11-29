@@ -34,8 +34,8 @@ namespace Myria.Lib.Core.Entities.Characters
                 SkillId    = skill.Id,
                 Name       = skill.Name,
                 CasterName = casterName,
-                HpPercent  = def.HpPercent * skill.ScalingFactor,
-                MpPercent  = def.MpPercent * skill.ScalingFactor,
+                HpPercent  = def.HpPercent,
+                MpPercent  = def.MpPercent,
                 ExpiresUtc = Clock().AddMinutes(def.DurationMinutes),
             };
         }

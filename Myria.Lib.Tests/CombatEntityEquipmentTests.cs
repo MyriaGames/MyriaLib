@@ -76,7 +76,7 @@ public class CombatEntityEquipmentTests
     }
 
     [Fact]
-    public void JsonRoundTrip_SerializesOnlyNamedProperties_NotTheEquippedDictionary()
+    public void JsonRoundTrip_SerializesTheEquipmentBySlot()
     {
         var character = TestHelpers.CreateCharacter();
         character.WeaponSlot = MakeGear(EquipmentType.Weapon, atk: 10);
@@ -84,7 +84,9 @@ public class CombatEntityEquipmentTests
         var options = new JsonSerializerOptions { Converters = { new ItemConverter() } };
         string json = JsonSerializer.Serialize(character, options);
 
-        Assert.Contains("\"WeaponSlot\"", json);
+        // v0.3 revamp: every slot in one "Equipment" object, keyed by slot
+        Assert.Contains("\"Equipment\"", json);
+        Assert.DoesNotContain("\"WeaponSlot\"", json);
         Assert.DoesNotContain("\"Equipped\"", json);
 
         var reloaded = JsonSerializer.Deserialize<Character>(json, options);

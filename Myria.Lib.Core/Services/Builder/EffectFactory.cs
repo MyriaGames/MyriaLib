@@ -44,31 +44,32 @@ namespace Myria.Lib.Core.Services.Builder
         public static EffectDefinition? GetDefinition(string id)
             => _definitions.TryGetValue(id, out var def) ? def : null;
 
-        /// <param name="effectStat">
-        /// The caster's primary stat value for this skill (e.g. TotalSTR, TotalSPR).
-        /// Defaults to 10 so callers that omit it get the same result as the old flat formula.
-        /// LifeSteal effects always use the flat formula regardless of this value.
-        /// </param>
-        /// <summary>The effect <paramref name="id"/> as <paramref name="skill"/> (an effective,
-        /// upgraded skill) applies it: its ScalingFactor and gear-set effect bonuses (strength and
-        /// extra turns) included.</summary>
-        public static ActiveEffect? CreateEffect(string id, Myria.Lib.Core.Entities.Skills.Skill skill, int effectStat)
+        /// <summary>Effects whose magnitude is a fraction (of damage, of max HP, of aggro), not a flat
+        /// amount: skill levels don't grow them.</summary>
+        public static bool IsPercentEffect(EffectType type) =>
+            type is EffectType.LifeSteal or EffectType.ManaSiphon or EffectType.Resurrection or EffectType.Aggro;
+
+        /// <summary>The effect <paramref name="id"/> as <paramref name="skill"/> (an effective skill) applies
+        /// it (v0.3 revamp): the effect's fixed magnitude times the skill's <see cref="Myria.Lib.Core.Entities.Skills.Skill.EffectScale"/>
+        /// (skill level, upgrades, gear sets) - or its PercentEffectScale for percentage effects - plus
+        /// the gear sets' extra turns. Caster stats don't change effects anymore.</summary>
+        public static ActiveEffect? CreateEffect(string id, Myria.Lib.Core.Entities.Skills.Skill skill)
         {
-            var effect = CreateEffect(id, skill.Id, skill.ScalingFactor * (1f + skill.EffectPowerBonus), effectStat);
+            var def = GetDefinition(id);
+            if (def == null) return null;
+            var effect = CreateEffect(id, skill.Id, IsPercentEffect(def.Type) ? skill.PercentEffectScale : skill.EffectScale);
             if (effect != null && skill.EffectDurationBonus != 0)
                 effect.TurnsRemaining = Math.Max(1, effect.TurnsRemaining + skill.EffectDurationBonus);
             return effect;
         }
 
-        public static ActiveEffect? CreateEffect(string id, string sourceSkillId = "", float scalingFactor = 1f, int effectStat = 10)
+        /// <summary>The effect <paramref name="id"/> with its magnitude times <paramref name="scale"/>.</summary>
+        public static ActiveEffect? CreateEffect(string id, string sourceSkillId = "", float scale = 1f)
         {
             var def = GetDefinition(id);
             if (def == null) return null;
 
-            // LifeSteal magnitude is a fixed fraction of damage — never stat-scale it.
-            float magnitude = def.Type == EffectType.LifeSteal
-                ? def.Magnitude * scalingFactor
-                : def.Magnitude * scalingFactor * effectStat / 10f;
+            float magnitude = def.Magnitude * scale;
 
             return new ActiveEffect
             {

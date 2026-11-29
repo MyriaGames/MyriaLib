@@ -18,7 +18,7 @@ public class GroupCombatCooldownTests
     {
         Id = "cd_skill", Name = "Cooldown Skill", Description = "", ManaCost = 0,
         Type = SkillType.Physical, Target = SkillTarget.SingleEnemy,
-        ScalingFactor = 0.01f, StatToScaleFrom = "ATK", Cooldown = cooldown,
+        Damage = 0f, StatToScaleFrom = "ATK", Cooldown = cooldown,
     };
 
     private static Monster Dummy(int health)

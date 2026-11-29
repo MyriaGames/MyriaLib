@@ -28,7 +28,7 @@ public class CombatEncounterCooldownTests
         Type = SkillType.Physical,
         Target = SkillTarget.Self,
         IsHealing = true,
-        ScalingFactor = 1f,
+        Heal = 10f,
         StatToScaleFrom = "ATK",
         Cooldown = cooldown
     };

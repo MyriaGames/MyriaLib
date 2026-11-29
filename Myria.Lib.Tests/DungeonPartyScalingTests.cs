@@ -54,10 +54,14 @@ public class DungeonPartyScalingTests
         foreach (var id in new[] { "rootdeep_barrow", "ashen_aerie" })
         {
             var d = DungeonRegistry.GetDungeonById(id)!;
-            Assert.True(d.HealthScale > Grotto.HealthScale && d.DamageScale > Grotto.DamageScale, id);
-            Assert.True(crypt.HealthScale > d.HealthScale && crypt.DamageScale > d.DamageScale, id);
+            // overall strength: the dungeon's multipliers times its stat scale (STR/END/INT/SPR/HP)
+            Assert.True(Hp(d) > Hp(Grotto) && Dmg(d) > Dmg(Grotto), id);
+            Assert.True(Hp(crypt) > Hp(d) && Dmg(crypt) > Dmg(d), id);
         }
     }
+
+    private static float Hp(Myria.Lib.Core.Entities.Maps.Dungeon d) => d.HealthScale * (d.StatScale > 0 ? d.StatScale : 1f);
+    private static float Dmg(Myria.Lib.Core.Entities.Maps.Dungeon d) => d.DamageScale * (d.StatScale > 0 ? d.StatScale : 1f);
 
     [Fact]
     public void SpawnPack_ScalesForThePartyAndTheDungeon()

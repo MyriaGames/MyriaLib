@@ -42,82 +42,79 @@ namespace Myria.Lib.Core.Systems
             }
             return Math.Clamp(hit, 0f, 1f);
         }
-        /// <summary>
-        /// Controls how steeply damage scales with the attack/defense gap. Higher values make
-        /// large stat differences more dramatic. Public/settable like RuneEvaluator's tuning
-        /// constants, instead of a private const only editable by recompiling — a mod or a
-        /// meaningfully different game can rebalance this at startup.
-        /// </summary>
-        public static float DamageSteepness { get; set; } = 0.8f;
+        // ── One damage rule for attacks and skills (v0.3 revamp, user decision 2026-11-29) ──────
+        //
+        // damage = raw × K / (K + DEF), K = the attacker's own attack value (ATK, or MATK for magic),
+        // so only the ratio of attack to defense matters: DEF equal to the attack halves a hit, and no
+        // DEF ever reaches zero. raw = attack + the strike's own damage: a normal attack adds half its
+        // weapon's attack (1 without a weapon), a skill adds its Damage. Attacks and skills alike can
+        // miss, be blocked (half damage) and - from players - crit.
 
-        // Exponential damage formula: baseline is 40% of ATK at equal stats,
-        // rises/falls exponentially as the gap grows. Never reaches zero.
-        internal static float ExponentialDamage(float atk, float def)
+        /// <summary>Crit chance of a player strike: 10% + DEX/500, at most 30%.</summary>
+        public static float CritChance(ICombatant attacker) => Math.Min(0.30f, 0.10f + attacker.TotalDEX / 500f);
+
+        /// <summary>Damage multiplier of a critical hit.</summary>
+        public static float CritMultiplier { get; set; } = 1.75f;
+
+        /// <summary>raw × K / (K + DEF), K = the attack value; 0 when there is no attack.</summary>
+        public static float Mitigate(float raw, float attack, float defense)
         {
-            float sum = atk + def;
-            if (sum <= 0f) return 0f;
-            return atk * 0.4f * MathF.Exp(DamageSteepness * (atk - def) / sum);
+            if (raw <= 0f || attack <= 0f) return 0f;
+            return raw * attack / (attack + Math.Max(0f, defense));
+        }
+
+        /// <summary>What a normal attack adds on top of the attack value: half the weapon's ATK (or
+        /// MATK), 1 without a weapon (monsters, bare hands).</summary>
+        public static float WeaponStrikeBonus(ICombatant attacker, bool magic)
+        {
+            if (attacker is Entities.CombatEntity { WeaponSlot: { } weapon } entity && entity.ActiveGear.Contains(weapon))
+                return Math.Max(1f, (magic ? weapon.Bonuses.MATK : weapon.Bonuses.ATK) / 2f);
+            return 1f;
+        }
+
+        /// <summary>A normal attack before the hit/block/crit rolls: the physical (ATK vs DEF) or the
+        /// magic (MATK vs MDEF) strike, whichever is stronger.</summary>
+        public static float NormalAttackDamage(ICombatant attacker, ICombatant defender)
+        {
+            float atk = attacker.TotalPhysicalAttack, matk = attacker.TotalMagicAttack;
+            float pdmg = Mitigate(atk + WeaponStrikeBonus(attacker, false), atk, defender.TotalPhysicalDefense);
+            float mdmg = Mitigate(matk + WeaponStrikeBonus(attacker, true), matk, defender.TotalMagicDefense);
+            return Math.Max(pdmg, mdmg);
+        }
+
+        /// <summary>The rolls every strike goes through: hit (0 = miss), block (half), crit (players
+        /// only, x<see cref="CritMultiplier"/>), a monster's DamageScale, at least 1 on a hit.</summary>
+        public static (int Damage, bool IsCritical) Roll(float damage, ICombatant attacker, ICombatant defender, bool canCrit, Random rng)
+        {
+            if (!TryHit(attacker, defender, rng)) return (0, false);
+            if ((float)rng.NextDouble() < defender.GetBlockChance())
+                damage /= 2;
+            bool isCrit = canCrit && (float)rng.NextDouble() < CritChance(attacker);
+            if (isCrit) damage *= CritMultiplier;
+            if (attacker is Myria.Lib.Core.Entities.Monsters.Monster { DamageScale: not 1f } scaled)
+                damage *= scaled.DamageScale;
+            return (Math.Max(1, (int)damage), isCrit);
         }
 
         public static int CalculateDamage(ICombatant attacker, ICombatant defender) => CalculateDamage(attacker, defender, _random);
 
-        /// <summary>Basic attack damage (0 = miss) with the caller's Random.</summary>
-        public static int CalculateDamage(ICombatant attacker, ICombatant defender, Random rng)
-        {
-            float atk  = attacker.TotalPhysicalAttack;
-            float matk = attacker.TotalMagicAttack;
-            float def  = defender.TotalPhysicalDefense;
-            float mdef = defender.TotalMagicDefense;
+        /// <summary>Basic attack damage without crits (monsters; 0 = miss) with the caller's Random.</summary>
+        public static int CalculateDamage(ICombatant attacker, ICombatant defender, Random rng) =>
+            Roll(NormalAttackDamage(attacker, defender), attacker, defender, false, rng).Damage;
 
-            if (!TryHit(attacker, defender, rng)) return 0;
-
-            float pdmg = ExponentialDamage(atk, def);
-            float mdmg = ExponentialDamage(matk, mdef);
-            float dmg  = Math.Max(pdmg, mdmg);
-
-            if ((float)rng.NextDouble() < defender.GetBlockChance())
-                dmg /= 2;
-
-            if (attacker is Myria.Lib.Core.Entities.Monsters.Monster { DamageScale: not 1f } scaled)
-                dmg *= scaled.DamageScale;
-
-            return Math.Max(1, (int)dmg);
-        }
-
-        // Returns damage and whether it was a critical hit (player-facing attacks only).
-        // Crits: 10% base + DEX/500 bonus, capped at 30%; deal 1.75× damage.
+        /// <summary>Basic attack damage with crits (players; 0 = miss).</summary>
         public static (int Damage, bool IsCritical) CalculateDamageWithCrit(ICombatant attacker, ICombatant defender) =>
             CalculateDamageWithCrit(attacker, defender, _random);
 
         /// <summary>Basic attack damage with crits (0 = miss) with the caller's Random.</summary>
-        public static (int Damage, bool IsCritical) CalculateDamageWithCrit(ICombatant attacker, ICombatant defender, Random rng)
-        {
-            float atk  = attacker.TotalPhysicalAttack;
-            float matk = attacker.TotalMagicAttack;
-            float def  = defender.TotalPhysicalDefense;
-            float mdef = defender.TotalMagicDefense;
-
-            if (!TryHit(attacker, defender, rng)) return (0, false);
-
-            float pdmg = ExponentialDamage(atk, def);
-            float mdmg = ExponentialDamage(matk, mdef);
-            float dmg  = Math.Max(pdmg, mdmg);
-
-            if ((float)rng.NextDouble() < defender.GetBlockChance())
-                dmg /= 2;
-
-            float critChance = Math.Min(0.30f, 0.10f + attacker.TotalDEX / 500f);
-            bool  isCrit     = (float)rng.NextDouble() < critChance;
-            if (isCrit) dmg *= 1.75f;
-
-            return (Math.Max(1, (int)dmg), isCrit);
-        }
+        public static (int Damage, bool IsCritical) CalculateDamageWithCrit(ICombatant attacker, ICombatant defender, Random rng) =>
+            Roll(NormalAttackDamage(attacker, defender), attacker, defender, true, rng);
 
 
         // ── Skill rules (shared by solo, group and PvP fights and Mono) ─────────
 
-        /// <summary>The value a skill's damage/heal scales from: ATK, MATK, DexterityAttack, ... (STR/INT
-        /// skills scale like ATK/MATK skills, v0.3).</summary>
+        /// <summary>The attack value a skill strikes (or heals) with: ATK, MATK, DexterityAttack, ... (STR/INT
+        /// skills like ATK/MATK skills). It is both the attack part of the raw damage and K.</summary>
         public static int SkillBaseStat(Character caster, Skill skill) =>
             skill.StatToScaleFrom.ToUpperInvariant() switch
             {
@@ -133,39 +130,42 @@ namespace Myria.Lib.Core.Systems
                 _      => caster.TotalPhysicalAttack
             };
 
-        /// <summary>The stat a skill's effects scale with (effect magnitude × ScalingFactor × stat / 10):
-        /// the caster's primary stat, so ATK/MATK map back to STR/INT.</summary>
-        public static int SkillEffectStat(Character caster, Skill skill) =>
-            skill.StatToScaleFrom.ToUpperInvariant() switch
-            {
-                "ATK"                   => caster.TotalSTR,
-                "MATK"                  => caster.TotalINT,
-                "SPR"                   => caster.TotalSPR,
-                "INT"                   => caster.TotalINT,
-                "DEX" or "AIM" or "EVA" => caster.TotalDEX,
-                "END"                   => caster.TotalEND,
-                "STR"                   => caster.TotalSTR,
-                _                       => caster.TotalSTR
-            };
-
-        /// <summary>
-        /// Damage a skill does to <paramref name="target"/> (computed, not applied; 0 for healing skills):
-        /// raw = base stat × ScalingFactor, damage = raw² / (raw + DEF or MDEF), at least 1. The rule of
-        /// solo, group and PvP fights (v0.3).
-        /// </summary>
-        public static int SkillDamage(Character caster, Skill skill, ICombatant target)
+        /// <summary>A skill's damage before the rolls (0 for healing skills): raw = attack value + the
+        /// skill's Damage, against DEF (physical) or MDEF (magic). A skill with less Damage than half
+        /// the weapon's attack hits softer than a normal attack.</summary>
+        public static float SkillDamageBeforeRolls(Character caster, Skill skill, ICombatant target)
         {
-            if (skill.IsHealing) return 0;
-            float raw = SkillBaseStat(caster, skill) * skill.ScalingFactor;
+            if (skill.IsHealing) return 0f;
+            float attack = SkillBaseStat(caster, skill);
             float def = skill.Type == SkillType.Physical ? target.TotalPhysicalDefense : target.TotalMagicDefense;
-            if (raw <= 0f) return 1;
-            return Math.Max(1, (int)(raw * (raw / (raw + def))));
+            return Mitigate(attack + skill.Damage, attack, def);
         }
 
-        /// <summary>A healing skill's direct heal (computed, not applied): base stat × ScalingFactor,
-        /// through <see cref="Entities.CombatEntity.ScaleHeal"/>. 0 for non-healing skills.</summary>
-        public static int SkillHeal(Character caster, Skill skill) =>
-            skill.IsHealing ? Entities.CombatEntity.ScaleHeal((int)(SkillBaseStat(caster, skill) * skill.ScalingFactor)) : 0;
+        /// <summary>A skill strike on <paramref name="target"/> (computed, not applied): it can miss
+        /// (0), be blocked and crit, like a normal attack.</summary>
+        public static (int Damage, bool IsCritical) SkillStrike(Character caster, Skill skill, ICombatant target, Random? rng = null)
+        {
+            if (skill.IsHealing) return (0, false);
+            return Roll(SkillDamageBeforeRolls(caster, skill, target), caster, target, true, rng ?? _random);
+        }
+
+        /// <summary>A skill's damage without the rolls (previews, AI): at least 1, 0 for healing skills.</summary>
+        public static int SkillDamage(Character caster, Skill skill, ICombatant target) =>
+            skill.IsHealing ? 0 : Math.Max(1, (int)SkillDamageBeforeRolls(caster, skill, target));
+
+        /// <summary>Most the caster's stats can add to a heal (fraction): approached, never reached.</summary>
+        public const float HealStatShare = 0.10f;
+
+        /// <summary>A healing skill's direct heal (computed, not applied): the skill's Heal is the heal,
+        /// the healer's stat S adds up to 10% of it - Heal × (1 + 10% × S / (S + Heal)), so a stat as big
+        /// as the heal adds 5% - through <see cref="Entities.CombatEntity.ScaleHeal"/>. 0 for other skills.</summary>
+        public static int SkillHeal(Character caster, Skill skill)
+        {
+            if (!skill.IsHealing || skill.Heal <= 0f) return 0;
+            float s = Math.Max(0, SkillBaseStat(caster, skill));
+            float heal = skill.Heal * (1f + HealStatShare * s / (s + skill.Heal));
+            return Entities.CombatEntity.ScaleHeal((int)heal);   // rounded down: the stats never reach the full 10%
+        }
     }
 
 }

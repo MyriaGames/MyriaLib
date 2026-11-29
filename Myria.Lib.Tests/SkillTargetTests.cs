@@ -81,7 +81,7 @@ public class SkillTargetTests
             Type = SkillType.Magical,
             Target = "SomeModAddedTarget", // not one of the 5 built-ins
             IsHealing = true,
-            ScalingFactor = 5f,
+            Heal = 50f,
             StatToScaleFrom = "SPR",
             Effects = new(),
         };

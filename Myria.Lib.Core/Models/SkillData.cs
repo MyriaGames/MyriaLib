@@ -12,7 +12,8 @@ namespace Myria.Lib.Core.Models
         public int ManaCost { get; set; }
         public string Type { get; set; }
         public string Target { get; set; }
-        public float ScalingFactor { get; set; }
+        public float Damage { get; set; }
+        public float Heal { get; set; }
         public string StatToScaleFrom { get; set; }
         public int MinLevel { get; set; }
         public float Range { get; set; } = 0f;

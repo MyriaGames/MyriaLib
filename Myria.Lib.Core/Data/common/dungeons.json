@@ -6,12 +6,12 @@
     "RoomIds": [ 64, 65, 66, 67, 68, 69, 70, 71, 72 ],
     "MinLevel": 40,
     "MaxLevel": 50,
-    "HealthScale": 3,
-    "DamageScale": 2.75,
-    "SoloHealthScale": 0.86,
-    "SoloDamageScale": 0.9,
+    "HealthScale": 2.484,
+    "DamageScale": 1.776,
+    "SoloHealthScale": 1.154,
+    "SoloDamageScale": 1.207,
     "StatScale": 8.8,
-    "LevelExponent": 6.4
+    "LevelExponent": 6.48
   },
   {
     "Id": "sunken_grotto",
@@ -20,11 +20,11 @@
     "RoomIds": [ 74, 75, 76, 77, 78, 79, 80 ],
     "MinLevel": 10,
     "MaxLevel": 15,
-    "HealthScale": 1,
-    "DamageScale": 0.98,
-    "SoloHealthScale": 0.765,
-    "SoloDamageScale": 0.715,
-    "LevelExponent": 3.33
+    "HealthScale": 1.148,
+    "DamageScale": 0.877,
+    "SoloHealthScale": 0.7,
+    "SoloDamageScale": 0.656,
+    "LevelExponent": 2.29
   },
   {
     "Id": "rootdeep_barrow",
@@ -33,12 +33,12 @@
     "RoomIds": [ 81, 82, 83, 84, 85, 86, 87, 88, 89 ],
     "MinLevel": 20,
     "MaxLevel": 30,
-    "HealthScale": 1.98,
-    "DamageScale": 1.83,
-    "SoloHealthScale": 0.9,
-    "SoloDamageScale": 0.86,
+    "HealthScale": 1.182,
+    "DamageScale": 0.852,
+    "SoloHealthScale": 1.556,
+    "SoloDamageScale": 1.492,
     "StatScale": 1.6,
-    "LevelExponent": 2.6
+    "LevelExponent": 3.34
   },
   {
     "Id": "ashen_aerie",
@@ -47,11 +47,11 @@
     "RoomIds": [ 90, 91, 92, 93, 94, 95, 96, 97, 98 ],
     "MinLevel": 30,
     "MaxLevel": 40,
-    "HealthScale": 2.25,
-    "DamageScale": 2.15,
-    "SoloHealthScale": 1.05,
-    "SoloDamageScale": 1.1,
+    "HealthScale": 2.06,
+    "DamageScale": 1.536,
+    "SoloHealthScale": 1.178,
+    "SoloDamageScale": 1.227,
     "StatScale": 3.5,
-    "LevelExponent": 4.5
+    "LevelExponent": 4.38
   }
 ]
