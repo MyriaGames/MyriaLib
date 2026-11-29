@@ -66,7 +66,8 @@ public class GrottoLootAndShopTests
         Assert.Equal(1, room.DungeonPack[SiltMatron]);
     }
 
-    /// <summary>Everything NPCs sell (NPC stock and the equipment shop) is middle tier, and every
+    /// <summary>Everything NPCs sell without a level requirement (NPC stock and the equipment shop) is
+    /// middle tier - the level 10-50 Common tiers (v0.3, 2026-11-29) are priced by level - and every
     /// selectable class can buy something for each slot.</summary>
     [Fact]
     public void NpcShops_SellOnlyTheMiddleTier_AndCoverEveryClassAndSlot()
@@ -77,7 +78,7 @@ public class GrottoLootAndShopTests
             .Select(id => ItemFactory.CreateItem(id) as EquipmentItem).OfType<EquipmentItem>()
             .Where(e => e.ToolType is null).DistinctBy(e => e.Id).ToList();
 
-        Assert.All(sold, e => Assert.InRange(e.BuyPrice, 150, 600));
+        Assert.All(sold.Where(e => e.RequiredLevel == 0), e => Assert.InRange(e.BuyPrice, 150, 600));
         foreach (var cls in SelectableClasses)
             foreach (var slot in Slots)
                 Assert.True(sold.Any(i => i.SlotType == slot && i.AllowedClasses.Contains(cls)), $"NPCs sell {cls} nothing for slot {slot}");

@@ -23,7 +23,7 @@ public class ItemRarityTests
     public void ItemFactory_LoadsRealRarityFromContent()
     {
         var item = ItemFactory.CreateItem("soulbound_phylactery");
-        Assert.Equal(ItemRarity.Legendary, item!.Rarity);
+        Assert.Equal(ItemRarity.Epic, item!.Rarity);   // end-boss gear (was Legendary before the 2026-11-29 rarity rework)
     }
 
     [Fact]

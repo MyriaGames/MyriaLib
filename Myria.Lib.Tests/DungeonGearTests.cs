@@ -6,9 +6,10 @@ using Xunit;
 namespace Myria.Lib.Tests;
 
 /// <summary>
-/// Dungeon gear (v0.3, user decision 2026-11-28): every dungeon drops a full set with a required
-/// level (Grotto 10, Barrow 25, Aerie 35, Crypt 45), and each dungeon's gear at +0 beats the previous
-/// dungeon's at +10. Gear worn below its level stays on but gives nothing.
+/// Dungeon gear (v0.3, user decisions 2026-11-28/29): every dungeon's stage boss and end boss each drop a
+/// full set - stage sets (Rare) at 10/25/35/45, end sets (Epic) at the top of the band, 15/30/40/50. A
+/// dungeon's stage set at +0 beats the previous dungeon's end set at +10; its end set beats its stage
+/// set. Gear worn below its level stays on but gives nothing.
 /// </summary>
 [Collection("GameData")]
 public class DungeonGearTests
@@ -25,7 +26,8 @@ public class DungeonGearTests
 
     /// <summary>Dungeon sets in order, with the level they need.</summary>
     private static readonly (string Set, int Level)[] Chain =
-        { ("siltshell", 10), ("breswelc", 10), ("rootwarden", 25), ("emberscale", 35), ("gravewarden", 45) };
+        { ("siltshell", 10), ("breswelc", 15), ("thornguard", 25), ("rootwarden", 30),
+          ("crimsonwing", 35), ("emberscale", 40), ("sepulcher", 45), ("gravewarden", 50) };
 
     private static List<EquipmentItem> Pieces(string setId) =>
         ItemSetRegistry.All.Single(s => s.Id == setId).Items
@@ -59,7 +61,7 @@ public class DungeonGearTests
     public void EachDungeon_AtPlusZero_BeatsThePreviousDungeon_AtPlusTen()
     {
         float plusTen = EquipmentItem.UpgradeMultiplier(10);
-        for (int i = 2; i < Chain.Length; i++)   // Breswelc -> Barrow -> Aerie -> Crypt
+        for (int i = 2; i < Chain.Length; i += 2)   // stage sets vs the previous end set
             foreach (var cls in SelectableClasses)
                 foreach (var slot in Slots)
                 {
@@ -71,9 +73,29 @@ public class DungeonGearTests
     }
 
     [Fact]
+    public void EndSet_BeatsItsStageSet()
+    {
+        for (int i = 1; i < Chain.Length; i += 2)   // Breswelc > Siltshell, Rootwarden > Thornguard ...
+            foreach (var cls in SelectableClasses)
+                foreach (var slot in Slots)
+                {
+                    var end = PieceFor(Chain[i].Set, cls, slot);
+                    var stage = PieceFor(Chain[i - 1].Set, cls, slot);
+                    Assert.True(Power(end.BaseStats, cls) > Power(stage.BaseStats, cls) * 1.3f, $"{end.Id} vs {stage.Id} for {cls}");
+                }
+    }
+
+    [Fact]
+    public void StageSets_AreRare_EndSets_Epic()
+    {
+        for (int i = 0; i < Chain.Length; i++)
+            Assert.All(Pieces(Chain[i].Set), p => Assert.Equal(i % 2 == 0 ? "Rare" : "Epic", p.Rarity.ToString()));
+    }
+
+    [Fact]
     public void CannotEquip_BelowTheRequiredLevel()
     {
-        var ch = TestHelpers.CreateCharacter("Eager", 24);
+        var ch = TestHelpers.CreateCharacter("Eager", 29);
         ch.Class = "Knight";
         var mail = (EquipmentItem)ItemFactory.CreateItem("wardens_thornmail")!;
         ch.Inventory.AddItem(mail, ch);
@@ -81,9 +103,9 @@ public class DungeonGearTests
         Assert.True(mail.FitsClass(ch));
         Assert.False(mail.IsUsableBy(ch));
         Assert.False(ch.Inventory.SwapEquipment(mail, ch, out var reason));
-        Assert.Contains("25", reason);
+        Assert.Contains("30", reason);
 
-        ch.Level = 25;
+        ch.Level = 30;
         Assert.True(ch.Inventory.SwapEquipment(mail, ch, out _));
         Assert.Same(mail, ch.ArmorSlot);
     }
@@ -94,12 +116,12 @@ public class DungeonGearTests
         var ch = TestHelpers.CreateCharacter("Boosted", 30);
         ch.Class = "Knight";
         int bareDef = ch.TotalPhysicalDefense, bareHp = ch.MaxHealth;
-        ch.ArmorSlot = (EquipmentItem)ItemFactory.CreateItem("crimson_scale_mail")!;   // level 35
+        ch.ArmorSlot = (EquipmentItem)ItemFactory.CreateItem("crimson_scale_mail")!;   // level 40
 
         Assert.Equal(bareDef, ch.TotalPhysicalDefense);
         Assert.Equal(bareHp, ch.MaxHealth);
 
-        ch.Level = 35;
+        ch.Level = 40;
         Assert.True(ch.TotalPhysicalDefense > bareDef);
         Assert.True(ch.MaxHealth > bareHp);
     }
@@ -114,7 +136,7 @@ public class DungeonGearTests
         ch.ArmorSlot = (EquipmentItem)ItemFactory.CreateItem("crimson_scale_mail")!;
 
         Assert.Equal(0, ItemSetRegistry.EquippedPieces(ch, set));
-        ch.Level = 35;
+        ch.Level = 40;
         Assert.Equal(2, ItemSetRegistry.EquippedPieces(ch, set));
     }
 

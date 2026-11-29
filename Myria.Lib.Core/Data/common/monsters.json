@@ -305,12 +305,24 @@
     },
     "UniqueLootTable": [
       {
-        "ItemId": "soulbound_phylactery",
+        "ItemId": "wardens_bone_aegis",
         "DropChance": 0.05
       },
       {
         "ItemId": "lich_shroud",
-        "DropChance": 0.04
+        "DropChance": 0.05
+      },
+      {
+        "ItemId": "soulbound_phylactery",
+        "DropChance": 0.05
+      },
+      {
+        "ItemId": "gravewarden_blade",
+        "DropChance": 0.05
+      },
+      {
+        "ItemId": "bonewhisper_bow",
+        "DropChance": 0.05
       },
       {
         "ItemId": "soulreaver_dirk",
@@ -318,6 +330,14 @@
       },
       {
         "ItemId": "lichbone_staff",
+        "DropChance": 0.05
+      },
+      {
+        "ItemId": "gravewarden_plate",
+        "DropChance": 0.05
+      },
+      {
+        "ItemId": "shadowbone_jerkin",
         "DropChance": 0.05
       }
     ],
@@ -504,23 +524,39 @@
     "RespawnSeconds": 8,
     "UniqueLootTable": [
       {
-        "ItemId": "crimson_scale_mail",
+        "ItemId": "crimsonwing_mail",
         "DropChance": 0.08
       },
       {
-        "ItemId": "cinderwing_bow",
+        "ItemId": "crimsonwing_blade",
         "DropChance": 0.08
       },
       {
-        "ItemId": "crimson_scale_jerkin",
+        "ItemId": "crimsonwing_pendant",
         "DropChance": 0.08
       },
       {
-        "ItemId": "ashweave_robe",
+        "ItemId": "crimsonwing_bow",
         "DropChance": 0.08
       },
       {
-        "ItemId": "drakescale_talisman",
+        "ItemId": "crimsonwing_talon",
+        "DropChance": 0.08
+      },
+      {
+        "ItemId": "crimsonwing_staff",
+        "DropChance": 0.08
+      },
+      {
+        "ItemId": "crimsonwing_jerkin",
+        "DropChance": 0.08
+      },
+      {
+        "ItemId": "crimsonwing_robe",
+        "DropChance": 0.08
+      },
+      {
+        "ItemId": "crimsonwing_talisman",
         "DropChance": 0.08
       }
     ]
@@ -938,19 +974,35 @@
     "RespawnSeconds": 7.2,
     "UniqueLootTable": [
       {
-        "ItemId": "wardens_thornmail",
+        "ItemId": "thornguard_plate",
         "DropChance": 0.1
       },
       {
-        "ItemId": "rootwarden_cleaver",
+        "ItemId": "thornguard_rod",
         "DropChance": 0.1
       },
       {
-        "ItemId": "rootwarden_jerkin",
+        "ItemId": "thornguard_bow",
         "DropChance": 0.1
       },
       {
-        "ItemId": "rootwarden_band",
+        "ItemId": "thornguard_blade",
+        "DropChance": 0.1
+      },
+      {
+        "ItemId": "thornguard_spike",
+        "DropChance": 0.1
+      },
+      {
+        "ItemId": "thornguard_jerkin",
+        "DropChance": 0.1
+      },
+      {
+        "ItemId": "thornguard_robe",
+        "DropChance": 0.1
+      },
+      {
+        "ItemId": "thornguard_ring",
         "DropChance": 0.1
       }
     ]
@@ -974,6 +1026,10 @@
     "RespawnSeconds": 7.6,
     "UniqueLootTable": [
       {
+        "ItemId": "wardens_thornmail",
+        "DropChance": 0.06
+      },
+      {
         "ItemId": "rootmother_heartwood",
         "DropChance": 0.06
       },
@@ -982,11 +1038,23 @@
         "DropChance": 0.06
       },
       {
+        "ItemId": "rootwarden_cleaver",
+        "DropChance": 0.06
+      },
+      {
         "ItemId": "thornroot_dirk",
         "DropChance": 0.06
       },
       {
+        "ItemId": "rootwarden_jerkin",
+        "DropChance": 0.06
+      },
+      {
         "ItemId": "mossweave_robe",
+        "DropChance": 0.06
+      },
+      {
+        "ItemId": "rootwarden_band",
         "DropChance": 0.06
       }
     ]
@@ -1082,6 +1150,10 @@
     "RespawnSeconds": 8,
     "UniqueLootTable": [
       {
+        "ItemId": "crimson_scale_mail",
+        "DropChance": 0.05
+      },
+      {
         "ItemId": "embermaw_greatblade",
         "DropChance": 0.05
       },
@@ -1090,11 +1162,27 @@
         "DropChance": 0.05
       },
       {
+        "ItemId": "cinderwing_bow",
+        "DropChance": 0.05
+      },
+      {
         "ItemId": "cinder_fang",
         "DropChance": 0.05
       },
       {
         "ItemId": "ashglass_staff",
+        "DropChance": 0.05
+      },
+      {
+        "ItemId": "crimson_scale_jerkin",
+        "DropChance": 0.05
+      },
+      {
+        "ItemId": "ashweave_robe",
+        "DropChance": 0.05
+      },
+      {
+        "ItemId": "drakescale_talisman",
         "DropChance": 0.05
       }
     ]
@@ -1118,23 +1206,39 @@
     "RespawnSeconds": 8,
     "UniqueLootTable": [
       {
-        "ItemId": "wardens_bone_aegis",
+        "ItemId": "sepulcher_seal",
         "DropChance": 0.06
       },
       {
-        "ItemId": "gravewarden_blade",
+        "ItemId": "sepulcher_robe",
         "DropChance": 0.06
       },
       {
-        "ItemId": "bonewhisper_bow",
+        "ItemId": "sepulcher_amulet",
         "DropChance": 0.06
       },
       {
-        "ItemId": "gravewarden_plate",
+        "ItemId": "sepulcher_sword",
         "DropChance": 0.06
       },
       {
-        "ItemId": "shadowbone_jerkin",
+        "ItemId": "sepulcher_bow",
+        "DropChance": 0.06
+      },
+      {
+        "ItemId": "sepulcher_dirk",
+        "DropChance": 0.06
+      },
+      {
+        "ItemId": "sepulcher_staff",
+        "DropChance": 0.06
+      },
+      {
+        "ItemId": "sepulcher_plate",
+        "DropChance": 0.06
+      },
+      {
+        "ItemId": "sepulcher_jerkin",
         "DropChance": 0.06
       }
     ]

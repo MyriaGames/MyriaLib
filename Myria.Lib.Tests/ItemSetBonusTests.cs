@@ -107,7 +107,7 @@ public class ItemSetBonusTests
         foreach (var set in ItemSetRegistry.All.Where(s => s.Id != "gravewarden"))
             Assert.DoesNotContain(set.Tiers.SelectMany(t => t.Bonuses), b => b.SkillId == "verdant_vigor");
 
-        var druid = TestHelpers.CreateCharacter("Grove", 45);
+        var druid = TestHelpers.CreateCharacter("Grove", 50);
         druid.Class = "Druid";
         var raw = SkillFactory.GetSkill("verdant_vigor")!.LastingBuff!;
         var basis = Effective(druid, "verdant_vigor").LastingBuff!;
@@ -154,7 +154,7 @@ public class ItemSetBonusTests
     public void EverySet_BoostsEveryClass_AtBothTiers()
     {
         string[] classes = { "Knight", "Barbarian", "Fighter", "SoulsKnight", "Rogue", "Archer", "Hunter", "Cleric", "ArcanMage", "ElementalMage", "Druid" };
-        Assert.Equal(5, ItemSetRegistry.All.Count);   // Grotto x2, Barrow, Aerie, Crypt
+        Assert.Equal(8, ItemSetRegistry.All.Count);   // a stage-boss and an end-boss set per dungeon
         foreach (var set in ItemSetRegistry.All)
         {
             Assert.InRange(set.Items.Count, 8, 9);       // the Aerie and Crypt have a physical and a caster accessory

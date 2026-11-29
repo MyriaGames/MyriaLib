@@ -327,17 +327,17 @@
     ]
   },
   {
-    "Id": "rootwarden",
-    "Name": "item_set.rootwarden",
+    "Id": "thornguard",
+    "Name": "item_set.thornguard",
     "Items": [
-      "wardens_thornmail",
-      "rootmother_heartwood",
-      "blightbane_bow",
-      "rootwarden_cleaver",
-      "thornroot_dirk",
-      "rootwarden_jerkin",
-      "mossweave_robe",
-      "rootwarden_band"
+      "thornguard_plate",
+      "thornguard_rod",
+      "thornguard_bow",
+      "thornguard_blade",
+      "thornguard_spike",
+      "thornguard_jerkin",
+      "thornguard_robe",
+      "thornguard_ring"
     ],
     "Tiers": [
       {
@@ -496,18 +496,187 @@
     ]
   },
   {
-    "Id": "emberscale",
-    "Name": "item_set.emberscale",
+    "Id": "rootwarden",
+    "Name": "item_set.rootwarden",
     "Items": [
-      "crimson_scale_mail",
-      "embermaw_greatblade",
-      "emberheart_amulet",
-      "cinderwing_bow",
-      "cinder_fang",
-      "ashglass_staff",
-      "crimson_scale_jerkin",
-      "ashweave_robe",
-      "drakescale_talisman"
+      "wardens_thornmail",
+      "rootmother_heartwood",
+      "blightbane_bow",
+      "rootwarden_cleaver",
+      "thornroot_dirk",
+      "rootwarden_jerkin",
+      "mossweave_robe",
+      "rootwarden_band"
+    ],
+    "Tiers": [
+      {
+        "Pieces": 2,
+        "Bonuses": [
+          {
+            "SkillId": "eagle_eye",
+            "EffectPower": 0.5
+          },
+          {
+            "SkillId": "mark_prey",
+            "EffectPower": 0.5
+          },
+          {
+            "SkillId": "guard_strike",
+            "EffectPower": 0.5
+          },
+          {
+            "SkillId": "war_cry",
+            "EffectPower": 0.5
+          },
+          {
+            "SkillId": "battle_roar",
+            "EffectPower": 0.5
+          },
+          {
+            "SkillId": "blessing",
+            "EffectPower": 0.5
+          },
+          {
+            "SkillId": "exploit_weakness",
+            "EffectPower": 0.5
+          },
+          {
+            "SkillId": "frost_shard",
+            "EffectDuration": 1
+          },
+          {
+            "SkillId": "void_spike",
+            "EffectPower": 0.5
+          },
+          {
+            "SkillId": "wind_gust",
+            "EffectPower": 0.5
+          },
+          {
+            "SkillId": "necrotic_strike",
+            "EffectPower": 0.5
+          }
+        ]
+      },
+      {
+        "Pieces": 3,
+        "Bonuses": [
+          {
+            "SkillId": "eagle_eye",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "crippling_shot",
+            "EffectDuration": 1
+          },
+          {
+            "SkillId": "mark_prey",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "feral_slash",
+            "EffectPower": 0.5
+          },
+          {
+            "SkillId": "guard_strike",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "shield_wall",
+            "EffectPower": 0.5
+          },
+          {
+            "SkillId": "war_cry",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "slam",
+            "EffectDuration": 1
+          },
+          {
+            "SkillId": "battle_roar",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "primal_fury",
+            "EffectPower": 0.5
+          },
+          {
+            "SkillId": "blessing",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "smite",
+            "EffectPower": 0.5
+          },
+          {
+            "SkillId": "exploit_weakness",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "backstab",
+            "EffectPower": 0.5
+          },
+          {
+            "SkillId": "frost_shard",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "flame_bolt",
+            "EffectPower": 0.5
+          },
+          {
+            "SkillId": "void_spike",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "mana_drain",
+            "EffectPower": 0.5
+          },
+          {
+            "SkillId": "wind_gust",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "thorn_lash",
+            "EffectPower": 0.5
+          },
+          {
+            "SkillId": "necrotic_strike",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "dark_slash",
+            "EffectPower": 0.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "crimsonwing",
+    "Name": "item_set.crimsonwing",
+    "Items": [
+      "crimsonwing_mail",
+      "crimsonwing_blade",
+      "crimsonwing_pendant",
+      "crimsonwing_bow",
+      "crimsonwing_talon",
+      "crimsonwing_staff",
+      "crimsonwing_jerkin",
+      "crimsonwing_robe",
+      "crimsonwing_talisman"
     ],
     "Tiers": [
       {
@@ -666,18 +835,188 @@
     ]
   },
   {
-    "Id": "gravewarden",
-    "Name": "item_set.gravewarden",
+    "Id": "emberscale",
+    "Name": "item_set.emberscale",
     "Items": [
-      "wardens_bone_aegis",
-      "lich_shroud",
-      "soulbound_phylactery",
-      "gravewarden_blade",
-      "bonewhisper_bow",
-      "soulreaver_dirk",
-      "lichbone_staff",
-      "gravewarden_plate",
-      "shadowbone_jerkin"
+      "crimson_scale_mail",
+      "embermaw_greatblade",
+      "emberheart_amulet",
+      "cinderwing_bow",
+      "cinder_fang",
+      "ashglass_staff",
+      "crimson_scale_jerkin",
+      "ashweave_robe",
+      "drakescale_talisman"
+    ],
+    "Tiers": [
+      {
+        "Pieces": 2,
+        "Bonuses": [
+          {
+            "SkillId": "venomous_shot",
+            "EffectPower": 0.6
+          },
+          {
+            "SkillId": "snare",
+            "EffectDuration": 1
+          },
+          {
+            "SkillId": "shield_wall",
+            "EffectPower": 0.6
+          },
+          {
+            "SkillId": "war_cry",
+            "EffectPower": 0.6
+          },
+          {
+            "SkillId": "primal_fury",
+            "EffectPower": 0.6
+          },
+          {
+            "SkillId": "minor_heal",
+            "Power": 0.3
+          },
+          {
+            "SkillId": "poison_dagger",
+            "EffectPower": 0.6
+          },
+          {
+            "SkillId": "flame_bolt",
+            "EffectPower": 0.6
+          },
+          {
+            "SkillId": "mana_drain",
+            "EffectPower": 0.6
+          },
+          {
+            "SkillId": "natures_healing",
+            "EffectPower": 0.6
+          },
+          {
+            "SkillId": "soul_drain",
+            "EffectPower": 0.6
+          }
+        ]
+      },
+      {
+        "Pieces": 3,
+        "Bonuses": [
+          {
+            "SkillId": "venomous_shot",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "crippling_shot",
+            "EffectDuration": 1
+          },
+          {
+            "SkillId": "snare",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "feral_slash",
+            "EffectPower": 0.6
+          },
+          {
+            "SkillId": "shield_wall",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "guard_strike",
+            "EffectPower": 0.6
+          },
+          {
+            "SkillId": "war_cry",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "heavy_blow",
+            "EffectPower": 0.6
+          },
+          {
+            "SkillId": "primal_fury",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "berserk_blow",
+            "EffectPower": 0.6
+          },
+          {
+            "SkillId": "minor_heal",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "holy_light",
+            "EffectDuration": 1
+          },
+          {
+            "SkillId": "poison_dagger",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "evasive_strike",
+            "EffectPower": 0.6
+          },
+          {
+            "SkillId": "flame_bolt",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "spark",
+            "EffectDuration": 1
+          },
+          {
+            "SkillId": "mana_drain",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "void_spike",
+            "EffectPower": 0.6
+          },
+          {
+            "SkillId": "natures_healing",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "thorn_lash",
+            "EffectPower": 0.6
+          },
+          {
+            "SkillId": "soul_drain",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "dark_slash",
+            "EffectPower": 0.6
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "sepulcher",
+    "Name": "item_set.sepulcher",
+    "Items": [
+      "sepulcher_seal",
+      "sepulcher_robe",
+      "sepulcher_amulet",
+      "sepulcher_sword",
+      "sepulcher_bow",
+      "sepulcher_dirk",
+      "sepulcher_staff",
+      "sepulcher_plate",
+      "sepulcher_jerkin"
     ],
     "Tiers": [
       {
@@ -756,7 +1095,7 @@
             "EffectPower": 0.6
           },
           {
-            "SkillId": "verdant_vigor",
+            "SkillId": "wind_gust",
             "EffectPower": 0.6
           },
           {
@@ -903,9 +1242,9 @@
             "Power": 0.3
           },
           {
-            "SkillId": "verdant_vigor",
+            "SkillId": "wind_gust",
             "ManaCost": -0.2,
-            "BuffMinutes": 60
+            "Cooldown": -1
           },
           {
             "SkillId": "barkskin",
@@ -929,6 +1268,275 @@
           {
             "SkillId": "soul_drain",
             "EffectPower": 0.6
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "gravewarden",
+    "Name": "item_set.gravewarden",
+    "Items": [
+      "wardens_bone_aegis",
+      "lich_shroud",
+      "soulbound_phylactery",
+      "gravewarden_blade",
+      "bonewhisper_bow",
+      "soulreaver_dirk",
+      "lichbone_staff",
+      "gravewarden_plate",
+      "shadowbone_jerkin"
+    ],
+    "Tiers": [
+      {
+        "Pieces": 2,
+        "Bonuses": [
+          {
+            "SkillId": "eagle_eye",
+            "EffectPower": 0.7
+          },
+          {
+            "SkillId": "crippling_shot",
+            "EffectDuration": 1
+          },
+          {
+            "SkillId": "mark_prey",
+            "EffectPower": 0.7
+          },
+          {
+            "SkillId": "feral_slash",
+            "EffectPower": 0.7
+          },
+          {
+            "SkillId": "guard_strike",
+            "EffectPower": 0.7
+          },
+          {
+            "SkillId": "shield_wall",
+            "EffectPower": 0.7
+          },
+          {
+            "SkillId": "war_cry",
+            "EffectPower": 0.7
+          },
+          {
+            "SkillId": "slam",
+            "EffectDuration": 1
+          },
+          {
+            "SkillId": "battle_roar",
+            "EffectPower": 0.7
+          },
+          {
+            "SkillId": "berserk_blow",
+            "EffectPower": 0.7
+          },
+          {
+            "SkillId": "blessing",
+            "EffectPower": 0.7
+          },
+          {
+            "SkillId": "smite",
+            "EffectPower": 0.7
+          },
+          {
+            "SkillId": "exploit_weakness",
+            "EffectPower": 0.7
+          },
+          {
+            "SkillId": "backstab",
+            "EffectPower": 0.7
+          },
+          {
+            "SkillId": "frost_shard",
+            "EffectDuration": 1
+          },
+          {
+            "SkillId": "mana_barrier",
+            "EffectPower": 0.7
+          },
+          {
+            "SkillId": "void_spike",
+            "EffectPower": 0.7
+          },
+          {
+            "SkillId": "mana_drain",
+            "EffectPower": 0.7
+          },
+          {
+            "SkillId": "verdant_vigor",
+            "EffectPower": 0.7
+          },
+          {
+            "SkillId": "barkskin",
+            "EffectPower": 0.7
+          },
+          {
+            "SkillId": "necrotic_strike",
+            "EffectPower": 0.7
+          },
+          {
+            "SkillId": "dark_shield",
+            "EffectPower": 0.7
+          }
+        ]
+      },
+      {
+        "Pieces": 3,
+        "Bonuses": [
+          {
+            "SkillId": "eagle_eye",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "crippling_shot",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "venomous_shot",
+            "EffectPower": 0.7
+          },
+          {
+            "SkillId": "mark_prey",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "feral_slash",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "snare",
+            "EffectDuration": 1
+          },
+          {
+            "SkillId": "guard_strike",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "shield_wall",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "crusader_strike",
+            "Power": 0.35
+          },
+          {
+            "SkillId": "war_cry",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "slam",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "heavy_blow",
+            "EffectPower": 0.7
+          },
+          {
+            "SkillId": "battle_roar",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "berserk_blow",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "primal_fury",
+            "EffectPower": 0.7
+          },
+          {
+            "SkillId": "blessing",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "smite",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "minor_heal",
+            "Power": 0.35
+          },
+          {
+            "SkillId": "exploit_weakness",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "backstab",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "poison_dagger",
+            "EffectPower": 0.7
+          },
+          {
+            "SkillId": "frost_shard",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "mana_barrier",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "flame_bolt",
+            "EffectPower": 0.7
+          },
+          {
+            "SkillId": "void_spike",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "mana_drain",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "arcane_surge",
+            "Power": 0.35
+          },
+          {
+            "SkillId": "verdant_vigor",
+            "ManaCost": -0.2,
+            "BuffMinutes": 60
+          },
+          {
+            "SkillId": "barkskin",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "natures_healing",
+            "EffectPower": 0.7
+          },
+          {
+            "SkillId": "necrotic_strike",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "dark_shield",
+            "ManaCost": -0.2,
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "soul_drain",
+            "EffectPower": 0.7
           }
         ]
       }
