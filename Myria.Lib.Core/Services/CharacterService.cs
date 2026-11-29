@@ -48,7 +48,7 @@ namespace Myria.Lib.Core.Services
         {
             string path = SavePath(user, character.Name);
             Directory.CreateDirectory("Data/saves");
-            File.WriteAllText(path, SerializeCharacter(character));
+            Myria.Lib.Core.Utils.AtomicFile.WriteAllText(path, SerializeCharacter(character));
         }
 
         /// <summary>

@@ -12,14 +12,23 @@ namespace Myria.Lib.Core.Services
             if (!File.Exists(path))
                 return new GameStatus { LastSavedAt = DateTime.Now };
 
-            var json = File.ReadAllText(path);
-            return JsonSerializer.Deserialize<GameStatus>(json);
+            // A damaged file (e.g. cut off by a crash mid-write, before writes were atomic) used to
+            // throw here on every start - the game could not be launched until it was deleted by hand.
+            try
+            {
+                var json = File.ReadAllText(path);
+                return JsonSerializer.Deserialize<GameStatus>(json) ?? new GameStatus { LastSavedAt = DateTime.Now };
+            }
+            catch (Exception ex) when (ex is JsonException or IOException)
+            {
+                return new GameStatus { LastSavedAt = DateTime.Now };
+            }
         }
 
         public static void Save(GameStatus status)
         {
             var json = JsonSerializer.Serialize(status, new JsonSerializerOptions { WriteIndented = true });
-            File.WriteAllText(path, json);
+            Myria.Lib.Core.Utils.AtomicFile.WriteAllText(path, json);
         }
 
     }

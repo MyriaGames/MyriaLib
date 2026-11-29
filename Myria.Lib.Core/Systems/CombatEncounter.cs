@@ -405,6 +405,9 @@ namespace Myria.Lib.Core.Systems
         private void FinishCharacterWon()
         {
             Phase = CombatPhase.Finished;
+            // Effects belong to this fight only; they used to carry into the next one.
+            Character.ActiveEffects.Clear();
+            Enemy.ActiveEffects.Clear();
             long xpGained = ScaleXp(Enemy.Exp, Character.Level, Enemy.Level);
             LastXpGained = xpGained;
             Character.GainXp(xpGained);
@@ -434,6 +437,8 @@ namespace Myria.Lib.Core.Systems
         private void FinishCharacterLost()
         {
             Phase = CombatPhase.Finished;
+            Character.ActiveEffects.Clear();
+            Enemy.ActiveEffects.Clear();
             Log.Add(new CombatLogEntry("pg.fight.log.lose"));
         }
 
