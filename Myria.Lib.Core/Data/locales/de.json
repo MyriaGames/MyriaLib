@@ -1,5 +1,6 @@
 {
   "npc.action.sell.moneyFull": "So viel Geld passt nicht in deinen Geldbeutel - nichts wurde verkauft.",
+  "quest.reward.noSpace": "Du kannst die Belohnung gerade nicht tragen - schaffe zuerst Platz in Tasche oder Geldbeutel.",
   "update.checking": "Suche nach Updates...",
   "update.downloading": "Update wird heruntergeladen... {0}%",
   "update.restarting": "Update bereit — Neustart...",
@@ -301,6 +302,8 @@
   "log.gather.success": "Du hast {0}x {1} abgebaut.",
   "log.gather.no_tool": "Du brauchst eine/n {0} um hier zu sammeln.",
   "log.gather.depleted": "Hier gibt es nichts mehr zu sammeln.",
+  "log.gather.no_tool_generic": "Dir fehlt das passende Werkzeug, um hier zu sammeln.",
+  "log.gather.fail": "Du konntest hier nichts sammeln.",
   "log.item.received": "Du hast {0}x {1} erhalten.",
   "log.item.removed": "Du hast {0}x {1} entfernt.",
   "log.item.sold": "Du hast {0}x {1} verkauft.",

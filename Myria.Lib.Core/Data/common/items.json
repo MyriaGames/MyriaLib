@@ -513,7 +513,7 @@
     "AllowedClasses": [
       "SoulsKnight"
     ],
-    "BaseBonusMana": 25,
+    "BaseBonusMP": 25,
     "BaseBonusINT": 1,
     "BuyPrice": 65,
     "Type": "equipment",

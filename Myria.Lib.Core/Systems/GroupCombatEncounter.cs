@@ -164,6 +164,7 @@ namespace Myria.Lib.Core.Systems
 
                 bool wasCurrentTurn = idx == _currentCharacterIndex;
                 var fled = _characters[idx];
+                fled.ActiveEffects.Clear();
 
                 var newList = new List<Character>(_characters);
                 newList.RemoveAt(idx);
@@ -209,6 +210,11 @@ namespace Myria.Lib.Core.Systems
 
             var attacker = Characters[_currentCharacterIndex];
 
+            // Validate before ticking effects: a rejected attack (dead/stale target) used to tick
+            // the attacker's effects anyway, so repeated failed attempts ran HoTs/buffs for free.
+            if (GetMonster(targetMonsterIndex) is not { IsAlive: true } && !EffectProcessor.IsStunned(attacker))
+                return false;
+
             bool attackerStunned = EffectProcessor.IsStunned(attacker);
             foreach (var entry in EffectProcessor.Tick(attacker))
                 Log.Add(entry);
@@ -252,6 +258,27 @@ namespace Myria.Lib.Core.Systems
             if (IsFinished || !IsThisCharactersTurn(playerName)) return false;
 
             var caster = Characters[_currentCharacterIndex];
+
+            // Reject an impossible cast before anything happens. Effects used to tick first and the
+            // mana was spent before the target check; the "refund" (SpendMana(-cost)) is a no-op,
+            // so a cast at a target that had just died lost its mana and still ticked effects.
+            if (!EffectProcessor.IsStunned(caster))
+            {
+                if (skill.Target == SkillTarget.SingleEnemy && GetMonster(targetIndex) is not { IsAlive: true })
+                    return false;
+                if (skill.Target == SkillTarget.SingleAlly && GetCharacter(targetIndex) is not { IsAlive: true })
+                    return false;
+                if (EffectProcessor.IsSilenced(caster))
+                {
+                    Log.Add(new CombatLogEntry("pg.fight.effect.silenced", caster.Name));
+                    return false;
+                }
+                if (caster.CurrentMana < skill.ManaCost)
+                {
+                    Log.Add(new CombatLogEntry("pg.fight.log.nomana"));
+                    return false;
+                }
+            }
 
             bool casterStunned = EffectProcessor.IsStunned(caster);
             foreach (var entry in EffectProcessor.Tick(caster))
@@ -309,7 +336,7 @@ namespace Myria.Lib.Core.Systems
 
                 case SkillTarget.SingleAlly:
                     var ally = GetCharacter(targetIndex);
-                    if (ally == null || !ally.IsAlive) { caster.SpendMana(-skill.ManaCost); return false; }
+                    if (ally == null || !ally.IsAlive) { caster.RestoreMana(skill.ManaCost); return false; }
                     ExecuteSkillOnCharacter(skill, caster, ally);
                     break;
 
@@ -320,7 +347,7 @@ namespace Myria.Lib.Core.Systems
 
                 case SkillTarget.SingleEnemy:
                     var enemy = GetMonster(targetIndex);
-                    if (enemy == null || !enemy.IsAlive) { caster.SpendMana(-skill.ManaCost); return false; }
+                    if (enemy == null || !enemy.IsAlive) { caster.RestoreMana(skill.ManaCost); return false; }
                     totalDamageForLifesteal += ExecuteSkillOnMonster(skill, caster, enemy);
                     HandleMonsterDeath(enemy);
                     break;
@@ -599,13 +626,23 @@ namespace Myria.Lib.Core.Systems
             CharactersWon = true;
             foreach (var p in Characters)
                 SkillFactory.UpdateSkills(p);
+            ClearCombatEffects();
         }
 
         private void FinishCharactersLost()
         {
             IsFinished = true;
             CharactersWon = false;
+            ClearCombatEffects();
             Log.Add(new CombatLogEntry("pg.fight.log.lose"));
+        }
+
+        // Combat effects (buffs, DoTs, Resurrection) belong to one fight. They used to stay on the
+        // Character afterwards and carried into the next fight (e.g. a free auto-revive).
+        private void ClearCombatEffects()
+        {
+            foreach (var p in Characters) p.ActiveEffects.Clear();
+            foreach (var m in Monsters) m.ActiveEffects.Clear();
         }
 
         private static long ScaleXp(long baseXp, int playerLevel, int monsterLevel)

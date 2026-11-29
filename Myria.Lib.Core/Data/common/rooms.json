@@ -533,7 +533,8 @@
     "IsCity": true,
     "Npcs": [
       "healer_default",
-      "villager_default"
+      "villager_default",
+      "woodcutter_master"
     ],
     "RequirementType": 1,
     "AccessLevel": 13,

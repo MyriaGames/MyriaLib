@@ -1,5 +1,6 @@
 {
   "npc.action.sell.moneyFull": "Your purse can't hold that much money - nothing was sold.",
+  "quest.reward.noSpace": "You can't carry the reward right now - make room in your bag or purse first.",
   "update.checking": "Checking for updates...",
   "update.downloading": "Downloading update... {0}%",
   "update.restarting": "Update ready — restarting...",
@@ -364,6 +365,8 @@
   "log.gather.success": "You gathered {0}x {1}.",
   "log.gather.no_tool": "You need a {0} to gather here.",
   "log.gather.depleted": "There is nothing left to gather here.",
+  "log.gather.no_tool_generic": "You don't have the right tool to gather here.",
+  "log.gather.fail": "You couldn't gather anything here.",
   "log.item.received": "You received {0}x {1}.",
   "log.item.removed": "You removed {0}x {1}.",
   "log.item.sold": "You sold {0}x {1}.",

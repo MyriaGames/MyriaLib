@@ -132,6 +132,34 @@ namespace Myria.Lib.Core.Entities.NPCs
                     character.Inventory.AddItem(item, character);
         }
 
+        /// <summary>
+        /// Whether every gold and item reward fits right now (purse capacity, bag space for all
+        /// reward items together). <see cref="GrantRewards"/> ignores failed adds, so a hand-in
+        /// with a full purse or bag used to lose those rewards for good; callers check this first
+        /// and refuse the hand-in instead.
+        /// </summary>
+        public bool CanReceiveRewards(Character character)
+        {
+            if (RewardGold > 0 && !character.Money.CanHold(RewardGold)) return false;
+            if (RewardItems.Count == 0) return true;
+
+            var inv = character.Inventory;
+            long slotsNeeded = 0;
+            foreach (var group in RewardItems.GroupBy(id => id))
+            {
+                if (!ItemFactory.TryCreateItem(group.Key, out var item) || item == null) continue;
+                long remaining = group.Count();
+                remaining -= inv.Items.Where(e => e.CanStackWith(item))
+                                      .Sum(e => (long)Math.Max(0, e.MaxStackSize - e.StackSize));
+                if (remaining > 0)
+                {
+                    int max = Math.Max(1, item.MaxStackSize);
+                    slotsNeeded += (remaining + max - 1) / max;
+                }
+            }
+            return slotsNeeded <= Math.Max(0, inv.Capacity - inv.Items.Count);
+        }
+
         public void GrantRewards(Character character)
         {
             character.GainXp(RewardXp);

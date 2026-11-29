@@ -15,7 +15,7 @@ namespace Myria.Lib.Core.Services
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
 
             var options = new JsonSerializerOptions { WriteIndented = true };
-            File.WriteAllText(path, JsonSerializer.Serialize(CurrentUser, options));
+            Myria.Lib.Core.Utils.AtomicFile.WriteAllText(path, JsonSerializer.Serialize(CurrentUser, options));
         }
     }
 

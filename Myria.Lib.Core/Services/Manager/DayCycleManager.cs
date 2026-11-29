@@ -115,6 +115,12 @@ namespace Myria.Lib.Core.Services.Manager
                     {
                         break;
                     }
+                    catch (Exception)
+                    {
+                        // Any other failure (a locked gameStatus.json, a throwing DayAdvanced
+                        // handler) used to end this loop silently - the day clock just stopped.
+                        // Skip this tick and keep going.
+                    }
                 }
             }, token);
         }

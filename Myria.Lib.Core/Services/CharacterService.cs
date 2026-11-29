@@ -63,7 +63,7 @@ namespace Myria.Lib.Core.Services
                 ["Character"]     = JsonNode.Parse(charJson),
             };
 
-            File.WriteAllText(path, wrapper.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
+            Myria.Lib.Core.Utils.AtomicFile.WriteAllText(path, wrapper.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
         }
 
         /// <summary>
