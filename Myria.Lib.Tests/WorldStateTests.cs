@@ -32,7 +32,7 @@ public class WorldStateTests
         var needs = WorldDerivation.DeriveNeeds(RoomService.AllRooms).ToDictionary(n => n.Key, n => n.Drain);
 
         Assert.Equal(StockDrain.Sales, needs[SmithSword]);   // sold
-        Assert.Equal(StockDrain.Sales, needs[SmithIngot]);   // ingredient of gear it sells
+        Assert.Equal(StockDrain.Passive, needs[SmithIngot]); // v0.3: only crafted gear uses it, and smiths sell shop gear
         Assert.Equal(StockDrain.Passive, needs[SmithOre]);   // ingredient of an ingot it doesn't sell
         // Same NPC template in another city is a separate instance with its own stock.
         Assert.Contains(needs.Keys, k => k.NpcId == "smith_default" && k.RoomId != 1);

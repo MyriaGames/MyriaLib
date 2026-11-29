@@ -4,9 +4,13 @@
     "itemIds": [
       "iron_ore",
       "shadow_remnant",
-      "t1_healing_potion",
-      "t1_mana_potion",
-      "merchant_seal"
+      "merchant_seal",
+      "t1_healing_tonic",
+      "t1_mana_tonic",
+      "t2_healing_tonic",
+      "t2_mana_tonic",
+      "t3_healing_tonic",
+      "t3_mana_tonic"
     ],
     "buyMultiplier": 1,
     "sellMultiplier": 0.75

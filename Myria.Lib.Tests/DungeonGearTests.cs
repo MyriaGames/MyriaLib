@@ -144,7 +144,7 @@ public class DungeonGearTests
     public void OtherGear_HasNoLevelRequirement()
     {
         var setItems = Chain.SelectMany(c => ItemSetRegistry.All.Single(s => s.Id == c.Set).Items).ToHashSet();
-        foreach (var id in new[] { "iron_sword", "chain_armor", "tempered_blade", "mithril_plate" })
+        foreach (var id in new[] { "iron_sword", "chain_armor", "leather_vest", "linen_robe" })
             Assert.Equal(0, ((EquipmentItem)ItemFactory.CreateItem(id)!).RequiredLevel);
         Assert.DoesNotContain("iron_sword", setItems);
     }

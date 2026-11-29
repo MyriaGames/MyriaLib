@@ -16,7 +16,7 @@ namespace Myria.Lib.Core.Models.BaseModel
         public string? ToolType { get; set; } = null;
         public List<string> AllowedClasses { get; set; } = new();
         public string? UpgradeCategory { get; set; }
-        /// <summary>Equipment: the character level needed to equip it (0 = none).</summary>
+        /// <summary>Equipment: the character level needed to equip it; consumables: to use it (0 = none).</summary>
         public int RequiredLevel { get; set; }
 
         // Consumable fields
@@ -24,6 +24,8 @@ namespace Myria.Lib.Core.Models.BaseModel
         /// <summary>Heal as a percentage of max HP (e.g. 7.5); used instead of HealAmount when set.</summary>
         public double HealPercent { get; set; }
         public int ManaRestore { get; set; }
+        /// <summary>Mana restored as a percentage of max MP (e.g. 15); used instead of ManaRestore when set.</summary>
+        public double ManaPercent { get; set; }
         public string? UseEffect { get; set; }
 
         // Equipment fields

@@ -19,6 +19,17 @@ namespace Myria.Lib.Core.Entities.Items
         /// behind HP growth (25 HP was under 2% of a level-10 fighter). Wins over HealAmount.</summary>
         public double HealPercent { get; set; }
         public int ManaRestore { get; set; }
+        /// <summary>Mana as a percentage of max MP (mana potions, v0.3) - same reason as HealPercent. Wins over ManaRestore.</summary>
+        public double ManaPercent { get; set; }
+        /// <summary>Character level needed to use it (v0.3 potion tiers: 1 / 20 / 40); 0 = none.</summary>
+        public int RequiredLevel { get; set; }
+
+        /// <summary>Whether <paramref name="character"/> has reached <see cref="RequiredLevel"/>.</summary>
+        public bool MeetsLevel(Character character) => character.Level >= RequiredLevel;
+
+        /// <summary>The MP this item restores for <paramref name="character"/> (before the max-MP cap).</summary>
+        public int ManaFor(Character character) =>
+            ManaPercent > 0 ? (int)Math.Ceiling(character.MaxMana * ManaPercent / 100.0) : ManaRestore;
 
         /// <summary>The HP this item heals <paramref name="character"/> for (before the max-HP cap).</summary>
         public int HealFor(Character character) =>
@@ -46,8 +57,9 @@ namespace Myria.Lib.Core.Entities.Items
             if (heal > 0)
                 character.Heal(heal, Id);
 
-            if (ManaRestore > 0)
-                character.RestoreMana(ManaRestore, Id);
+            int mana = ManaFor(character);
+            if (mana > 0)
+                character.RestoreMana(mana, Id);
         }
 
     }

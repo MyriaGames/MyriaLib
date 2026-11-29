@@ -481,6 +481,12 @@ namespace Myria.Lib.Core.Systems
             var user = Characters[_currentCharacterIndex];
             if (!user.Inventory.Items.Contains(item)) return false;
 
+            if (!item.MeetsLevel(user))
+            {
+                Log.Add(new CombatLogEntry("pg.fight.log.itemLevel", item.RequiredLevel));
+                return false;
+            }
+
             if (EffectProcessor.IsStunned(user))
             {
                 Log.Add(new CombatLogEntry("pg.fight.log.itemStunned", user.Name));

@@ -110,7 +110,13 @@
       "shop_general"
     ],
     "itemNames": [
-      "merchant_seal"
+      "merchant_seal",
+      "t1_healing_tonic",
+      "t1_mana_tonic",
+      "t2_healing_tonic",
+      "t2_mana_tonic",
+      "t3_healing_tonic",
+      "t3_mana_tonic"
     ]
   },
   {

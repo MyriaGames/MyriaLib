@@ -158,6 +158,7 @@ namespace Myria.Lib.Core.Entities.Characters
             var item = InventoryUtils.ResolveInventoryItem(itemname, character);
             if (item == null || item is not ConsumableItem consumable) 
                 return false;
+            if (!consumable.MeetsLevel(character)) return false;   // v0.3 potion tiers
 
             consumable.Use(character);
             ConsumeOne(item);

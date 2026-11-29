@@ -28,10 +28,10 @@ public class UpgradeCurveTests
     }
 
     [Fact]
-    public void CraftQuality_IsOneForANovice_AndThreeForAMaster()
+    public void CraftQuality_IsOneForANovice_AndOnePlusItsBonusAtTheCurveEnd()
     {
         Assert.Equal(1.0, JobXpService.GetCraftQuality(1), 3);
-        Assert.Equal(1.0 + JobXpService.MaxSkillBonus, JobXpService.GetCraftQuality(JobXpService.MaxLevel), 3);
+        Assert.Equal(1.0 + JobXpService.CraftQualityMaxBonus, JobXpService.GetCraftQuality(JobXpService.MaxLevel), 3);
     }
 
     [Fact]
@@ -43,12 +43,13 @@ public class UpgradeCurveTests
     }
 
     [Fact]
-    public void MasterCraftedMaxGear_IsFarStrongerThanNormalMaxGear()
+    public void CappedCrafter_MakesGearBetweenRareAndEpic_ANoviceMakesShopGear()
     {
-        double normal = EquipmentItem.UpgradeMultiplier(10);
-        double master = normal * JobXpService.GetCraftQuality(JobXpService.MaxLevel);
-        double novice = normal * JobXpService.GetCraftQuality(10);
-        Assert.True(master > 2.5 * normal);
-        Assert.True(novice < 1.1 * normal);
+        // v0.3: crafted gear copies the shop gear of its tier, so quality is "how much better than
+        // the shop". At the level-50 cap a crafter lands between the Rare (~x1.15) and Epic (~x1.3)
+        // dungeon sets; a crafting-level-10 crafter is barely above the shop.
+        double capped = JobXpService.GetCraftQuality(50);
+        Assert.InRange(capped, 1.2, 1.3);
+        Assert.True(JobXpService.GetCraftQuality(10) < 1.02);
     }
 }

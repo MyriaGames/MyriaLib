@@ -118,6 +118,8 @@ namespace Myria.Lib.Core.Services.Builder
             HealAmount  = def.HealAmount,
             HealPercent = def.HealPercent,
             ManaRestore = def.ManaRestore,
+            ManaPercent = def.ManaPercent,
+            RequiredLevel = Math.Max(0, def.RequiredLevel),
             UseEffect   = def.UseEffect,
             AllowedClasses = def.AllowedClasses ?? new(),
         };

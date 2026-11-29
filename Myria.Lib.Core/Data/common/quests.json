@@ -560,7 +560,7 @@
     ],
     "RequiredKills": {},
     "RequiredItems": {
-      "iron_sword": 2
+      "apprentice_sword": 2
     },
     "RewardXp": 120,
     "RewardGold": 60,
@@ -599,7 +599,7 @@
     ],
     "RequiredKills": {},
     "RequiredItems": {
-      "chain_armor": 1
+      "apprentice_plate": 1
     },
     "RewardXp": 200,
     "RewardGold": 100,
@@ -640,7 +640,7 @@
     ],
     "RequiredKills": {},
     "RequiredItems": {
-      "steel_sword": 1
+      "apprentice_greataxe": 1
     },
     "RewardXp": 350,
     "RewardGold": 200,
@@ -717,7 +717,7 @@
     ],
     "RequiredKills": {},
     "RequiredItems": {
-      "leather_vest": 2
+      "apprentice_jerkin": 2
     },
     "RewardXp": 120,
     "RewardGold": 60,
@@ -756,7 +756,7 @@
     ],
     "RequiredKills": {},
     "RequiredItems": {
-      "hunter_coat": 1
+      "apprentice_bow": 1
     },
     "RewardXp": 200,
     "RewardGold": 100,
@@ -2156,6 +2156,851 @@
       {
         "Speaker": "npc",
         "Text": "quest.co1_hound_pack.return.1"
+      }
+    ]
+  },
+  {
+    "Id": "job_blacksmith_tier10",
+    "Name": "quest.job_blacksmith_tier10.name",
+    "Description": "quest.job_blacksmith_tier10.desc",
+    "GiverNpcId": "smith_default",
+    "RequiredLevel": 10,
+    "RequiredActiveJobId": "blacksmith",
+    "RequiredKills": {},
+    "RequiredItems": {
+      "apprentice_plate_gloves": 3
+    },
+    "RewardXp": 300,
+    "RewardGold": 150,
+    "JobKnowledgeRewardJobId": "blacksmith",
+    "JobKnowledgeRewardAmount": 45000,
+    "AcceptDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_blacksmith_tier10.accept.1"
+      },
+      {
+        "Speaker": "player",
+        "Text": "quest.job_blacksmith_tier10.accept.2"
+      },
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_blacksmith_tier10.accept.3"
+      }
+    ],
+    "ReturnDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_blacksmith_tier10.return.1"
+      }
+    ]
+  },
+  {
+    "Id": "job_blacksmith_tier20",
+    "Name": "quest.job_blacksmith_tier20.name",
+    "Description": "quest.job_blacksmith_tier20.desc",
+    "GiverNpcId": "smith_default",
+    "RequiredLevel": 20,
+    "RequiredActiveJobId": "blacksmith",
+    "PrerequisiteQuestIds": [
+      "job_blacksmith_tier10"
+    ],
+    "RequiredKills": {},
+    "RequiredItems": {
+      "journeyman_plate_gloves": 3
+    },
+    "RewardXp": 600,
+    "RewardGold": 300,
+    "JobKnowledgeRewardJobId": "blacksmith",
+    "JobKnowledgeRewardAmount": 145000,
+    "AcceptDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_blacksmith_tier20.accept.1"
+      },
+      {
+        "Speaker": "player",
+        "Text": "quest.job_blacksmith_tier20.accept.2"
+      },
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_blacksmith_tier20.accept.3"
+      }
+    ],
+    "ReturnDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_blacksmith_tier20.return.1"
+      }
+    ]
+  },
+  {
+    "Id": "job_blacksmith_tier30",
+    "Name": "quest.job_blacksmith_tier30.name",
+    "Description": "quest.job_blacksmith_tier30.desc",
+    "GiverNpcId": "smith_default",
+    "RequiredLevel": 30,
+    "RequiredActiveJobId": "blacksmith",
+    "PrerequisiteQuestIds": [
+      "job_blacksmith_tier20"
+    ],
+    "RequiredKills": {},
+    "RequiredItems": {
+      "adept_plate_gloves": 3
+    },
+    "RewardXp": 900,
+    "RewardGold": 450,
+    "JobKnowledgeRewardJobId": "blacksmith",
+    "JobKnowledgeRewardAmount": 245000,
+    "AcceptDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_blacksmith_tier30.accept.1"
+      },
+      {
+        "Speaker": "player",
+        "Text": "quest.job_blacksmith_tier30.accept.2"
+      },
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_blacksmith_tier30.accept.3"
+      }
+    ],
+    "ReturnDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_blacksmith_tier30.return.1"
+      }
+    ]
+  },
+  {
+    "Id": "job_blacksmith_tier40",
+    "Name": "quest.job_blacksmith_tier40.name",
+    "Description": "quest.job_blacksmith_tier40.desc",
+    "GiverNpcId": "smith_default",
+    "RequiredLevel": 40,
+    "RequiredActiveJobId": "blacksmith",
+    "PrerequisiteQuestIds": [
+      "job_blacksmith_tier30"
+    ],
+    "RequiredKills": {},
+    "RequiredItems": {
+      "expert_plate_gloves": 3
+    },
+    "RewardXp": 1200,
+    "RewardGold": 600,
+    "JobKnowledgeRewardJobId": "blacksmith",
+    "JobKnowledgeRewardAmount": 345000,
+    "AcceptDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_blacksmith_tier40.accept.1"
+      },
+      {
+        "Speaker": "player",
+        "Text": "quest.job_blacksmith_tier40.accept.2"
+      },
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_blacksmith_tier40.accept.3"
+      }
+    ],
+    "ReturnDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_blacksmith_tier40.return.1"
+      }
+    ]
+  },
+  {
+    "Id": "job_blacksmith_tier50",
+    "Name": "quest.job_blacksmith_tier50.name",
+    "Description": "quest.job_blacksmith_tier50.desc",
+    "GiverNpcId": "smith_default",
+    "RequiredLevel": 50,
+    "RequiredActiveJobId": "blacksmith",
+    "PrerequisiteQuestIds": [
+      "job_blacksmith_tier40"
+    ],
+    "RequiredKills": {},
+    "RequiredItems": {
+      "master_plate_gloves": 3
+    },
+    "RewardXp": 1500,
+    "RewardGold": 750,
+    "JobKnowledgeRewardJobId": "blacksmith",
+    "JobKnowledgeRewardAmount": 445000,
+    "AcceptDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_blacksmith_tier50.accept.1"
+      },
+      {
+        "Speaker": "player",
+        "Text": "quest.job_blacksmith_tier50.accept.2"
+      },
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_blacksmith_tier50.accept.3"
+      }
+    ],
+    "ReturnDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_blacksmith_tier50.return.1"
+      }
+    ]
+  },
+  {
+    "Id": "job_leathersmith_tier10",
+    "Name": "quest.job_leathersmith_tier10.name",
+    "Description": "quest.job_leathersmith_tier10.desc",
+    "GiverNpcId": "leathersmith_default",
+    "RequiredLevel": 10,
+    "RequiredActiveJobId": "leathersmith",
+    "RequiredKills": {},
+    "RequiredItems": {
+      "apprentice_leather_gloves": 3
+    },
+    "RewardXp": 300,
+    "RewardGold": 150,
+    "JobKnowledgeRewardJobId": "leathersmith",
+    "JobKnowledgeRewardAmount": 45000,
+    "AcceptDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_leathersmith_tier10.accept.1"
+      },
+      {
+        "Speaker": "player",
+        "Text": "quest.job_leathersmith_tier10.accept.2"
+      },
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_leathersmith_tier10.accept.3"
+      }
+    ],
+    "ReturnDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_leathersmith_tier10.return.1"
+      }
+    ]
+  },
+  {
+    "Id": "job_leathersmith_tier20",
+    "Name": "quest.job_leathersmith_tier20.name",
+    "Description": "quest.job_leathersmith_tier20.desc",
+    "GiverNpcId": "leathersmith_default",
+    "RequiredLevel": 20,
+    "RequiredActiveJobId": "leathersmith",
+    "PrerequisiteQuestIds": [
+      "job_leathersmith_tier10"
+    ],
+    "RequiredKills": {},
+    "RequiredItems": {
+      "journeyman_leather_gloves": 3
+    },
+    "RewardXp": 600,
+    "RewardGold": 300,
+    "JobKnowledgeRewardJobId": "leathersmith",
+    "JobKnowledgeRewardAmount": 145000,
+    "AcceptDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_leathersmith_tier20.accept.1"
+      },
+      {
+        "Speaker": "player",
+        "Text": "quest.job_leathersmith_tier20.accept.2"
+      },
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_leathersmith_tier20.accept.3"
+      }
+    ],
+    "ReturnDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_leathersmith_tier20.return.1"
+      }
+    ]
+  },
+  {
+    "Id": "job_leathersmith_tier30",
+    "Name": "quest.job_leathersmith_tier30.name",
+    "Description": "quest.job_leathersmith_tier30.desc",
+    "GiverNpcId": "leathersmith_default",
+    "RequiredLevel": 30,
+    "RequiredActiveJobId": "leathersmith",
+    "PrerequisiteQuestIds": [
+      "job_leathersmith_tier20"
+    ],
+    "RequiredKills": {},
+    "RequiredItems": {
+      "adept_leather_gloves": 3
+    },
+    "RewardXp": 900,
+    "RewardGold": 450,
+    "JobKnowledgeRewardJobId": "leathersmith",
+    "JobKnowledgeRewardAmount": 245000,
+    "AcceptDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_leathersmith_tier30.accept.1"
+      },
+      {
+        "Speaker": "player",
+        "Text": "quest.job_leathersmith_tier30.accept.2"
+      },
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_leathersmith_tier30.accept.3"
+      }
+    ],
+    "ReturnDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_leathersmith_tier30.return.1"
+      }
+    ]
+  },
+  {
+    "Id": "job_leathersmith_tier40",
+    "Name": "quest.job_leathersmith_tier40.name",
+    "Description": "quest.job_leathersmith_tier40.desc",
+    "GiverNpcId": "leathersmith_default",
+    "RequiredLevel": 40,
+    "RequiredActiveJobId": "leathersmith",
+    "PrerequisiteQuestIds": [
+      "job_leathersmith_tier30"
+    ],
+    "RequiredKills": {},
+    "RequiredItems": {
+      "expert_leather_gloves": 3
+    },
+    "RewardXp": 1200,
+    "RewardGold": 600,
+    "JobKnowledgeRewardJobId": "leathersmith",
+    "JobKnowledgeRewardAmount": 345000,
+    "AcceptDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_leathersmith_tier40.accept.1"
+      },
+      {
+        "Speaker": "player",
+        "Text": "quest.job_leathersmith_tier40.accept.2"
+      },
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_leathersmith_tier40.accept.3"
+      }
+    ],
+    "ReturnDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_leathersmith_tier40.return.1"
+      }
+    ]
+  },
+  {
+    "Id": "job_leathersmith_tier50",
+    "Name": "quest.job_leathersmith_tier50.name",
+    "Description": "quest.job_leathersmith_tier50.desc",
+    "GiverNpcId": "leathersmith_default",
+    "RequiredLevel": 50,
+    "RequiredActiveJobId": "leathersmith",
+    "PrerequisiteQuestIds": [
+      "job_leathersmith_tier40"
+    ],
+    "RequiredKills": {},
+    "RequiredItems": {
+      "master_leather_gloves": 3
+    },
+    "RewardXp": 1500,
+    "RewardGold": 750,
+    "JobKnowledgeRewardJobId": "leathersmith",
+    "JobKnowledgeRewardAmount": 445000,
+    "AcceptDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_leathersmith_tier50.accept.1"
+      },
+      {
+        "Speaker": "player",
+        "Text": "quest.job_leathersmith_tier50.accept.2"
+      },
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_leathersmith_tier50.accept.3"
+      }
+    ],
+    "ReturnDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_leathersmith_tier50.return.1"
+      }
+    ]
+  },
+  {
+    "Id": "job_tailor_tier10",
+    "Name": "quest.job_tailor_tier10.name",
+    "Description": "quest.job_tailor_tier10.desc",
+    "GiverNpcId": "tailor_default",
+    "RequiredLevel": 10,
+    "RequiredActiveJobId": "tailor",
+    "RequiredKills": {},
+    "RequiredItems": {
+      "apprentice_cloth_gloves": 3
+    },
+    "RewardXp": 300,
+    "RewardGold": 150,
+    "JobKnowledgeRewardJobId": "tailor",
+    "JobKnowledgeRewardAmount": 45000,
+    "AcceptDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_tailor_tier10.accept.1"
+      },
+      {
+        "Speaker": "player",
+        "Text": "quest.job_tailor_tier10.accept.2"
+      },
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_tailor_tier10.accept.3"
+      }
+    ],
+    "ReturnDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_tailor_tier10.return.1"
+      }
+    ]
+  },
+  {
+    "Id": "job_tailor_tier20",
+    "Name": "quest.job_tailor_tier20.name",
+    "Description": "quest.job_tailor_tier20.desc",
+    "GiverNpcId": "tailor_default",
+    "RequiredLevel": 20,
+    "RequiredActiveJobId": "tailor",
+    "PrerequisiteQuestIds": [
+      "job_tailor_tier10"
+    ],
+    "RequiredKills": {},
+    "RequiredItems": {
+      "journeyman_cloth_gloves": 3
+    },
+    "RewardXp": 600,
+    "RewardGold": 300,
+    "JobKnowledgeRewardJobId": "tailor",
+    "JobKnowledgeRewardAmount": 145000,
+    "AcceptDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_tailor_tier20.accept.1"
+      },
+      {
+        "Speaker": "player",
+        "Text": "quest.job_tailor_tier20.accept.2"
+      },
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_tailor_tier20.accept.3"
+      }
+    ],
+    "ReturnDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_tailor_tier20.return.1"
+      }
+    ]
+  },
+  {
+    "Id": "job_tailor_tier30",
+    "Name": "quest.job_tailor_tier30.name",
+    "Description": "quest.job_tailor_tier30.desc",
+    "GiverNpcId": "tailor_default",
+    "RequiredLevel": 30,
+    "RequiredActiveJobId": "tailor",
+    "PrerequisiteQuestIds": [
+      "job_tailor_tier20"
+    ],
+    "RequiredKills": {},
+    "RequiredItems": {
+      "adept_cloth_gloves": 3
+    },
+    "RewardXp": 900,
+    "RewardGold": 450,
+    "JobKnowledgeRewardJobId": "tailor",
+    "JobKnowledgeRewardAmount": 245000,
+    "AcceptDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_tailor_tier30.accept.1"
+      },
+      {
+        "Speaker": "player",
+        "Text": "quest.job_tailor_tier30.accept.2"
+      },
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_tailor_tier30.accept.3"
+      }
+    ],
+    "ReturnDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_tailor_tier30.return.1"
+      }
+    ]
+  },
+  {
+    "Id": "job_tailor_tier40",
+    "Name": "quest.job_tailor_tier40.name",
+    "Description": "quest.job_tailor_tier40.desc",
+    "GiverNpcId": "tailor_default",
+    "RequiredLevel": 40,
+    "RequiredActiveJobId": "tailor",
+    "PrerequisiteQuestIds": [
+      "job_tailor_tier30"
+    ],
+    "RequiredKills": {},
+    "RequiredItems": {
+      "expert_cloth_gloves": 3
+    },
+    "RewardXp": 1200,
+    "RewardGold": 600,
+    "JobKnowledgeRewardJobId": "tailor",
+    "JobKnowledgeRewardAmount": 345000,
+    "AcceptDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_tailor_tier40.accept.1"
+      },
+      {
+        "Speaker": "player",
+        "Text": "quest.job_tailor_tier40.accept.2"
+      },
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_tailor_tier40.accept.3"
+      }
+    ],
+    "ReturnDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_tailor_tier40.return.1"
+      }
+    ]
+  },
+  {
+    "Id": "job_tailor_tier50",
+    "Name": "quest.job_tailor_tier50.name",
+    "Description": "quest.job_tailor_tier50.desc",
+    "GiverNpcId": "tailor_default",
+    "RequiredLevel": 50,
+    "RequiredActiveJobId": "tailor",
+    "PrerequisiteQuestIds": [
+      "job_tailor_tier40"
+    ],
+    "RequiredKills": {},
+    "RequiredItems": {
+      "master_cloth_gloves": 3
+    },
+    "RewardXp": 1500,
+    "RewardGold": 750,
+    "JobKnowledgeRewardJobId": "tailor",
+    "JobKnowledgeRewardAmount": 445000,
+    "AcceptDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_tailor_tier50.accept.1"
+      },
+      {
+        "Speaker": "player",
+        "Text": "quest.job_tailor_tier50.accept.2"
+      },
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_tailor_tier50.accept.3"
+      }
+    ],
+    "ReturnDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_tailor_tier50.return.1"
+      }
+    ]
+  },
+  {
+    "Id": "job_artificer_tier10",
+    "Name": "quest.job_artificer_tier10.name",
+    "Description": "quest.job_artificer_tier10.desc",
+    "GiverNpcId": "artificer_default",
+    "RequiredLevel": 10,
+    "RequiredActiveJobId": "artificer",
+    "RequiredKills": {},
+    "RequiredItems": {
+      "apprentice_ring": 3
+    },
+    "RewardXp": 300,
+    "RewardGold": 150,
+    "JobKnowledgeRewardJobId": "artificer",
+    "JobKnowledgeRewardAmount": 45000,
+    "AcceptDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_artificer_tier10.accept.1"
+      },
+      {
+        "Speaker": "player",
+        "Text": "quest.job_artificer_tier10.accept.2"
+      },
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_artificer_tier10.accept.3"
+      }
+    ],
+    "ReturnDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_artificer_tier10.return.1"
+      }
+    ]
+  },
+  {
+    "Id": "job_artificer_tier20",
+    "Name": "quest.job_artificer_tier20.name",
+    "Description": "quest.job_artificer_tier20.desc",
+    "GiverNpcId": "artificer_default",
+    "RequiredLevel": 20,
+    "RequiredActiveJobId": "artificer",
+    "PrerequisiteQuestIds": [
+      "job_artificer_tier10"
+    ],
+    "RequiredKills": {},
+    "RequiredItems": {
+      "journeyman_ring": 3
+    },
+    "RewardXp": 600,
+    "RewardGold": 300,
+    "JobKnowledgeRewardJobId": "artificer",
+    "JobKnowledgeRewardAmount": 145000,
+    "AcceptDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_artificer_tier20.accept.1"
+      },
+      {
+        "Speaker": "player",
+        "Text": "quest.job_artificer_tier20.accept.2"
+      },
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_artificer_tier20.accept.3"
+      }
+    ],
+    "ReturnDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_artificer_tier20.return.1"
+      }
+    ]
+  },
+  {
+    "Id": "job_artificer_tier30",
+    "Name": "quest.job_artificer_tier30.name",
+    "Description": "quest.job_artificer_tier30.desc",
+    "GiverNpcId": "artificer_default",
+    "RequiredLevel": 30,
+    "RequiredActiveJobId": "artificer",
+    "PrerequisiteQuestIds": [
+      "job_artificer_tier20"
+    ],
+    "RequiredKills": {},
+    "RequiredItems": {
+      "adept_ring": 3
+    },
+    "RewardXp": 900,
+    "RewardGold": 450,
+    "JobKnowledgeRewardJobId": "artificer",
+    "JobKnowledgeRewardAmount": 245000,
+    "AcceptDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_artificer_tier30.accept.1"
+      },
+      {
+        "Speaker": "player",
+        "Text": "quest.job_artificer_tier30.accept.2"
+      },
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_artificer_tier30.accept.3"
+      }
+    ],
+    "ReturnDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_artificer_tier30.return.1"
+      }
+    ]
+  },
+  {
+    "Id": "job_artificer_tier40",
+    "Name": "quest.job_artificer_tier40.name",
+    "Description": "quest.job_artificer_tier40.desc",
+    "GiverNpcId": "artificer_default",
+    "RequiredLevel": 40,
+    "RequiredActiveJobId": "artificer",
+    "PrerequisiteQuestIds": [
+      "job_artificer_tier30"
+    ],
+    "RequiredKills": {},
+    "RequiredItems": {
+      "expert_ring": 3
+    },
+    "RewardXp": 1200,
+    "RewardGold": 600,
+    "JobKnowledgeRewardJobId": "artificer",
+    "JobKnowledgeRewardAmount": 345000,
+    "AcceptDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_artificer_tier40.accept.1"
+      },
+      {
+        "Speaker": "player",
+        "Text": "quest.job_artificer_tier40.accept.2"
+      },
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_artificer_tier40.accept.3"
+      }
+    ],
+    "ReturnDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_artificer_tier40.return.1"
+      }
+    ]
+  },
+  {
+    "Id": "job_artificer_tier50",
+    "Name": "quest.job_artificer_tier50.name",
+    "Description": "quest.job_artificer_tier50.desc",
+    "GiverNpcId": "artificer_default",
+    "RequiredLevel": 50,
+    "RequiredActiveJobId": "artificer",
+    "PrerequisiteQuestIds": [
+      "job_artificer_tier40"
+    ],
+    "RequiredKills": {},
+    "RequiredItems": {
+      "master_ring": 3
+    },
+    "RewardXp": 1500,
+    "RewardGold": 750,
+    "JobKnowledgeRewardJobId": "artificer",
+    "JobKnowledgeRewardAmount": 445000,
+    "AcceptDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_artificer_tier50.accept.1"
+      },
+      {
+        "Speaker": "player",
+        "Text": "quest.job_artificer_tier50.accept.2"
+      },
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_artificer_tier50.accept.3"
+      }
+    ],
+    "ReturnDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_artificer_tier50.return.1"
+      }
+    ]
+  },
+  {
+    "Id": "job_herbalist_tier20",
+    "Name": "quest.job_herbalist_tier20.name",
+    "Description": "quest.job_herbalist_tier20.desc",
+    "GiverNpcId": "herbalist_master",
+    "RequiredLevel": 20,
+    "RequiredActiveJobId": "herbalist",
+    "RequiredKills": {},
+    "RequiredItems": {
+      "t1_healing_potion": 10,
+      "t1_mana_potion": 10
+    },
+    "RewardXp": 600,
+    "RewardGold": 300,
+    "JobKnowledgeRewardJobId": "herbalist",
+    "JobKnowledgeRewardAmount": 190000,
+    "AcceptDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_herbalist_tier20.accept.1"
+      },
+      {
+        "Speaker": "player",
+        "Text": "quest.job_herbalist_tier20.accept.2"
+      },
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_herbalist_tier20.accept.3"
+      }
+    ],
+    "ReturnDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_herbalist_tier20.return.1"
+      }
+    ]
+  },
+  {
+    "Id": "job_herbalist_tier40",
+    "Name": "quest.job_herbalist_tier40.name",
+    "Description": "quest.job_herbalist_tier40.desc",
+    "GiverNpcId": "herbalist_master",
+    "RequiredLevel": 40,
+    "RequiredActiveJobId": "herbalist",
+    "PrerequisiteQuestIds": [
+      "job_herbalist_tier20"
+    ],
+    "RequiredKills": {},
+    "RequiredItems": {
+      "t2_healing_potion": 10,
+      "t2_mana_potion": 10
+    },
+    "RewardXp": 1200,
+    "RewardGold": 600,
+    "JobKnowledgeRewardJobId": "herbalist",
+    "JobKnowledgeRewardAmount": 590000,
+    "AcceptDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_herbalist_tier40.accept.1"
+      },
+      {
+        "Speaker": "player",
+        "Text": "quest.job_herbalist_tier40.accept.2"
+      },
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_herbalist_tier40.accept.3"
+      }
+    ],
+    "ReturnDialog": [
+      {
+        "Speaker": "npc",
+        "Text": "quest.job_herbalist_tier40.return.1"
       }
     ]
   }

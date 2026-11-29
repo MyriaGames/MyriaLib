@@ -215,6 +215,11 @@ namespace Myria.Lib.Core.Systems
                 // v0.3: free (the turn stays the actor's), with the item cooldown - as in PvE fights.
                 if (!BeginTurn(actorName, out var actor)) return false;
                 if (!actor.Inventory.Items.Contains(item)) return false;
+                if (!item.MeetsLevel(actor))
+                {
+                    Log.Add(new CombatLogEntry("pg.fight.log.itemLevel", item.RequiredLevel));
+                    return false;
+                }
                 if (EffectProcessor.IsStunned(actor))
                 {
                     Log.Add(new CombatLogEntry("pg.fight.log.itemStunned", actor.Name));

@@ -166,6 +166,12 @@ namespace Myria.Lib.Core.Systems
             if (Phase != CombatPhase.CharacterTurn) return false;
             if (!Character.Inventory.Items.Contains(item)) return false;
 
+            if (!item.MeetsLevel(Character))
+            {
+                Log.Add(new CombatLogEntry("pg.fight.log.itemLevel", item.RequiredLevel));
+                return false;
+            }
+
             if (EffectProcessor.IsStunned(Character))
             {
                 Log.Add(new CombatLogEntry("pg.fight.log.itemStunned", Character.Name));

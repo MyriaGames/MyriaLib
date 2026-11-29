@@ -12,84 +12,6 @@
       ]
     },
     {
-      "OutputId": "starter_gauntlets",
-      "XpReward": 15,
-      "RequiredKnowledgeLevel": 1,
-      "Ingredients": [
-        {
-          "ItemId": "iron_ingot",
-          "Amount": 2
-        }
-      ]
-    },
-    {
-      "OutputId": "iron_sword",
-      "XpReward": 30,
-      "RequiredKnowledgeLevel": 1,
-      "Ingredients": [
-        {
-          "ItemId": "iron_ingot",
-          "Amount": 3
-        }
-      ]
-    },
-    {
-      "OutputId": "chain_armor",
-      "XpReward": 50,
-      "RequiredKnowledgeLevel": 1,
-      "Ingredients": [
-        {
-          "ItemId": "iron_ingot",
-          "Amount": 5
-        }
-      ]
-    },
-    {
-      "OutputId": "steel_sword",
-      "XpReward": 80,
-      "RequiredKnowledgeLevel": 4,
-      "Ingredients": [
-        {
-          "ItemId": "iron_ingot",
-          "Amount": 5
-        },
-        {
-          "ItemId": "beast_fang",
-          "Amount": 2
-        }
-      ]
-    },
-    {
-      "OutputId": "tempered_blade",
-      "XpReward": 130,
-      "RequiredKnowledgeLevel": 10,
-      "Ingredients": [
-        {
-          "ItemId": "iron_ingot",
-          "Amount": 8
-        },
-        {
-          "ItemId": "beast_fang",
-          "Amount": 3
-        }
-      ]
-    },
-    {
-      "OutputId": "vanguard_mail",
-      "XpReward": 150,
-      "RequiredKnowledgeLevel": 12,
-      "Ingredients": [
-        {
-          "ItemId": "iron_ingot",
-          "Amount": 10
-        },
-        {
-          "ItemId": "earth_essence",
-          "Amount": 3
-        }
-      ]
-    },
-    {
       "OutputId": "silver_ingot",
       "XpReward": 10,
       "RequiredKnowledgeLevel": 8,
@@ -112,242 +34,812 @@
       ]
     },
     {
-      "OutputId": "silversteel_blade",
-      "XpReward": 180,
-      "RequiredKnowledgeLevel": 15,
+      "OutputId": "apprentice_sword",
+      "XpReward": 30,
+      "RequiredKnowledgeLevel": 1,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 6
+        },
+        {
+          "ItemId": "beast_fang",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "apprentice_greataxe",
+      "XpReward": 30,
+      "RequiredKnowledgeLevel": 1,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 6
+        },
+        {
+          "ItemId": "beast_fang",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "apprentice_hatchet",
+      "XpReward": 10,
+      "RequiredKnowledgeLevel": 1,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 2
+        },
+        {
+          "ItemId": "beast_fang",
+          "Amount": 1
+        }
+      ]
+    },
+    {
+      "OutputId": "apprentice_shield",
+      "XpReward": 10,
+      "RequiredKnowledgeLevel": 1,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 2
+        },
+        {
+          "ItemId": "beast_fang",
+          "Amount": 1
+        }
+      ]
+    },
+    {
+      "OutputId": "apprentice_plate",
+      "XpReward": 30,
+      "RequiredKnowledgeLevel": 1,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 6
+        },
+        {
+          "ItemId": "beast_fang",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "apprentice_plate_helm",
+      "XpReward": 10,
+      "RequiredKnowledgeLevel": 1,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 2
+        },
+        {
+          "ItemId": "beast_fang",
+          "Amount": 1
+        }
+      ]
+    },
+    {
+      "OutputId": "apprentice_plate_gloves",
+      "XpReward": 10,
+      "RequiredKnowledgeLevel": 1,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 2
+        },
+        {
+          "ItemId": "beast_fang",
+          "Amount": 1
+        }
+      ]
+    },
+    {
+      "OutputId": "apprentice_plate_pants",
+      "XpReward": 20,
+      "RequiredKnowledgeLevel": 1,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 4
+        },
+        {
+          "ItemId": "beast_fang",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "apprentice_plate_boots",
+      "XpReward": 10,
+      "RequiredKnowledgeLevel": 1,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 2
+        },
+        {
+          "ItemId": "beast_fang",
+          "Amount": 1
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_sword",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 9
+        },
+        {
+          "ItemId": "stone_fragment",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_greataxe",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 9
+        },
+        {
+          "ItemId": "stone_fragment",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_hatchet",
+      "XpReward": 20,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 3
+        },
+        {
+          "ItemId": "stone_fragment",
+          "Amount": 1
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_shield",
+      "XpReward": 20,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 3
+        },
+        {
+          "ItemId": "stone_fragment",
+          "Amount": 1
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_plate",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 9
+        },
+        {
+          "ItemId": "stone_fragment",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_plate_helm",
+      "XpReward": 20,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 3
+        },
+        {
+          "ItemId": "stone_fragment",
+          "Amount": 1
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_plate_gloves",
+      "XpReward": 20,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 3
+        },
+        {
+          "ItemId": "stone_fragment",
+          "Amount": 1
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_plate_pants",
+      "XpReward": 40,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 6
+        },
+        {
+          "ItemId": "stone_fragment",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_plate_boots",
+      "XpReward": 20,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 3
+        },
+        {
+          "ItemId": "stone_fragment",
+          "Amount": 1
+        }
+      ]
+    },
+    {
+      "OutputId": "adept_sword",
+      "XpReward": 90,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "silver_ingot",
+          "Amount": 9
+        },
+        {
+          "ItemId": "earth_essence",
+          "Amount": 6
+        }
+      ]
+    },
+    {
+      "OutputId": "adept_greataxe",
+      "XpReward": 90,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "silver_ingot",
+          "Amount": 9
+        },
+        {
+          "ItemId": "earth_essence",
+          "Amount": 6
+        }
+      ]
+    },
+    {
+      "OutputId": "adept_hatchet",
+      "XpReward": 30,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "silver_ingot",
+          "Amount": 3
+        },
+        {
+          "ItemId": "earth_essence",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "adept_shield",
+      "XpReward": 30,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "silver_ingot",
+          "Amount": 3
+        },
+        {
+          "ItemId": "earth_essence",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "adept_plate",
+      "XpReward": 90,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "silver_ingot",
+          "Amount": 9
+        },
+        {
+          "ItemId": "earth_essence",
+          "Amount": 6
+        }
+      ]
+    },
+    {
+      "OutputId": "adept_plate_helm",
+      "XpReward": 30,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "silver_ingot",
+          "Amount": 3
+        },
+        {
+          "ItemId": "earth_essence",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "adept_plate_gloves",
+      "XpReward": 30,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "silver_ingot",
+          "Amount": 3
+        },
+        {
+          "ItemId": "earth_essence",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "adept_plate_pants",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 20,
       "Ingredients": [
         {
           "ItemId": "silver_ingot",
           "Amount": 6
         },
         {
-          "ItemId": "heartwood",
+          "ItemId": "earth_essence",
+          "Amount": 4
+        }
+      ]
+    },
+    {
+      "OutputId": "adept_plate_boots",
+      "XpReward": 30,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "silver_ingot",
+          "Amount": 3
+        },
+        {
+          "ItemId": "earth_essence",
           "Amount": 2
         }
       ]
     },
     {
-      "OutputId": "mithril_plate",
-      "XpReward": 220,
-      "RequiredKnowledgeLevel": 18,
+      "OutputId": "expert_sword",
+      "XpReward": 120,
+      "RequiredKnowledgeLevel": 30,
       "Ingredients": [
         {
-          "ItemId": "mithril_ingot",
-          "Amount": 6
+          "ItemId": "silver_ingot",
+          "Amount": 12
         },
         {
-          "ItemId": "raw_garnet",
-          "Amount": 1
+          "ItemId": "fire_ash",
+          "Amount": 6
         }
       ]
     },
     {
-      "OutputId": "artisan_greataxe",
-      "XpReward": 130,
-      "RequiredKnowledgeLevel": 10,
+      "OutputId": "expert_greataxe",
+      "XpReward": 120,
+      "RequiredKnowledgeLevel": 30,
       "Ingredients": [
         {
-          "ItemId": "iron_ingot",
+          "ItemId": "silver_ingot",
+          "Amount": 12
+        },
+        {
+          "ItemId": "fire_ash",
+          "Amount": 6
+        }
+      ]
+    },
+    {
+      "OutputId": "expert_hatchet",
+      "XpReward": 40,
+      "RequiredKnowledgeLevel": 30,
+      "Ingredients": [
+        {
+          "ItemId": "silver_ingot",
+          "Amount": 4
+        },
+        {
+          "ItemId": "fire_ash",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "expert_shield",
+      "XpReward": 40,
+      "RequiredKnowledgeLevel": 30,
+      "Ingredients": [
+        {
+          "ItemId": "silver_ingot",
+          "Amount": 4
+        },
+        {
+          "ItemId": "fire_ash",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "expert_plate",
+      "XpReward": 120,
+      "RequiredKnowledgeLevel": 30,
+      "Ingredients": [
+        {
+          "ItemId": "silver_ingot",
+          "Amount": 12
+        },
+        {
+          "ItemId": "fire_ash",
+          "Amount": 6
+        }
+      ]
+    },
+    {
+      "OutputId": "expert_plate_helm",
+      "XpReward": 40,
+      "RequiredKnowledgeLevel": 30,
+      "Ingredients": [
+        {
+          "ItemId": "silver_ingot",
+          "Amount": 4
+        },
+        {
+          "ItemId": "fire_ash",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "expert_plate_gloves",
+      "XpReward": 40,
+      "RequiredKnowledgeLevel": 30,
+      "Ingredients": [
+        {
+          "ItemId": "silver_ingot",
+          "Amount": 4
+        },
+        {
+          "ItemId": "fire_ash",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "expert_plate_pants",
+      "XpReward": 80,
+      "RequiredKnowledgeLevel": 30,
+      "Ingredients": [
+        {
+          "ItemId": "silver_ingot",
           "Amount": 8
         },
         {
-          "ItemId": "beast_fang",
-          "Amount": 3
+          "ItemId": "fire_ash",
+          "Amount": 4
         }
       ]
     },
     {
-      "OutputId": "artisan_hatchet",
-      "XpReward": 33,
-      "RequiredKnowledgeLevel": 10,
-      "Ingredients": [
-        {
-          "ItemId": "iron_ingot",
-          "Amount": 2
-        },
-        {
-          "ItemId": "beast_fang",
-          "Amount": 1
-        }
-      ]
-    },
-    {
-      "OutputId": "artisan_shield",
-      "XpReward": 33,
-      "RequiredKnowledgeLevel": 10,
-      "Ingredients": [
-        {
-          "ItemId": "iron_ingot",
-          "Amount": 2
-        },
-        {
-          "ItemId": "beast_fang",
-          "Amount": 1
-        }
-      ]
-    },
-    {
-      "OutputId": "artisan_plate_helm",
-      "XpReward": 23,
-      "RequiredKnowledgeLevel": 12,
-      "Ingredients": [
-        {
-          "ItemId": "iron_ingot",
-          "Amount": 2
-        },
-        {
-          "ItemId": "earth_essence",
-          "Amount": 1
-        }
-      ]
-    },
-    {
-      "OutputId": "artisan_plate_gloves",
-      "XpReward": 15,
-      "RequiredKnowledgeLevel": 12,
-      "Ingredients": [
-        {
-          "ItemId": "iron_ingot",
-          "Amount": 1
-        },
-        {
-          "ItemId": "earth_essence",
-          "Amount": 1
-        }
-      ]
-    },
-    {
-      "OutputId": "artisan_plate_pants",
-      "XpReward": 38,
-      "RequiredKnowledgeLevel": 12,
-      "Ingredients": [
-        {
-          "ItemId": "iron_ingot",
-          "Amount": 3
-        },
-        {
-          "ItemId": "earth_essence",
-          "Amount": 1
-        }
-      ]
-    },
-    {
-      "OutputId": "artisan_plate_boots",
-      "XpReward": 23,
-      "RequiredKnowledgeLevel": 12,
-      "Ingredients": [
-        {
-          "ItemId": "iron_ingot",
-          "Amount": 2
-        },
-        {
-          "ItemId": "earth_essence",
-          "Amount": 1
-        }
-      ]
-    },
-    {
-      "OutputId": "masterwork_greataxe",
-      "XpReward": 180,
-      "RequiredKnowledgeLevel": 15,
+      "OutputId": "expert_plate_boots",
+      "XpReward": 40,
+      "RequiredKnowledgeLevel": 30,
       "Ingredients": [
         {
           "ItemId": "silver_ingot",
+          "Amount": 4
+        },
+        {
+          "ItemId": "fire_ash",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "master_sword",
+      "XpReward": 150,
+      "RequiredKnowledgeLevel": 40,
+      "Ingredients": [
+        {
+          "ItemId": "mithril_ingot",
+          "Amount": 12
+        },
+        {
+          "ItemId": "raw_garnet",
+          "Amount": 9
+        }
+      ]
+    },
+    {
+      "OutputId": "master_greataxe",
+      "XpReward": 150,
+      "RequiredKnowledgeLevel": 40,
+      "Ingredients": [
+        {
+          "ItemId": "mithril_ingot",
+          "Amount": 12
+        },
+        {
+          "ItemId": "raw_garnet",
+          "Amount": 9
+        }
+      ]
+    },
+    {
+      "OutputId": "master_hatchet",
+      "XpReward": 50,
+      "RequiredKnowledgeLevel": 40,
+      "Ingredients": [
+        {
+          "ItemId": "mithril_ingot",
+          "Amount": 4
+        },
+        {
+          "ItemId": "raw_garnet",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "master_shield",
+      "XpReward": 50,
+      "RequiredKnowledgeLevel": 40,
+      "Ingredients": [
+        {
+          "ItemId": "mithril_ingot",
+          "Amount": 4
+        },
+        {
+          "ItemId": "raw_garnet",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "master_plate",
+      "XpReward": 150,
+      "RequiredKnowledgeLevel": 40,
+      "Ingredients": [
+        {
+          "ItemId": "mithril_ingot",
+          "Amount": 12
+        },
+        {
+          "ItemId": "raw_garnet",
+          "Amount": 9
+        }
+      ]
+    },
+    {
+      "OutputId": "master_plate_helm",
+      "XpReward": 50,
+      "RequiredKnowledgeLevel": 40,
+      "Ingredients": [
+        {
+          "ItemId": "mithril_ingot",
+          "Amount": 4
+        },
+        {
+          "ItemId": "raw_garnet",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "master_plate_gloves",
+      "XpReward": 50,
+      "RequiredKnowledgeLevel": 40,
+      "Ingredients": [
+        {
+          "ItemId": "mithril_ingot",
+          "Amount": 4
+        },
+        {
+          "ItemId": "raw_garnet",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "master_plate_pants",
+      "XpReward": 100,
+      "RequiredKnowledgeLevel": 40,
+      "Ingredients": [
+        {
+          "ItemId": "mithril_ingot",
+          "Amount": 8
+        },
+        {
+          "ItemId": "raw_garnet",
           "Amount": 6
-        },
-        {
-          "ItemId": "heartwood",
-          "Amount": 2
         }
       ]
     },
     {
-      "OutputId": "masterwork_hatchet",
-      "XpReward": 45,
-      "RequiredKnowledgeLevel": 15,
-      "Ingredients": [
-        {
-          "ItemId": "silver_ingot",
-          "Amount": 2
-        },
-        {
-          "ItemId": "heartwood",
-          "Amount": 1
-        }
-      ]
-    },
-    {
-      "OutputId": "masterwork_shield",
-      "XpReward": 45,
-      "RequiredKnowledgeLevel": 15,
-      "Ingredients": [
-        {
-          "ItemId": "silver_ingot",
-          "Amount": 2
-        },
-        {
-          "ItemId": "heartwood",
-          "Amount": 1
-        }
-      ]
-    },
-    {
-      "OutputId": "masterwork_plate_helm",
-      "XpReward": 33,
-      "RequiredKnowledgeLevel": 18,
+      "OutputId": "master_plate_boots",
+      "XpReward": 50,
+      "RequiredKnowledgeLevel": 40,
       "Ingredients": [
         {
           "ItemId": "mithril_ingot",
-          "Amount": 1
+          "Amount": 4
         },
         {
           "ItemId": "raw_garnet",
-          "Amount": 1
+          "Amount": 3
         }
       ]
     },
     {
-      "OutputId": "masterwork_plate_gloves",
-      "XpReward": 22,
-      "RequiredKnowledgeLevel": 18,
+      "OutputId": "grandmaster_sword",
+      "XpReward": 180,
+      "RequiredKnowledgeLevel": 50,
       "Ingredients": [
         {
           "ItemId": "mithril_ingot",
-          "Amount": 1
+          "Amount": 15
         },
         {
-          "ItemId": "raw_garnet",
-          "Amount": 1
+          "ItemId": "shadow_remnant",
+          "Amount": 9
         }
       ]
     },
     {
-      "OutputId": "masterwork_plate_pants",
-      "XpReward": 55,
-      "RequiredKnowledgeLevel": 18,
+      "OutputId": "grandmaster_greataxe",
+      "XpReward": 180,
+      "RequiredKnowledgeLevel": 50,
       "Ingredients": [
         {
           "ItemId": "mithril_ingot",
-          "Amount": 2
+          "Amount": 15
         },
         {
-          "ItemId": "raw_garnet",
-          "Amount": 1
+          "ItemId": "shadow_remnant",
+          "Amount": 9
         }
       ]
     },
     {
-      "OutputId": "masterwork_plate_boots",
-      "XpReward": 33,
-      "RequiredKnowledgeLevel": 18,
+      "OutputId": "grandmaster_hatchet",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 50,
       "Ingredients": [
         {
           "ItemId": "mithril_ingot",
-          "Amount": 1
+          "Amount": 5
         },
         {
-          "ItemId": "raw_garnet",
-          "Amount": 1
+          "ItemId": "shadow_remnant",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "grandmaster_shield",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 50,
+      "Ingredients": [
+        {
+          "ItemId": "mithril_ingot",
+          "Amount": 5
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "grandmaster_plate",
+      "XpReward": 180,
+      "RequiredKnowledgeLevel": 50,
+      "Ingredients": [
+        {
+          "ItemId": "mithril_ingot",
+          "Amount": 15
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 9
+        }
+      ]
+    },
+    {
+      "OutputId": "grandmaster_plate_helm",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 50,
+      "Ingredients": [
+        {
+          "ItemId": "mithril_ingot",
+          "Amount": 5
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "grandmaster_plate_gloves",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 50,
+      "Ingredients": [
+        {
+          "ItemId": "mithril_ingot",
+          "Amount": 5
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "grandmaster_plate_pants",
+      "XpReward": 120,
+      "RequiredKnowledgeLevel": 50,
+      "Ingredients": [
+        {
+          "ItemId": "mithril_ingot",
+          "Amount": 10
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 6
+        }
+      ]
+    },
+    {
+      "OutputId": "grandmaster_plate_boots",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 50,
+      "Ingredients": [
+        {
+          "ItemId": "mithril_ingot",
+          "Amount": 5
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 3
         }
       ]
     }
@@ -365,50 +857,17 @@
       ]
     },
     {
-      "OutputId": "archer_garb",
-      "XpReward": 12,
-      "RequiredKnowledgeLevel": 2,
-      "Ingredients": [
-        {
-          "ItemId": "cured_leather",
-          "Amount": 2
-        }
-      ]
-    },
-    {
-      "OutputId": "padded_armor",
-      "XpReward": 18,
-      "RequiredKnowledgeLevel": 2,
-      "Ingredients": [
-        {
-          "ItemId": "cured_leather",
-          "Amount": 3
-        }
-      ]
-    },
-    {
-      "OutputId": "leather_vest",
-      "XpReward": 20,
-      "RequiredKnowledgeLevel": 3,
-      "Ingredients": [
-        {
-          "ItemId": "cured_leather",
-          "Amount": 4
-        }
-      ]
-    },
-    {
-      "OutputId": "leather_bow",
-      "XpReward": 28,
+      "OutputId": "apprentice_bow",
+      "XpReward": 30,
       "RequiredKnowledgeLevel": 1,
       "Ingredients": [
         {
           "ItemId": "cured_leather",
-          "Amount": 3
+          "Amount": 6
         },
         {
           "ItemId": "beast_fang",
-          "Amount": 1
+          "Amount": 3
         },
         {
           "ItemId": "pine_log",
@@ -417,24 +876,9 @@
       ]
     },
     {
-      "OutputId": "hunter_coat",
-      "XpReward": 38,
-      "RequiredKnowledgeLevel": 4,
-      "Ingredients": [
-        {
-          "ItemId": "cured_leather",
-          "Amount": 4
-        },
-        {
-          "ItemId": "beast_fang",
-          "Amount": 2
-        }
-      ]
-    },
-    {
-      "OutputId": "swiftsteel_edge",
-      "XpReward": 120,
-      "RequiredKnowledgeLevel": 10,
+      "OutputId": "apprentice_dagger",
+      "XpReward": 30,
+      "RequiredKnowledgeLevel": 1,
       "Ingredients": [
         {
           "ItemId": "cured_leather",
@@ -442,56 +886,18 @@
         },
         {
           "ItemId": "beast_fang",
-          "Amount": 4
+          "Amount": 3
         },
         {
-          "ItemId": "wind_whisper",
-          "Amount": 2
-        },
-        {
-          "ItemId": "wood",
+          "ItemId": "pine_log",
           "Amount": 2
         }
       ]
     },
     {
-      "OutputId": "stalkers_leather",
-      "XpReward": 140,
-      "RequiredKnowledgeLevel": 12,
-      "Ingredients": [
-        {
-          "ItemId": "cured_leather",
-          "Amount": 8
-        },
-        {
-          "ItemId": "shadow_remnant",
-          "Amount": 2
-        }
-      ]
-    },
-    {
-      "OutputId": "heartwood_longbow",
-      "XpReward": 170,
-      "RequiredKnowledgeLevel": 14,
-      "Ingredients": [
-        {
-          "ItemId": "heartwood",
-          "Amount": 4
-        },
-        {
-          "ItemId": "cured_leather",
-          "Amount": 4
-        },
-        {
-          "ItemId": "silver_ingot",
-          "Amount": 1
-        }
-      ]
-    },
-    {
-      "OutputId": "artisan_parrying_dagger",
-      "XpReward": 30,
-      "RequiredKnowledgeLevel": 10,
+      "OutputId": "apprentice_parrying_dagger",
+      "XpReward": 10,
+      "RequiredKnowledgeLevel": 1,
       "Ingredients": [
         {
           "ItemId": "cured_leather",
@@ -502,405 +908,1628 @@
           "Amount": 1
         },
         {
-          "ItemId": "wind_whisper",
+          "ItemId": "pine_log",
           "Amount": 1
+        }
+      ]
+    },
+    {
+      "OutputId": "apprentice_jerkin",
+      "XpReward": 30,
+      "RequiredKnowledgeLevel": 1,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 6
+        },
+        {
+          "ItemId": "beast_fang",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "apprentice_leather_hood",
+      "XpReward": 10,
+      "RequiredKnowledgeLevel": 1,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 2
+        },
+        {
+          "ItemId": "beast_fang",
+          "Amount": 1
+        }
+      ]
+    },
+    {
+      "OutputId": "apprentice_leather_gloves",
+      "XpReward": 10,
+      "RequiredKnowledgeLevel": 1,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 2
+        },
+        {
+          "ItemId": "beast_fang",
+          "Amount": 1
+        }
+      ]
+    },
+    {
+      "OutputId": "apprentice_leather_pants",
+      "XpReward": 20,
+      "RequiredKnowledgeLevel": 1,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 4
+        },
+        {
+          "ItemId": "beast_fang",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "apprentice_leather_boots",
+      "XpReward": 10,
+      "RequiredKnowledgeLevel": 1,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 2
+        },
+        {
+          "ItemId": "beast_fang",
+          "Amount": 1
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_bow",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 9
+        },
+        {
+          "ItemId": "water_bead",
+          "Amount": 3
+        },
+        {
+          "ItemId": "pine_log",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_dagger",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 9
+        },
+        {
+          "ItemId": "water_bead",
+          "Amount": 3
+        },
+        {
+          "ItemId": "pine_log",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_parrying_dagger",
+      "XpReward": 20,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 3
+        },
+        {
+          "ItemId": "water_bead",
+          "Amount": 1
+        },
+        {
+          "ItemId": "pine_log",
+          "Amount": 1
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_jerkin",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 9
+        },
+        {
+          "ItemId": "water_bead",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_leather_hood",
+      "XpReward": 20,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 3
+        },
+        {
+          "ItemId": "water_bead",
+          "Amount": 1
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_leather_gloves",
+      "XpReward": 20,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 3
+        },
+        {
+          "ItemId": "water_bead",
+          "Amount": 1
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_leather_pants",
+      "XpReward": 40,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 6
+        },
+        {
+          "ItemId": "water_bead",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_leather_boots",
+      "XpReward": 20,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 3
+        },
+        {
+          "ItemId": "water_bead",
+          "Amount": 1
+        }
+      ]
+    },
+    {
+      "OutputId": "adept_bow",
+      "XpReward": 90,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 9
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 6
         },
         {
           "ItemId": "wood",
-          "Amount": 1
+          "Amount": 4
         }
       ]
     },
     {
-      "OutputId": "artisan_leather_hood",
-      "XpReward": 21,
-      "RequiredKnowledgeLevel": 12,
+      "OutputId": "adept_dagger",
+      "XpReward": 90,
+      "RequiredKnowledgeLevel": 20,
       "Ingredients": [
         {
           "ItemId": "cured_leather",
+          "Amount": 9
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 6
+        },
+        {
+          "ItemId": "wood",
+          "Amount": 4
+        }
+      ]
+    },
+    {
+      "OutputId": "adept_parrying_dagger",
+      "XpReward": 30,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 3
+        },
+        {
+          "ItemId": "shadow_remnant",
           "Amount": 2
         },
         {
-          "ItemId": "shadow_remnant",
-          "Amount": 1
+          "ItemId": "wood",
+          "Amount": 2
         }
       ]
     },
     {
-      "OutputId": "artisan_leather_gloves",
-      "XpReward": 14,
-      "RequiredKnowledgeLevel": 12,
+      "OutputId": "adept_jerkin",
+      "XpReward": 90,
+      "RequiredKnowledgeLevel": 20,
       "Ingredients": [
         {
           "ItemId": "cured_leather",
-          "Amount": 1
+          "Amount": 9
         },
         {
           "ItemId": "shadow_remnant",
-          "Amount": 1
+          "Amount": 6
         }
       ]
     },
     {
-      "OutputId": "artisan_leather_pants",
-      "XpReward": 35,
-      "RequiredKnowledgeLevel": 12,
+      "OutputId": "adept_leather_hood",
+      "XpReward": 30,
+      "RequiredKnowledgeLevel": 20,
       "Ingredients": [
         {
           "ItemId": "cured_leather",
+          "Amount": 3
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "adept_leather_gloves",
+      "XpReward": 30,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 3
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "adept_leather_pants",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 6
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 4
+        }
+      ]
+    },
+    {
+      "OutputId": "adept_leather_boots",
+      "XpReward": 30,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 3
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "expert_bow",
+      "XpReward": 120,
+      "RequiredKnowledgeLevel": 30,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 12
+        },
+        {
+          "ItemId": "wind_whisper",
+          "Amount": 6
+        },
+        {
+          "ItemId": "wood",
+          "Amount": 4
+        }
+      ]
+    },
+    {
+      "OutputId": "expert_dagger",
+      "XpReward": 120,
+      "RequiredKnowledgeLevel": 30,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 12
+        },
+        {
+          "ItemId": "wind_whisper",
+          "Amount": 6
+        },
+        {
+          "ItemId": "wood",
+          "Amount": 4
+        }
+      ]
+    },
+    {
+      "OutputId": "expert_parrying_dagger",
+      "XpReward": 40,
+      "RequiredKnowledgeLevel": 30,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 4
+        },
+        {
+          "ItemId": "wind_whisper",
           "Amount": 2
         },
         {
-          "ItemId": "shadow_remnant",
-          "Amount": 1
+          "ItemId": "wood",
+          "Amount": 2
         }
       ]
     },
     {
-      "OutputId": "artisan_leather_boots",
-      "XpReward": 21,
-      "RequiredKnowledgeLevel": 12,
+      "OutputId": "expert_jerkin",
+      "XpReward": 120,
+      "RequiredKnowledgeLevel": 30,
       "Ingredients": [
         {
           "ItemId": "cured_leather",
+          "Amount": 12
+        },
+        {
+          "ItemId": "wind_whisper",
+          "Amount": 6
+        }
+      ]
+    },
+    {
+      "OutputId": "expert_leather_hood",
+      "XpReward": 40,
+      "RequiredKnowledgeLevel": 30,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 4
+        },
+        {
+          "ItemId": "wind_whisper",
           "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "expert_leather_gloves",
+      "XpReward": 40,
+      "RequiredKnowledgeLevel": 30,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 4
+        },
+        {
+          "ItemId": "wind_whisper",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "expert_leather_pants",
+      "XpReward": 80,
+      "RequiredKnowledgeLevel": 30,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 8
+        },
+        {
+          "ItemId": "wind_whisper",
+          "Amount": 4
+        }
+      ]
+    },
+    {
+      "OutputId": "expert_leather_boots",
+      "XpReward": 40,
+      "RequiredKnowledgeLevel": 30,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 4
+        },
+        {
+          "ItemId": "wind_whisper",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "master_bow",
+      "XpReward": 150,
+      "RequiredKnowledgeLevel": 40,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 12
+        },
+        {
+          "ItemId": "spirit_dust",
+          "Amount": 9
+        },
+        {
+          "ItemId": "heartwood",
+          "Amount": 6
+        }
+      ]
+    },
+    {
+      "OutputId": "master_dagger",
+      "XpReward": 150,
+      "RequiredKnowledgeLevel": 40,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 12
+        },
+        {
+          "ItemId": "spirit_dust",
+          "Amount": 9
+        },
+        {
+          "ItemId": "heartwood",
+          "Amount": 6
+        }
+      ]
+    },
+    {
+      "OutputId": "master_parrying_dagger",
+      "XpReward": 50,
+      "RequiredKnowledgeLevel": 40,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 4
+        },
+        {
+          "ItemId": "spirit_dust",
+          "Amount": 3
+        },
+        {
+          "ItemId": "heartwood",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "master_jerkin",
+      "XpReward": 150,
+      "RequiredKnowledgeLevel": 40,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 12
+        },
+        {
+          "ItemId": "spirit_dust",
+          "Amount": 9
+        }
+      ]
+    },
+    {
+      "OutputId": "master_leather_hood",
+      "XpReward": 50,
+      "RequiredKnowledgeLevel": 40,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 4
+        },
+        {
+          "ItemId": "spirit_dust",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "master_leather_gloves",
+      "XpReward": 50,
+      "RequiredKnowledgeLevel": 40,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 4
+        },
+        {
+          "ItemId": "spirit_dust",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "master_leather_pants",
+      "XpReward": 100,
+      "RequiredKnowledgeLevel": 40,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 8
+        },
+        {
+          "ItemId": "spirit_dust",
+          "Amount": 6
+        }
+      ]
+    },
+    {
+      "OutputId": "master_leather_boots",
+      "XpReward": 50,
+      "RequiredKnowledgeLevel": 40,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 4
+        },
+        {
+          "ItemId": "spirit_dust",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "grandmaster_bow",
+      "XpReward": 180,
+      "RequiredKnowledgeLevel": 50,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 15
         },
         {
           "ItemId": "shadow_remnant",
-          "Amount": 1
+          "Amount": 9
+        },
+        {
+          "ItemId": "heartwood",
+          "Amount": 6
+        }
+      ]
+    },
+    {
+      "OutputId": "grandmaster_dagger",
+      "XpReward": 180,
+      "RequiredKnowledgeLevel": 50,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 15
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 9
+        },
+        {
+          "ItemId": "heartwood",
+          "Amount": 6
+        }
+      ]
+    },
+    {
+      "OutputId": "grandmaster_parrying_dagger",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 50,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 5
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 3
+        },
+        {
+          "ItemId": "heartwood",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "grandmaster_jerkin",
+      "XpReward": 180,
+      "RequiredKnowledgeLevel": 50,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 15
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 9
+        }
+      ]
+    },
+    {
+      "OutputId": "grandmaster_leather_hood",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 50,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 5
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "grandmaster_leather_gloves",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 50,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 5
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "grandmaster_leather_pants",
+      "XpReward": 120,
+      "RequiredKnowledgeLevel": 50,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 10
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 6
+        }
+      ]
+    },
+    {
+      "OutputId": "grandmaster_leather_boots",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 50,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 5
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 3
         }
       ]
     }
   ],
   "tailor_default": [
     {
-      "OutputId": "prayer_robes",
-      "XpReward": 18,
-      "RequiredKnowledgeLevel": 5,
-      "Ingredients": [
-        {
-          "ItemId": "bolt_of_cloth",
-          "Amount": 3
-        },
-        {
-          "ItemId": "spirit_dust",
-          "Amount": 1
-        }
-      ]
-    },
-    {
-      "OutputId": "linen_robe",
-      "XpReward": 20,
-      "RequiredKnowledgeLevel": 5,
-      "Ingredients": [
-        {
-          "ItemId": "bolt_of_cloth",
-          "Amount": 4
-        }
-      ]
-    },
-    {
-      "OutputId": "mage_robe",
-      "XpReward": 28,
-      "RequiredKnowledgeLevel": 8,
-      "Ingredients": [
-        {
-          "ItemId": "bolt_of_cloth",
-          "Amount": 3
-        },
-        {
-          "ItemId": "shadow_remnant",
-          "Amount": 1
-        }
-      ]
-    },
-    {
-      "OutputId": "storm_robes",
-      "XpReward": 45,
-      "RequiredKnowledgeLevel": 12,
-      "Ingredients": [
-        {
-          "ItemId": "bolt_of_cloth",
-          "Amount": 4
-        },
-        {
-          "ItemId": "wind_whisper",
-          "Amount": 2
-        }
-      ]
-    },
-    {
-      "OutputId": "runed_staff",
-      "XpReward": 135,
-      "RequiredKnowledgeLevel": 12,
-      "Ingredients": [
-        {
-          "ItemId": "bolt_of_cloth",
-          "Amount": 5
-        },
-        {
-          "ItemId": "spirit_dust",
-          "Amount": 3
-        },
-        {
-          "ItemId": "water_bead",
-          "Amount": 2
-        },
-        {
-          "ItemId": "wood",
-          "Amount": 3
-        }
-      ]
-    },
-    {
-      "OutputId": "sage_robes",
-      "XpReward": 150,
-      "RequiredKnowledgeLevel": 14,
-      "Ingredients": [
-        {
-          "ItemId": "bolt_of_cloth",
-          "Amount": 8
-        },
-        {
-          "ItemId": "spirit_dust",
-          "Amount": 3
-        },
-        {
-          "ItemId": "wind_whisper",
-          "Amount": 2
-        }
-      ]
-    },
-    {
-      "OutputId": "moonweave_robe",
-      "XpReward": 170,
-      "RequiredKnowledgeLevel": 14,
+      "OutputId": "apprentice_staff",
+      "XpReward": 30,
+      "RequiredKnowledgeLevel": 1,
       "Ingredients": [
         {
           "ItemId": "bolt_of_cloth",
           "Amount": 6
         },
         {
-          "ItemId": "moonpetal",
+          "ItemId": "pine_log",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "apprentice_scepter",
+      "XpReward": 30,
+      "RequiredKnowledgeLevel": 1,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 6
+        },
+        {
+          "ItemId": "pine_log",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "apprentice_tome",
+      "XpReward": 10,
+      "RequiredKnowledgeLevel": 1,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "apprentice_orb",
+      "XpReward": 10,
+      "RequiredKnowledgeLevel": 1,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "apprentice_robe",
+      "XpReward": 30,
+      "RequiredKnowledgeLevel": 1,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 6
+        }
+      ]
+    },
+    {
+      "OutputId": "apprentice_cloth_circlet",
+      "XpReward": 10,
+      "RequiredKnowledgeLevel": 1,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "apprentice_cloth_gloves",
+      "XpReward": 10,
+      "RequiredKnowledgeLevel": 1,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "apprentice_cloth_pants",
+      "XpReward": 20,
+      "RequiredKnowledgeLevel": 1,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
           "Amount": 4
         }
       ]
     },
     {
-      "OutputId": "artisan_scepter",
-      "XpReward": 101,
-      "RequiredKnowledgeLevel": 12,
+      "OutputId": "apprentice_cloth_boots",
+      "XpReward": 10,
+      "RequiredKnowledgeLevel": 1,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_staff",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 9
+        },
+        {
+          "ItemId": "water_bead",
+          "Amount": 3
+        },
+        {
+          "ItemId": "pine_log",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_scepter",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 9
+        },
+        {
+          "ItemId": "water_bead",
+          "Amount": 3
+        },
+        {
+          "ItemId": "pine_log",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_tome",
+      "XpReward": 20,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 3
+        },
+        {
+          "ItemId": "water_bead",
+          "Amount": 1
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_orb",
+      "XpReward": 20,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 3
+        },
+        {
+          "ItemId": "water_bead",
+          "Amount": 1
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_robe",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 9
+        },
+        {
+          "ItemId": "water_bead",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_cloth_circlet",
+      "XpReward": 20,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 3
+        },
+        {
+          "ItemId": "water_bead",
+          "Amount": 1
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_cloth_gloves",
+      "XpReward": 20,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 3
+        },
+        {
+          "ItemId": "water_bead",
+          "Amount": 1
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_cloth_pants",
+      "XpReward": 40,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 6
+        },
+        {
+          "ItemId": "water_bead",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_cloth_boots",
+      "XpReward": 20,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 3
+        },
+        {
+          "ItemId": "water_bead",
+          "Amount": 1
+        }
+      ]
+    },
+    {
+      "OutputId": "adept_staff",
+      "XpReward": 90,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 9
+        },
+        {
+          "ItemId": "spirit_dust",
+          "Amount": 6
+        },
+        {
+          "ItemId": "wood",
+          "Amount": 4
+        }
+      ]
+    },
+    {
+      "OutputId": "adept_scepter",
+      "XpReward": 90,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 9
+        },
+        {
+          "ItemId": "spirit_dust",
+          "Amount": 6
+        },
+        {
+          "ItemId": "wood",
+          "Amount": 4
+        }
+      ]
+    },
+    {
+      "OutputId": "adept_tome",
+      "XpReward": 30,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 3
+        },
+        {
+          "ItemId": "spirit_dust",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "adept_orb",
+      "XpReward": 30,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 3
+        },
+        {
+          "ItemId": "spirit_dust",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "adept_robe",
+      "XpReward": 90,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 9
+        },
+        {
+          "ItemId": "spirit_dust",
+          "Amount": 6
+        }
+      ]
+    },
+    {
+      "OutputId": "adept_cloth_circlet",
+      "XpReward": 30,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 3
+        },
+        {
+          "ItemId": "spirit_dust",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "adept_cloth_gloves",
+      "XpReward": 30,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 3
+        },
+        {
+          "ItemId": "spirit_dust",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "adept_cloth_pants",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 6
+        },
+        {
+          "ItemId": "spirit_dust",
+          "Amount": 4
+        }
+      ]
+    },
+    {
+      "OutputId": "adept_cloth_boots",
+      "XpReward": 30,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 3
+        },
+        {
+          "ItemId": "spirit_dust",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "expert_staff",
+      "XpReward": 120,
+      "RequiredKnowledgeLevel": 30,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 12
+        },
+        {
+          "ItemId": "wind_whisper",
+          "Amount": 6
+        },
+        {
+          "ItemId": "wood",
+          "Amount": 4
+        }
+      ]
+    },
+    {
+      "OutputId": "expert_scepter",
+      "XpReward": 120,
+      "RequiredKnowledgeLevel": 30,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 12
+        },
+        {
+          "ItemId": "wind_whisper",
+          "Amount": 6
+        },
+        {
+          "ItemId": "wood",
+          "Amount": 4
+        }
+      ]
+    },
+    {
+      "OutputId": "expert_tome",
+      "XpReward": 40,
+      "RequiredKnowledgeLevel": 30,
       "Ingredients": [
         {
           "ItemId": "bolt_of_cloth",
           "Amount": 4
         },
         {
-          "ItemId": "spirit_dust",
+          "ItemId": "wind_whisper",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "expert_orb",
+      "XpReward": 40,
+      "RequiredKnowledgeLevel": 30,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 4
+        },
+        {
+          "ItemId": "wind_whisper",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "expert_robe",
+      "XpReward": 120,
+      "RequiredKnowledgeLevel": 30,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 12
+        },
+        {
+          "ItemId": "wind_whisper",
+          "Amount": 6
+        }
+      ]
+    },
+    {
+      "OutputId": "expert_cloth_circlet",
+      "XpReward": 40,
+      "RequiredKnowledgeLevel": 30,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 4
+        },
+        {
+          "ItemId": "wind_whisper",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "expert_cloth_gloves",
+      "XpReward": 40,
+      "RequiredKnowledgeLevel": 30,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 4
+        },
+        {
+          "ItemId": "wind_whisper",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "expert_cloth_pants",
+      "XpReward": 80,
+      "RequiredKnowledgeLevel": 30,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 8
+        },
+        {
+          "ItemId": "wind_whisper",
+          "Amount": 4
+        }
+      ]
+    },
+    {
+      "OutputId": "expert_cloth_boots",
+      "XpReward": 40,
+      "RequiredKnowledgeLevel": 30,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 4
+        },
+        {
+          "ItemId": "wind_whisper",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "master_staff",
+      "XpReward": 150,
+      "RequiredKnowledgeLevel": 40,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 12
+        },
+        {
+          "ItemId": "earth_essence",
+          "Amount": 9
+        },
+        {
+          "ItemId": "heartwood",
+          "Amount": 6
+        }
+      ]
+    },
+    {
+      "OutputId": "master_scepter",
+      "XpReward": 150,
+      "RequiredKnowledgeLevel": 40,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 12
+        },
+        {
+          "ItemId": "earth_essence",
+          "Amount": 9
+        },
+        {
+          "ItemId": "heartwood",
+          "Amount": 6
+        }
+      ]
+    },
+    {
+      "OutputId": "master_tome",
+      "XpReward": 50,
+      "RequiredKnowledgeLevel": 40,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 4
+        },
+        {
+          "ItemId": "earth_essence",
           "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "master_orb",
+      "XpReward": 50,
+      "RequiredKnowledgeLevel": 40,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 4
         },
         {
-          "ItemId": "water_bead",
-          "Amount": 2
-        },
-        {
-          "ItemId": "wood",
+          "ItemId": "earth_essence",
           "Amount": 3
         }
       ]
     },
     {
-      "OutputId": "artisan_tome",
-      "XpReward": 34,
-      "RequiredKnowledgeLevel": 12,
+      "OutputId": "master_robe",
+      "XpReward": 150,
+      "RequiredKnowledgeLevel": 40,
       "Ingredients": [
         {
           "ItemId": "bolt_of_cloth",
-          "Amount": 2
+          "Amount": 12
         },
         {
-          "ItemId": "spirit_dust",
-          "Amount": 1
-        },
-        {
-          "ItemId": "water_bead",
-          "Amount": 1
-        },
-        {
-          "ItemId": "wood",
-          "Amount": 1
+          "ItemId": "earth_essence",
+          "Amount": 9
         }
       ]
     },
     {
-      "OutputId": "artisan_orb",
-      "XpReward": 34,
-      "RequiredKnowledgeLevel": 12,
+      "OutputId": "master_cloth_circlet",
+      "XpReward": 50,
+      "RequiredKnowledgeLevel": 40,
       "Ingredients": [
         {
           "ItemId": "bolt_of_cloth",
-          "Amount": 2
+          "Amount": 4
         },
         {
-          "ItemId": "spirit_dust",
-          "Amount": 1
-        },
-        {
-          "ItemId": "water_bead",
-          "Amount": 1
-        },
-        {
-          "ItemId": "wood",
-          "Amount": 1
+          "ItemId": "earth_essence",
+          "Amount": 3
         }
       ]
     },
     {
-      "OutputId": "artisan_cloth_circlet",
-      "XpReward": 23,
-      "RequiredKnowledgeLevel": 14,
+      "OutputId": "master_cloth_gloves",
+      "XpReward": 50,
+      "RequiredKnowledgeLevel": 40,
       "Ingredients": [
         {
           "ItemId": "bolt_of_cloth",
-          "Amount": 2
+          "Amount": 4
         },
         {
-          "ItemId": "spirit_dust",
-          "Amount": 1
-        },
-        {
-          "ItemId": "wind_whisper",
-          "Amount": 1
+          "ItemId": "earth_essence",
+          "Amount": 3
         }
       ]
     },
     {
-      "OutputId": "artisan_cloth_gloves",
-      "XpReward": 15,
-      "RequiredKnowledgeLevel": 14,
+      "OutputId": "master_cloth_pants",
+      "XpReward": 100,
+      "RequiredKnowledgeLevel": 40,
       "Ingredients": [
         {
           "ItemId": "bolt_of_cloth",
-          "Amount": 1
+          "Amount": 8
         },
         {
-          "ItemId": "spirit_dust",
-          "Amount": 1
-        },
-        {
-          "ItemId": "wind_whisper",
-          "Amount": 1
+          "ItemId": "earth_essence",
+          "Amount": 6
         }
       ]
     },
     {
-      "OutputId": "artisan_cloth_pants",
-      "XpReward": 38,
-      "RequiredKnowledgeLevel": 14,
+      "OutputId": "master_cloth_boots",
+      "XpReward": 50,
+      "RequiredKnowledgeLevel": 40,
       "Ingredients": [
         {
           "ItemId": "bolt_of_cloth",
-          "Amount": 2
+          "Amount": 4
         },
         {
-          "ItemId": "spirit_dust",
-          "Amount": 1
-        },
-        {
-          "ItemId": "wind_whisper",
-          "Amount": 1
+          "ItemId": "earth_essence",
+          "Amount": 3
         }
       ]
     },
     {
-      "OutputId": "artisan_cloth_boots",
-      "XpReward": 23,
-      "RequiredKnowledgeLevel": 14,
+      "OutputId": "grandmaster_staff",
+      "XpReward": 180,
+      "RequiredKnowledgeLevel": 50,
       "Ingredients": [
         {
           "ItemId": "bolt_of_cloth",
-          "Amount": 2
+          "Amount": 15
         },
         {
-          "ItemId": "spirit_dust",
-          "Amount": 1
+          "ItemId": "shadow_remnant",
+          "Amount": 9
         },
         {
-          "ItemId": "wind_whisper",
-          "Amount": 1
+          "ItemId": "heartwood",
+          "Amount": 6
         }
       ]
     },
     {
-      "OutputId": "masterwork_cloth_circlet",
-      "XpReward": 26,
-      "RequiredKnowledgeLevel": 14,
+      "OutputId": "grandmaster_scepter",
+      "XpReward": 180,
+      "RequiredKnowledgeLevel": 50,
       "Ingredients": [
         {
           "ItemId": "bolt_of_cloth",
-          "Amount": 1
+          "Amount": 15
         },
         {
-          "ItemId": "moonpetal",
-          "Amount": 1
+          "ItemId": "shadow_remnant",
+          "Amount": 9
+        },
+        {
+          "ItemId": "heartwood",
+          "Amount": 6
         }
       ]
     },
     {
-      "OutputId": "masterwork_cloth_gloves",
-      "XpReward": 17,
-      "RequiredKnowledgeLevel": 14,
+      "OutputId": "grandmaster_tome",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 50,
       "Ingredients": [
         {
           "ItemId": "bolt_of_cloth",
-          "Amount": 1
+          "Amount": 5
         },
         {
-          "ItemId": "moonpetal",
-          "Amount": 1
+          "ItemId": "shadow_remnant",
+          "Amount": 3
         }
       ]
     },
     {
-      "OutputId": "masterwork_cloth_pants",
-      "XpReward": 43,
-      "RequiredKnowledgeLevel": 14,
+      "OutputId": "grandmaster_orb",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 50,
       "Ingredients": [
         {
           "ItemId": "bolt_of_cloth",
-          "Amount": 2
+          "Amount": 5
         },
         {
-          "ItemId": "moonpetal",
-          "Amount": 1
+          "ItemId": "shadow_remnant",
+          "Amount": 3
         }
       ]
     },
     {
-      "OutputId": "masterwork_cloth_boots",
-      "XpReward": 26,
-      "RequiredKnowledgeLevel": 14,
+      "OutputId": "grandmaster_robe",
+      "XpReward": 180,
+      "RequiredKnowledgeLevel": 50,
       "Ingredients": [
         {
           "ItemId": "bolt_of_cloth",
-          "Amount": 1
+          "Amount": 15
         },
         {
-          "ItemId": "moonpetal",
-          "Amount": 1
+          "ItemId": "shadow_remnant",
+          "Amount": 9
+        }
+      ]
+    },
+    {
+      "OutputId": "grandmaster_cloth_circlet",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 50,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 5
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "grandmaster_cloth_gloves",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 50,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 5
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "grandmaster_cloth_pants",
+      "XpReward": 120,
+      "RequiredKnowledgeLevel": 50,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 10
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 6
+        }
+      ]
+    },
+    {
+      "OutputId": "grandmaster_cloth_boots",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 50,
+      "Ingredients": [
+        {
+          "ItemId": "bolt_of_cloth",
+          "Amount": 5
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 3
         }
       ]
     }
   ],
   "artificer_default": [
     {
-      "OutputId": "mana_ring",
-      "XpReward": 22,
-      "RequiredKnowledgeLevel": 5,
+      "OutputId": "apprentice_ring",
+      "XpReward": 10,
+      "RequiredKnowledgeLevel": 1,
       "Ingredients": [
         {
           "ItemId": "iron_ingot",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "apprentice_amulet",
+      "XpReward": 20,
+      "RequiredKnowledgeLevel": 1,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 4
+        }
+      ]
+    },
+    {
+      "OutputId": "apprentice_signet",
+      "XpReward": 10,
+      "RequiredKnowledgeLevel": 1,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_ring",
+      "XpReward": 20,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 3
+        },
+        {
+          "ItemId": "water_bead",
           "Amount": 1
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_amulet",
+      "XpReward": 40,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 6
         },
         {
           "ItemId": "water_bead",
@@ -909,13 +2538,191 @@
       ]
     },
     {
-      "OutputId": "soul_shard",
-      "XpReward": 30,
-      "RequiredKnowledgeLevel": 8,
+      "OutputId": "journeyman_signet",
+      "XpReward": 20,
+      "RequiredKnowledgeLevel": 10,
       "Ingredients": [
         {
           "ItemId": "iron_ingot",
+          "Amount": 3
+        },
+        {
+          "ItemId": "water_bead",
           "Amount": 1
+        }
+      ]
+    },
+    {
+      "OutputId": "adept_ring",
+      "XpReward": 30,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "silver_ingot",
+          "Amount": 3
+        },
+        {
+          "ItemId": "raw_garnet",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "adept_amulet",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "silver_ingot",
+          "Amount": 6
+        },
+        {
+          "ItemId": "raw_garnet",
+          "Amount": 4
+        }
+      ]
+    },
+    {
+      "OutputId": "adept_signet",
+      "XpReward": 30,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "silver_ingot",
+          "Amount": 3
+        },
+        {
+          "ItemId": "raw_garnet",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "expert_ring",
+      "XpReward": 40,
+      "RequiredKnowledgeLevel": 30,
+      "Ingredients": [
+        {
+          "ItemId": "silver_ingot",
+          "Amount": 4
+        },
+        {
+          "ItemId": "raw_garnet",
+          "Amount": 2
+        },
+        {
+          "ItemId": "earth_essence",
+          "Amount": 1
+        }
+      ]
+    },
+    {
+      "OutputId": "expert_amulet",
+      "XpReward": 80,
+      "RequiredKnowledgeLevel": 30,
+      "Ingredients": [
+        {
+          "ItemId": "silver_ingot",
+          "Amount": 8
+        },
+        {
+          "ItemId": "raw_garnet",
+          "Amount": 4
+        },
+        {
+          "ItemId": "earth_essence",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "expert_signet",
+      "XpReward": 40,
+      "RequiredKnowledgeLevel": 30,
+      "Ingredients": [
+        {
+          "ItemId": "silver_ingot",
+          "Amount": 4
+        },
+        {
+          "ItemId": "raw_garnet",
+          "Amount": 2
+        },
+        {
+          "ItemId": "earth_essence",
+          "Amount": 1
+        }
+      ]
+    },
+    {
+      "OutputId": "master_ring",
+      "XpReward": 50,
+      "RequiredKnowledgeLevel": 40,
+      "Ingredients": [
+        {
+          "ItemId": "mithril_ingot",
+          "Amount": 4
+        },
+        {
+          "ItemId": "raw_garnet",
+          "Amount": 3
+        },
+        {
+          "ItemId": "spirit_dust",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "master_amulet",
+      "XpReward": 100,
+      "RequiredKnowledgeLevel": 40,
+      "Ingredients": [
+        {
+          "ItemId": "mithril_ingot",
+          "Amount": 8
+        },
+        {
+          "ItemId": "raw_garnet",
+          "Amount": 6
+        },
+        {
+          "ItemId": "spirit_dust",
+          "Amount": 4
+        }
+      ]
+    },
+    {
+      "OutputId": "master_signet",
+      "XpReward": 50,
+      "RequiredKnowledgeLevel": 40,
+      "Ingredients": [
+        {
+          "ItemId": "mithril_ingot",
+          "Amount": 4
+        },
+        {
+          "ItemId": "raw_garnet",
+          "Amount": 3
+        },
+        {
+          "ItemId": "spirit_dust",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "grandmaster_ring",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 50,
+      "Ingredients": [
+        {
+          "ItemId": "mithril_ingot",
+          "Amount": 5
+        },
+        {
+          "ItemId": "raw_garnet",
+          "Amount": 3
         },
         {
           "ItemId": "shadow_remnant",
@@ -924,157 +2731,40 @@
       ]
     },
     {
-      "OutputId": "imbued_ring",
-      "XpReward": 35,
-      "RequiredKnowledgeLevel": 10,
+      "OutputId": "grandmaster_amulet",
+      "XpReward": 120,
+      "RequiredKnowledgeLevel": 50,
       "Ingredients": [
         {
-          "ItemId": "iron_ingot",
-          "Amount": 2
-        },
-        {
-          "ItemId": "earth_essence",
-          "Amount": 2
-        }
-      ]
-    },
-    {
-      "OutputId": "crystal_focus_band",
-      "XpReward": 50,
-      "RequiredKnowledgeLevel": 12,
-      "Ingredients": [
-        {
-          "ItemId": "iron_ingot",
-          "Amount": 2
-        },
-        {
-          "ItemId": "earth_essence",
-          "Amount": 2
-        },
-        {
-          "ItemId": "spirit_dust",
-          "Amount": 1
-        }
-      ]
-    },
-    {
-      "OutputId": "champions_seal",
-      "XpReward": 125,
-      "RequiredKnowledgeLevel": 10,
-      "Ingredients": [
-        {
-          "ItemId": "iron_ingot",
-          "Amount": 3
-        },
-        {
-          "ItemId": "earth_essence",
-          "Amount": 3
-        },
-        {
-          "ItemId": "beast_fang",
-          "Amount": 2
-        }
-      ]
-    },
-    {
-      "OutputId": "focus_crystal",
-      "XpReward": 135,
-      "RequiredKnowledgeLevel": 12,
-      "Ingredients": [
-        {
-          "ItemId": "iron_ingot",
-          "Amount": 2
-        },
-        {
-          "ItemId": "spirit_dust",
-          "Amount": 3
-        },
-        {
-          "ItemId": "water_bead",
-          "Amount": 2
-        }
-      ]
-    },
-    {
-      "OutputId": "garnet_signet",
-      "XpReward": 160,
-      "RequiredKnowledgeLevel": 14,
-      "Ingredients": [
-        {
-          "ItemId": "silver_ingot",
-          "Amount": 2
+          "ItemId": "mithril_ingot",
+          "Amount": 10
         },
         {
           "ItemId": "raw_garnet",
+          "Amount": 6
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 4
+        }
+      ]
+    },
+    {
+      "OutputId": "grandmaster_signet",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 50,
+      "Ingredients": [
+        {
+          "ItemId": "mithril_ingot",
+          "Amount": 5
+        },
+        {
+          "ItemId": "raw_garnet",
+          "Amount": 3
+        },
+        {
+          "ItemId": "shadow_remnant",
           "Amount": 2
-        }
-      ]
-    },
-    {
-      "OutputId": "artisan_ring",
-      "XpReward": 13,
-      "RequiredKnowledgeLevel": 10,
-      "Ingredients": [
-        {
-          "ItemId": "iron_ingot",
-          "Amount": 1
-        },
-        {
-          "ItemId": "earth_essence",
-          "Amount": 1
-        },
-        {
-          "ItemId": "beast_fang",
-          "Amount": 1
-        }
-      ]
-    },
-    {
-      "OutputId": "artisan_signet",
-      "XpReward": 13,
-      "RequiredKnowledgeLevel": 10,
-      "Ingredients": [
-        {
-          "ItemId": "iron_ingot",
-          "Amount": 1
-        },
-        {
-          "ItemId": "earth_essence",
-          "Amount": 1
-        },
-        {
-          "ItemId": "beast_fang",
-          "Amount": 1
-        }
-      ]
-    },
-    {
-      "OutputId": "masterwork_amulet",
-      "XpReward": 64,
-      "RequiredKnowledgeLevel": 14,
-      "Ingredients": [
-        {
-          "ItemId": "silver_ingot",
-          "Amount": 1
-        },
-        {
-          "ItemId": "raw_garnet",
-          "Amount": 1
-        }
-      ]
-    },
-    {
-      "OutputId": "masterwork_ring",
-      "XpReward": 16,
-      "RequiredKnowledgeLevel": 14,
-      "Ingredients": [
-        {
-          "ItemId": "silver_ingot",
-          "Amount": 1
-        },
-        {
-          "ItemId": "raw_garnet",
-          "Amount": 1
         }
       ]
     }
@@ -1105,7 +2795,7 @@
     {
       "OutputId": "t2_healing_potion",
       "XpReward": 15,
-      "RequiredKnowledgeLevel": 8,
+      "RequiredKnowledgeLevel": 20,
       "Ingredients": [
         {
           "ItemId": "moonpetal",
@@ -1120,7 +2810,7 @@
     {
       "OutputId": "t2_mana_potion",
       "XpReward": 15,
-      "RequiredKnowledgeLevel": 8,
+      "RequiredKnowledgeLevel": 20,
       "Ingredients": [
         {
           "ItemId": "glowcap",
@@ -1135,7 +2825,7 @@
     {
       "OutputId": "t3_healing_potion",
       "XpReward": 30,
-      "RequiredKnowledgeLevel": 15,
+      "RequiredKnowledgeLevel": 40,
       "Ingredients": [
         {
           "ItemId": "frostbloom",
@@ -1150,7 +2840,7 @@
     {
       "OutputId": "t3_mana_potion",
       "XpReward": 30,
-      "RequiredKnowledgeLevel": 15,
+      "RequiredKnowledgeLevel": 40,
       "Ingredients": [
         {
           "ItemId": "frostbloom",

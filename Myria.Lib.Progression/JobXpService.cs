@@ -50,11 +50,13 @@ namespace Myria.Lib.Core.Services
 
         /// <summary>
         /// Knowledge-level gates controlling maximum equipment upgrade levels.
-        /// Must be sorted ascending by Level. Default: (10,4),(30,6),(60,8),(100,10).
+        /// Must be sorted ascending by Level. v0.3 (user 2026-11-29): +3 at 10, +4 at 30, +5 at 50 - the
+        /// knowledge quests now reach 50, and the balance was tuned on +2 gear, so the steps up to the
+        /// level-50 cap stay small; the higher gates wait for a higher cap.
         /// </summary>
         public static (int Level, int MaxUpgrade)[] UpgradeGates { get; set; } =
         {
-            (10, 4), (30, 6), (60, 8), (100, 10)
+            (10, 3), (30, 4), (50, 5), (75, 7), (100, 10)
         };
 
         // ── XP calculations ───────────────────────────────────────────────────────
@@ -141,8 +143,16 @@ namespace Myria.Lib.Core.Services
         {
             int clamped = Math.Clamp(level, 1, MaxLevel);
             double t = (clamped - 1) / (double)(MaxLevel - 1);
-            return 1.0 + MaxSkillBonus * Math.Pow(t, CraftQualityExponent);
+            return 1.0 + CraftQualityMaxBonus * Math.Pow(t, CraftQualityExponent);
         }
+
+        /// <summary>
+        /// Craft quality at <see cref="MaxLevel"/> is 1 + this. v0.3: crafted gear is the shop gear of
+        /// its tier at quality 1 (crafting level 1), so 0.72 puts a crafter at the level-50 cap at
+        /// ~x1.25 - between the Rare (~x1.15) and Epic (~x1.3) dungeon sets of the same level. (It used
+        /// to share MaxSkillBonus = 2, which would have made capped crafted gear outclass Epic sets.)
+        /// </summary>
+        public static double CraftQualityMaxBonus { get; set; } = 0.72;
 
         /// <summary>Shape of <see cref="GetCraftQuality"/>: 1 = linear, higher = slower early growth.</summary>
         public static double CraftQualityExponent { get; set; } = 1.5;
