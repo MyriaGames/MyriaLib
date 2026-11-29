@@ -142,6 +142,9 @@
     "type": 1,
     "services": [
       "shop_general"
+    ],
+    "itemNames": [
+      "merchant_seal"
     ]
   },
   {
