@@ -103,6 +103,34 @@ namespace Myria.Lib.Core.Services.Manager
                 quest.Status = QuestStatus.Completed;
         }
 
+        /// <summary>
+        /// Takes a quest's required items out of the bag on hand-in (never from the equipment slots -
+        /// those aren't in Inventory.Items, and item progress doesn't count them either). Equipment
+        /// goes lowest upgrade level / quality first, so a +7 piece isn't handed in while a +0 one is
+        /// in the bag. Hand-ins used to pay out while the player kept the items, and one stack could
+        /// serve several quests. Call after <see cref="ObjectivesMet"/> confirmed the items are there.
+        /// </summary>
+        public static void ConsumeRequiredItems(Character character, Quest quest)
+        {
+            foreach (var (itemId, amount) in quest.RequiredItems)
+            {
+                int remaining = amount;
+                var stacks = character.Inventory.Items
+                    .Where(i => i.Id == itemId)
+                    .OrderBy(i => (i as Myria.Lib.Core.Entities.Items.EquipmentItem)?.UpgradeLevel ?? 0)
+                    .ThenBy(i => (i as Myria.Lib.Core.Entities.Items.EquipmentItem)?.CraftQuality ?? 1f)
+                    .ToList();
+                foreach (var stack in stacks)
+                {
+                    if (remaining <= 0) break;
+                    int take = Math.Min(stack.StackSize, remaining);
+                    remaining -= take;
+                    if (take == stack.StackSize) character.Inventory.RemoveItem(stack);
+                    else stack.StackSize -= take;
+                }
+            }
+        }
+
         /// <summary>True when every kill and item objective of <paramref name="quest"/> is met.</summary>
         public static bool ObjectivesMet(Quest quest) =>
             quest.RequiredKills.All(rk => quest.KillProgress.TryGetValue(rk.Key, out int kills) && kills >= rk.Value) &&

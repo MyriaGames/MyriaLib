@@ -102,12 +102,17 @@ namespace Myria.Lib.Core.Services.Manager
             character.LastClassChanged = DateTime.UtcNow;
             Myria.Lib.Core.Systems.GameEvents.FireClassChanged(character, oldClass, cls);
 
-            // In-group XP transfer: same group → new class gains 50% of old class XP.
+            // In-group XP transfer: same group → half of the old class's XP moves to the new class.
+            // It used to be copied (the old class kept all of it), so switching back and forth within
+            // a group every cooldown created class XP from nothing.
             if (GetClassGroup(oldClass).Equals(GetClassGroup(cls), StringComparison.OrdinalIgnoreCase))
             {
                 long transfer = GetClassXp(character, oldClass) / 2;
                 if (transfer > 0)
+                {
+                    character.ClassXp[oldClass] = GetClassXp(character, oldClass) - transfer;
                     character.ClassXp[cls] = GetClassXp(character, cls) + transfer;
+                }
             }
 
             if (character.StashedCombinedSkills.TryGetValue(cls, out var stashedCombined))

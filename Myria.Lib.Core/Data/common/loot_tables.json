@@ -34,5 +34,12 @@
     "drops": [
       { "itemId": "beast_flesh", "dropChance": 0.7 }
     ]
+  },
+  {
+    "monsterType": "Undead",
+    "drops": [
+      { "itemId": "shadow_remnant", "dropChance": 0.5 },
+      { "itemId": "spirit_dust", "dropChance": 0.3 }
+    ]
   }
 ]
