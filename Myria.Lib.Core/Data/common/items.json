@@ -199,7 +199,7 @@
       "Hunter"
     ],
     "BaseBonusATK": 48,
-    "BaseBonusAim": 12,
+    "BaseBonusAim": 20,
     "TwoHanded": true
   },
   {
@@ -674,7 +674,7 @@
       "SoulsKnight"
     ],
     "BaseBonusATK": 54,
-    "BaseBonusAim": 5,
+    "BaseBonusAim": 15,
     "MaxStackSize": 1,
     "Rarity": "Common"
   },
@@ -690,7 +690,7 @@
       "Barbarian"
     ],
     "BaseBonusATK": 72,
-    "BaseBonusAim": 6,
+    "BaseBonusAim": 20,
     "MaxStackSize": 1,
     "Rarity": "Common",
     "TwoHanded": true
@@ -707,7 +707,7 @@
       "Fighter"
     ],
     "BaseBonusATK": 18,
-    "BaseBonusAim": 2,
+    "BaseBonusAim": 5,
     "MaxStackSize": 1,
     "Rarity": "Common"
   },
@@ -724,7 +724,7 @@
       "SoulsKnight"
     ],
     "BaseBonusDEF": 7,
-    "BaseBonusAim": 2,
+    "BaseBonusAim": 5,
     "BaseBonusHP": 36,
     "BaseBonusMDEF": 3,
     "MaxStackSize": 1,
@@ -765,7 +765,7 @@
       "SoulsKnight"
     ],
     "BaseBonusDEF": 7,
-    "BaseBonusAim": 2,
+    "BaseBonusAim": 5,
     "BaseBonusHP": 36,
     "BaseBonusMDEF": 3,
     "MaxStackSize": 1,
@@ -786,7 +786,7 @@
       "SoulsKnight"
     ],
     "BaseBonusDEF": 5,
-    "BaseBonusAim": 3,
+    "BaseBonusAim": 10,
     "BaseBonusHP": 24,
     "BaseBonusMDEF": 2,
     "MaxStackSize": 1,
@@ -947,7 +947,7 @@
       "Hunter"
     ],
     "BaseBonusDEF": 4,
-    "BaseBonusAim": 2,
+    "BaseBonusAim": 5,
     "BaseBonusMDEF": 2,
     "BaseBonusHP": 21,
     "MaxStackSize": 1,
@@ -967,7 +967,7 @@
       "Hunter"
     ],
     "BaseBonusDEF": 3,
-    "BaseBonusAim": 3,
+    "BaseBonusAim": 10,
     "BaseBonusMDEF": 1,
     "BaseBonusHP": 14,
     "MaxStackSize": 1,
@@ -1059,7 +1059,7 @@
       "RunicMage"
     ],
     "BaseBonusDEF": 4,
-    "BaseBonusAim": 2,
+    "BaseBonusAim": 5,
     "BaseBonusMDEF": 5,
     "BaseBonusMP": 8,
     "BaseBonusHP": 32,
@@ -1082,7 +1082,7 @@
       "RunicMage"
     ],
     "BaseBonusDEF": 3,
-    "BaseBonusAim": 3,
+    "BaseBonusAim": 10,
     "BaseBonusMDEF": 4,
     "BaseBonusMP": 6,
     "BaseBonusHP": 21,
@@ -1152,7 +1152,7 @@
       "SoulsKnight"
     ],
     "BaseBonusHP": 13,
-    "BaseBonusAim": 1,
+    "BaseBonusAim": 2,
     "BaseBonusMP": 5,
     "MaxStackSize": 1,
     "Rarity": "Common"
@@ -1176,7 +1176,7 @@
       "SoulsKnight"
     ],
     "BaseBonusHP": 50,
-    "BaseBonusAim": 1,
+    "BaseBonusAim": 3,
     "BaseBonusMP": 18,
     "MaxStackSize": 1,
     "Rarity": "Common"
@@ -1204,7 +1204,7 @@
       "RunicMage"
     ],
     "BaseBonusHP": 13,
-    "BaseBonusAim": 1,
+    "BaseBonusAim": 2,
     "BaseBonusMP": 5,
     "MaxStackSize": 1,
     "Rarity": "Common"
@@ -4457,7 +4457,7 @@
     ],
     "BaseBonusATK": 41,
     "BaseBonusDEX": 6,
-    "BaseBonusAim": 5,
+    "BaseBonusAim": 15,
     "MaxStackSize": 1,
     "Rarity": "Common"
   },
@@ -4474,7 +4474,7 @@
     ],
     "BaseBonusATK": 14,
     "BaseBonusDEX": 2,
-    "BaseBonusAim": 2,
+    "BaseBonusAim": 5,
     "MaxStackSize": 1,
     "Rarity": "Common"
   },
@@ -4492,7 +4492,7 @@
       "RunicMage"
     ],
     "BaseBonusMATK": 64,
-    "BaseBonusAim": 6,
+    "BaseBonusAim": 20,
     "BaseBonusSPR": 8,
     "MaxStackSize": 1,
     "Rarity": "Common",
@@ -4511,7 +4511,7 @@
       "ElementalMage"
     ],
     "BaseBonusMATK": 48,
-    "BaseBonusAim": 5,
+    "BaseBonusAim": 15,
     "BaseBonusSPR": 6,
     "MaxStackSize": 1,
     "Rarity": "Common"
@@ -4528,7 +4528,7 @@
       "Cleric"
     ],
     "BaseBonusMATK": 16,
-    "BaseBonusAim": 2,
+    "BaseBonusAim": 5,
     "BaseBonusSPR": 4,
     "MaxStackSize": 1,
     "Rarity": "Common"
@@ -4545,7 +4545,7 @@
       "ElementalMage"
     ],
     "BaseBonusMATK": 16,
-    "BaseBonusAim": 2,
+    "BaseBonusAim": 5,
     "MaxStackSize": 1,
     "Rarity": "Common"
   },

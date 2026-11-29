@@ -7,12 +7,12 @@
     "Level": 10,
     "Exp": 85,
     "Stats": {
-      "Strength": 101,
+      "Strength": 237,
       "Dexterity": 110,
-      "Endurance": 86,
-      "Intelligence": 86,
-      "Spirit": 94,
-      "BaseHealth": 36,
+      "Endurance": 202,
+      "Intelligence": 202,
+      "Spirit": 221,
+      "BaseHealth": 85,
       "BaseMana": 0
     },
     "RespawnSeconds": 5.5
@@ -25,12 +25,12 @@
     "Level": 11,
     "Exp": 95,
     "Stats": {
-      "Strength": 166,
+      "Strength": 264,
       "Dexterity": 45,
-      "Endurance": 159,
-      "Intelligence": 43,
-      "Spirit": 72,
-      "BaseHealth": 79,
+      "Endurance": 253,
+      "Intelligence": 68,
+      "Spirit": 114,
+      "BaseHealth": 126,
       "BaseMana": 0
     },
     "RespawnSeconds": 5.6
@@ -43,12 +43,12 @@
     "Level": 14,
     "Exp": 126,
     "Stats": {
-      "Strength": 44,
+      "Strength": 93,
       "Dexterity": 138,
-      "Endurance": 73,
-      "Intelligence": 197,
-      "Spirit": 233,
-      "BaseHealth": 41,
+      "Endurance": 154,
+      "Intelligence": 416,
+      "Spirit": 492,
+      "BaseHealth": 87,
       "BaseMana": 55
     },
     "RespawnSeconds": 6.1
@@ -61,12 +61,12 @@
     "Level": 10,
     "Exp": 82,
     "Stats": {
-      "Strength": 79,
+      "Strength": 221,
       "Dexterity": 145,
-      "Endurance": 65,
-      "Intelligence": 50,
-      "Spirit": 79,
-      "BaseHealth": 26,
+      "Endurance": 182,
+      "Intelligence": 140,
+      "Spirit": 221,
+      "BaseHealth": 73,
       "BaseMana": 0
     },
     "RespawnSeconds": 5.5
@@ -79,12 +79,12 @@
     "Level": 12,
     "Exp": 108,
     "Stats": {
-      "Strength": 130,
+      "Strength": 256,
       "Dexterity": 80,
-      "Endurance": 123,
-      "Intelligence": 145,
-      "Spirit": 127,
-      "BaseHealth": 58,
+      "Endurance": 242,
+      "Intelligence": 286,
+      "Spirit": 250,
+      "BaseHealth": 114,
       "BaseMana": 20
     },
     "RespawnSeconds": 5.8
@@ -97,12 +97,12 @@
     "Level": 13,
     "Exp": 118,
     "Stats": {
-      "Strength": 167,
+      "Strength": 291,
       "Dexterity": 82,
-      "Endurance": 157,
-      "Intelligence": 80,
-      "Spirit": 73,
-      "BaseHealth": 73,
+      "Endurance": 273,
+      "Intelligence": 139,
+      "Spirit": 127,
+      "BaseHealth": 127,
       "BaseMana": 0
     },
     "RespawnSeconds": 6
@@ -115,12 +115,12 @@
     "Level": 5,
     "Exp": 42,
     "Stats": {
-      "Strength": 89,
+      "Strength": 81,
       "Dexterity": 48,
-      "Endurance": 50,
-      "Intelligence": 50,
-      "Spirit": 70,
-      "BaseHealth": 71,
+      "Endurance": 46,
+      "Intelligence": 46,
+      "Spirit": 64,
+      "BaseHealth": 65,
       "BaseMana": 20
     },
     "RespawnSeconds": 4.8
@@ -133,12 +133,12 @@
     "Level": 6,
     "Exp": 51,
     "Stats": {
-      "Strength": 128,
+      "Strength": 115,
       "Dexterity": 76,
-      "Endurance": 70,
-      "Intelligence": 93,
-      "Spirit": 64,
-      "BaseHealth": 28,
+      "Endurance": 63,
+      "Intelligence": 84,
+      "Spirit": 58,
+      "BaseHealth": 25,
       "BaseMana": 10
     },
     "RespawnSeconds": 4.9
@@ -151,12 +151,12 @@
     "Level": 7,
     "Exp": 56,
     "Stats": {
-      "Strength": 83,
+      "Strength": 81,
       "Dexterity": 102,
-      "Endurance": 90,
-      "Intelligence": 77,
-      "Spirit": 109,
-      "BaseHealth": 43,
+      "Endurance": 87,
+      "Intelligence": 75,
+      "Spirit": 106,
+      "BaseHealth": 42,
       "BaseMana": 20
     },
     "RespawnSeconds": 5
@@ -169,12 +169,12 @@
     "Level": 8,
     "Exp": 71,
     "Stats": {
-      "Strength": 95,
+      "Strength": 78,
       "Dexterity": 82,
-      "Endurance": 110,
-      "Intelligence": 149,
-      "Spirit": 133,
-      "BaseHealth": 50,
+      "Endurance": 90,
+      "Intelligence": 122,
+      "Spirit": 109,
+      "BaseHealth": 41,
       "BaseMana": 40
     },
     "RespawnSeconds": 5.2
@@ -187,12 +187,12 @@
     "Level": 9,
     "Exp": 76,
     "Stats": {
-      "Strength": 134,
+      "Strength": 109,
       "Dexterity": 104,
-      "Endurance": 126,
-      "Intelligence": 126,
-      "Spirit": 135,
-      "BaseHealth": 50,
+      "Endurance": 102,
+      "Intelligence": 102,
+      "Spirit": 109,
+      "BaseHealth": 41,
       "BaseMana": 30
     },
     "RespawnSeconds": 5.4
@@ -435,12 +435,12 @@
     "Level": 10,
     "Exp": 92,
     "Stats": {
-      "Strength": 137,
+      "Strength": 211,
       "Dexterity": 155,
-      "Endurance": 115,
-      "Intelligence": 94,
-      "Spirit": 122,
-      "BaseHealth": 46,
+      "Endurance": 177,
+      "Intelligence": 145,
+      "Spirit": 188,
+      "BaseHealth": 71,
       "BaseMana": 0
     },
     "RespawnSeconds": 5.5
@@ -453,12 +453,12 @@
     "Level": 12,
     "Exp": 108,
     "Stats": {
-      "Strength": 138,
+      "Strength": 237,
       "Dexterity": 60,
-      "Endurance": 159,
-      "Intelligence": 116,
-      "Spirit": 130,
-      "BaseHealth": 101,
+      "Endurance": 273,
+      "Intelligence": 200,
+      "Spirit": 224,
+      "BaseHealth": 174,
       "BaseMana": 25
     },
     "RespawnSeconds": 5.8
@@ -471,12 +471,12 @@
     "Level": 14,
     "Exp": 124,
     "Stats": {
-      "Strength": 182,
+      "Strength": 317,
       "Dexterity": 120,
-      "Endurance": 146,
-      "Intelligence": 109,
-      "Spirit": 116,
-      "BaseHealth": 80,
+      "Endurance": 254,
+      "Intelligence": 190,
+      "Spirit": 202,
+      "BaseHealth": 139,
       "BaseMana": 0
     },
     "RespawnSeconds": 6.1
@@ -489,12 +489,12 @@
     "Level": 15,
     "Exp": 132,
     "Stats": {
-      "Strength": 153,
+      "Strength": 323,
       "Dexterity": 145,
-      "Endurance": 153,
-      "Intelligence": 110,
-      "Spirit": 117,
-      "BaseHealth": 66,
+      "Endurance": 323,
+      "Intelligence": 232,
+      "Spirit": 247,
+      "BaseHealth": 139,
       "BaseMana": 0
     },
     "RespawnSeconds": 6.2
@@ -507,12 +507,12 @@
     "Level": 17,
     "Exp": 148,
     "Stats": {
-      "Strength": 161,
+      "Strength": 325,
       "Dexterity": 185,
-      "Endurance": 139,
-      "Intelligence": 139,
-      "Spirit": 139,
-      "BaseHealth": 73,
+      "Endurance": 281,
+      "Intelligence": 281,
+      "Spirit": 281,
+      "BaseHealth": 147,
       "BaseMana": 10
     },
     "RespawnSeconds": 6.6
@@ -525,12 +525,12 @@
     "Level": 19,
     "Exp": 166,
     "Stats": {
-      "Strength": 207,
+      "Strength": 437,
       "Dexterity": 90,
-      "Endurance": 236,
-      "Intelligence": 103,
-      "Spirit": 111,
-      "BaseHealth": 133,
+      "Endurance": 498,
+      "Intelligence": 217,
+      "Spirit": 234,
+      "BaseHealth": 281,
       "BaseMana": 0
     },
     "RespawnSeconds": 6.8
@@ -543,12 +543,12 @@
     "Level": 22,
     "Exp": 195,
     "Stats": {
-      "Strength": 89,
+      "Strength": 336,
       "Dexterity": 160,
-      "Endurance": 141,
-      "Intelligence": 223,
-      "Spirit": 246,
-      "BaseHealth": 82,
+      "Endurance": 532,
+      "Intelligence": 841,
+      "Spirit": 927,
+      "BaseHealth": 309,
       "BaseMana": 130
     },
     "RespawnSeconds": 7.3
@@ -561,12 +561,12 @@
     "Level": 26,
     "Exp": 232,
     "Stats": {
-      "Strength": 256,
+      "Strength": 868,
       "Dexterity": 240,
-      "Endurance": 218,
-      "Intelligence": 271,
-      "Spirit": 256,
-      "BaseHealth": 105,
+      "Endurance": 739,
+      "Intelligence": 919,
+      "Spirit": 868,
+      "BaseHealth": 356,
       "BaseMana": 60
     },
     "RespawnSeconds": 7.9
@@ -755,12 +755,12 @@
     "Level": 13,
     "Exp": 115,
     "Stats": {
-      "Strength": 152,
+      "Strength": 254,
       "Dexterity": 70,
-      "Endurance": 182,
-      "Intelligence": 94,
-      "Spirit": 109,
-      "BaseHealth": 102,
+      "Endurance": 304,
+      "Intelligence": 157,
+      "Spirit": 182,
+      "BaseHealth": 170,
       "BaseMana": 0
     },
     "RespawnSeconds": 6
@@ -773,12 +773,12 @@
     "Level": 16,
     "Exp": 140,
     "Stats": {
-      "Strength": 190,
+      "Strength": 365,
       "Dexterity": 160,
-      "Endurance": 146,
-      "Intelligence": 117,
-      "Spirit": 117,
-      "BaseHealth": 73,
+      "Endurance": 280,
+      "Intelligence": 225,
+      "Spirit": 225,
+      "BaseHealth": 140,
       "BaseMana": 0
     },
     "RespawnSeconds": 6.4
@@ -791,12 +791,12 @@
     "Level": 18,
     "Exp": 162,
     "Stats": {
-      "Strength": 213,
+      "Strength": 392,
       "Dexterity": 135,
-      "Endurance": 191,
-      "Intelligence": 177,
-      "Spirit": 155,
-      "BaseHealth": 96,
+      "Endurance": 351,
+      "Intelligence": 326,
+      "Spirit": 285,
+      "BaseHealth": 177,
       "BaseMana": 30
     },
     "RespawnSeconds": 6.7
@@ -917,12 +917,12 @@
     "Level": 5,
     "Exp": 40,
     "Stats": {
-      "Strength": 92,
+      "Strength": 79,
       "Dexterity": 75,
-      "Endurance": 71,
-      "Intelligence": 50,
-      "Spirit": 68,
-      "BaseHealth": 31,
+      "Endurance": 61,
+      "Intelligence": 43,
+      "Spirit": 58,
+      "BaseHealth": 27,
       "BaseMana": 0
     },
     "RespawnSeconds": 4.8
