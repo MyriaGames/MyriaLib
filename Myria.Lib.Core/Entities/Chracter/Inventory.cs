@@ -112,6 +112,15 @@ namespace Myria.Lib.Core.Entities.Characters
             }
             var previous = character.Equipped.GetValueOrDefault(slot);
             var offHand = equipment.SlotType == EquipmentType.Weapon && equipment.TwoHanded ? character.OffHandSlot : null;
+            // The new piece frees one bag slot; the old piece and an off-hand pushed out by a
+            // two-hander both need one. Refuse up front - AddItem failing afterwards deleted the
+            // off-hand (CON-001).
+            int returning = (previous != null ? 1 : 0) + (offHand != null ? 1 : 0);
+            if (returning > 0 && Items.Count - 1 + returning > Capacity)
+            {
+                reason = "inventory_full";
+                return false;
+            }
             character.Equipped[slot] = equipment;
             RemoveItem(equipment);
             if (previous != null) AddItem(previous, character);

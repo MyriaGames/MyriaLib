@@ -101,6 +101,29 @@ public class EquipmentSlotTests
     }
 
     [Fact]
+    public void ATwoHander_WithAFullBag_IsRefused_InsteadOfDeletingTheOffHand()
+    {
+        // CON-001: the two-hander frees one slot, the old weapon takes it, and the off-hand used to vanish.
+        var c = Hero("Fighter");
+        var oldWeapon = Piece("siltshell_cleaver");
+        var hatchet = Piece("siltshell_hatchet");
+        c.Inventory.Items.AddRange(new Item[] { oldWeapon, hatchet });
+        Assert.True(c.Inventory.SwapEquipment(oldWeapon, c, out _));
+        Assert.True(c.Inventory.SwapEquipment(hatchet, c, out _));
+
+        var bigOne = Piece("siltshell_greataxe");
+        bigOne.AllowedClasses = new() { "Fighter" };
+        c.Inventory.Items.Add(bigOne);
+        while (c.Inventory.Items.Count < c.Inventory.Capacity) c.Inventory.Items.Add(Piece("siltshell_shield"));
+
+        Assert.False(c.Inventory.SwapEquipment(bigOne, c, out var reason));
+        Assert.Equal("inventory_full", reason);
+        Assert.Same(oldWeapon, c.WeaponSlot);
+        Assert.Same(hatchet, c.OffHandSlot);
+        Assert.Contains(bigOne, c.Inventory.Items);
+    }
+
+    [Fact]
     public void ArmorPieces_GoIntoTheirOwnSlots()
     {
         var c = Hero("Knight");
