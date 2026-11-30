@@ -1171,13 +1171,17 @@
     "UpgradeCategory": "artificer",
     "AllowedClasses": [
       "Knight",
-      "Fighter",
       "Barbarian",
-      "Cleric",
+      "Fighter",
+      "SoulsKnight",
+      "Rogue",
       "Archer",
       "Hunter",
-      "Rogue",
-      "SoulsKnight"
+      "Cleric",
+      "ArcanMage",
+      "ElementalMage",
+      "Druid",
+      "RunicMage"
     ],
     "BaseBonusHP": 50,
     "BaseBonusAim": 3,

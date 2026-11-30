@@ -1,4 +1,6 @@
 using Myria.Lib.Core.Entities.Characters;
+using Myria.Lib.Core.Entities.Items;
+using Myria.Lib.Core.Systems.Enums;
 using Myria.Lib.Core.Services.Builder;
 using System.Text.Json;
 
@@ -35,12 +37,21 @@ namespace Myria.Lib.Core.Services.Manager
             _starterItems = new(starterItemsByClass, StringComparer.OrdinalIgnoreCase);
         }
 
+        /// <summary>Puts the class's starting gear on the character - worn when its class may use it and its
+        /// slot is still free (since v0.3 that's a full set of nine pieces), otherwise into the bag.</summary>
         public static void GrantStartingEquipment(Character character)
         {
             if (!_starterItems.TryGetValue(character.Class, out var itemIds)) return;
             foreach (var id in itemIds)
-                if (ItemFactory.TryCreateItem(id, out var item) && item != null)
+            {
+                if (!ItemFactory.TryCreateItem(id, out var item) || item == null) continue;
+                if (item is EquipmentItem piece && piece.FitsClass(character) && piece.MeetsLevel(character)
+                    && character.EquipSlotFor(piece) is { } slot && character.InSlot(slot) is null
+                    && !(slot == EquipmentType.OffHand && character.WeaponSlot is { TwoHanded: true }))
+                    character.Equip(piece, slot);
+                else
                     character.Inventory.AddItem(item, character);
+            }
         }
 
         private sealed class StartingItemEntry
