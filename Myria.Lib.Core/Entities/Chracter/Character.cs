@@ -46,39 +46,8 @@ namespace Myria.Lib.Core.Entities.Characters
         public int? LastHealerRoomId { get; set; } = null;
         public Dictionary<int, DateTime> RoomGatheringStatus { get; set; } = new();
 
-        /// <summary>
-        /// Level breakpoints for <see cref="SkillSlotCount"/>. Base is 1 slot; each entry raises
-        /// the cap once Level reaches it. Pass entries sorted ascending by level — mirrors the
-        /// shape and the same ordering assumption as JobXpService.GatherBonusThresholds/
-        /// UpgradeGates. A mod or a differently-paced game can replace this instead of being stuck
-        /// with a hardcoded curve.
-        /// </summary>
-        public static (int Level, int Slots)[] SkillSlotBreakpoints { get; set; } =
-        {
-            (3, 2), (9, 3), (18, 4), (27, 5), (36, 6), (45, 7), (54, 8), (63, 9), (72, 10)
-        };
-
-        private static int ResolveSlotCount(int level)
-        {
-            int slots = 1;
-            foreach (var (breakLevel, breakSlots) in SkillSlotBreakpoints)
-                if (level >= breakLevel) slots = breakSlots;
-            return slots;
-        }
-
-        // ── Combat Skill Slots ────────────────────────────────────────────────────
-        /// <summary>
-        /// The ordered list of skills configured for the combat skill bar.
-        /// Only slotted skills appear during a fight. Capped by <see cref="SkillSlotCount"/>.
-        /// </summary>
-        public List<SkillSlot> SkillSlots { get; set; } = new();
-
-        /// <summary>
-        /// Maximum number of skills the player can slot for combat, based on level.
-        /// See <see cref="SkillSlotBreakpoints"/> for the level curve.
-        /// </summary>
-        [JsonIgnore]
-        public int SkillSlotCount => ResolveSlotCount(Level);
+        // Skill slots were removed in v0.3 (2026-12-03): every reached skill is usable in a fight, see
+        // CombatSkillService. Older saves still carry a "SkillSlots" array; the loader ignores it.
 
         /// <summary>Per-skill leveling progress (usage count, level, unspent points, purchased
         /// upgrades) - keyed by skill id via SkillLevelingService.GetOrCreate. A skill with no

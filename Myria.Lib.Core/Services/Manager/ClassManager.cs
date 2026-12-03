@@ -92,13 +92,7 @@ namespace Myria.Lib.Core.Services.Manager
 
             var oldClass = character.Class;
 
-            var removedBaseIds = new HashSet<string>(
-                character.Skills.Where(s => s.Class.Equals(oldClass, StringComparison.OrdinalIgnoreCase))
-                                 .Select(s => s.Id));
             character.Skills.RemoveAll(s => s.Class.Equals(oldClass, StringComparison.OrdinalIgnoreCase));
-
-            character.SkillSlots.RemoveAll(slot =>
-                slot.Source == SlottedSkillSource.Regular && removedBaseIds.Contains(slot.SkillId));
 
             character.Class = cls;
             character.LastClassChanged = DateTime.UtcNow;
