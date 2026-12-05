@@ -36,10 +36,18 @@ public class StatModifierTests
 
     private static Character Make(int classLevel = 0)
     {
-        var c = TestHelpers.CreateCharacter();
+        var c = Bare();
         c.Class = TestClass;
         if (classLevel > 0)
             c.ClassXp[TestClass] = ClassXpService.XpCostBase * classLevel * (classLevel + 1) / 2;
+        return c;
+    }
+
+    /// <summary>A character whose class has no profile, so no class modifiers (the default Fighter has some).</summary>
+    private static Character Bare()
+    {
+        var c = TestHelpers.CreateCharacter();
+        c.Class = "StatModBareClass";
         return c;
     }
 
@@ -102,7 +110,7 @@ public class StatModifierTests
             float plain = c.TotalSTR * CombatEntity.StatToCombatValue;
             c.WeaponSlot = Gear(EquipmentType.Weapon, new EquipmentBonuses
             {
-                ATK = 10, Percent = new() { ["ATK"] = 0.1f },
+                ATK = 10, Percent = new() { ["ATK"] = 10f },
             });
             Assert.Equal((int)((plain + 10) * 1.3f), c.TotalPhysicalAttack);
         });
@@ -111,7 +119,7 @@ public class StatModifierTests
     [Fact]
     public void PercentBuff_RaisesStat_AndDebuffLowersIt()
     {
-        var c = TestHelpers.CreateCharacter();
+        var c = Bare();
         int plain = c.TotalPhysicalDefense;
         c.ActiveEffects.Add(new ActiveEffect { Type = EffectType.StatBuff, StatName = "DEF%", Magnitude = 1f, TurnsRemaining = 3 });
         Assert.Equal(plain * 2, c.TotalPhysicalDefense);
@@ -122,46 +130,46 @@ public class StatModifierTests
     [Fact]
     public void HpPercent_StacksWithFlatGearHp()
     {
-        var c = TestHelpers.CreateCharacter();
+        var c = Bare();
         int plain = c.MaxHealth;
-        c.ArmorSlot = Gear(EquipmentType.Armor, new EquipmentBonuses { Percent = new() { ["HP"] = 0.5f } });
+        c.ArmorSlot = Gear(EquipmentType.Armor, new EquipmentBonuses { Percent = new() { ["HP"] = 50f } });
         Assert.Equal((int)Math.Round(plain * 1.5), c.MaxHealth);
     }
 
     [Fact]
     public void Crit_ChanceAndDamage_TakeBonuses_AndChanceIsCapped()
     {
-        var c = TestHelpers.CreateCharacter();
+        var c = Bare();
         float baseChance = Math.Min(0.30f, 0.10f + c.TotalDEX / 500f);
         Assert.Equal(baseChance, CombatSystem.CritChance(c), 4);
         Assert.Equal(CombatSystem.CritMultiplier, CombatSystem.CritDamageMultiplier(c), 4);
 
-        c.WeaponSlot = Gear(EquipmentType.Weapon, new EquipmentBonuses { Crit = 0.1f, CritDamage = 0.5f });
+        c.WeaponSlot = Gear(EquipmentType.Weapon, new EquipmentBonuses { Crit = 10f, CritDamage = 50f });
         Assert.Equal(baseChance + 0.1f, CombatSystem.CritChance(c), 4);
         Assert.Equal(CombatSystem.CritMultiplier + 0.5f, CombatSystem.CritDamageMultiplier(c), 4);
 
-        c.OffHandSlot = Gear(EquipmentType.OffHand, new EquipmentBonuses { Crit = 5f });
+        c.OffHandSlot = Gear(EquipmentType.OffHand, new EquipmentBonuses { Crit = 500f });
         Assert.Equal(CombatEntity.MaxChance, c.CritChance, 4);
     }
 
     [Fact]
     public void Block_ComesOnlyFromBonuses()
     {
-        var c = TestHelpers.CreateCharacter();
+        var c = Bare();
         // Gear END used to grant block chance; it no longer does.
         c.ArmorSlot = Gear(EquipmentType.Armor, new EquipmentBonuses { END = 100 });
         Assert.Equal(0f, c.BlockChance);
-        c.OffHandSlot = Gear(EquipmentType.OffHand, new EquipmentBonuses { Block = 0.2f });
+        c.OffHandSlot = Gear(EquipmentType.OffHand, new EquipmentBonuses { Block = 20f });
         Assert.Equal(0.2f, c.BlockChance, 4);
     }
 
     [Fact]
     public void HealPower_ScalesSkillHeals()
     {
-        var c = TestHelpers.CreateCharacter();
+        var c = Bare();
         var heal = new Skill { Id = "t_heal", Name = "Heal", IsHealing = true, Heal = 100, StatToScaleFrom = "SPR" };
         int plain = CombatSystem.SkillHeal(c, heal);
-        c.AccessorySlot = Gear(EquipmentType.Accessory, new EquipmentBonuses { HealPower = 0.5f });
+        c.AccessorySlot = Gear(EquipmentType.Accessory, new EquipmentBonuses { HealPower = 50f });
         Assert.Equal(1.5f, c.HealPowerMultiplier, 4);
         Assert.InRange(CombatSystem.SkillHeal(c, heal), (int)(plain * 1.5f) - 1, (int)(plain * 1.5f) + 1);
     }
@@ -169,18 +177,18 @@ public class StatModifierTests
     [Fact]
     public void LifeSteal_And_BackAttack_StartAtZero()
     {
-        var c = TestHelpers.CreateCharacter();
+        var c = Bare();
         Assert.Equal(0f, c.LifeStealFraction);
         Assert.Equal(0f, c.BackAttackDamage);
         Assert.Equal(0f, c.BackAttackCrit);
-        c.WeaponSlot = Gear(EquipmentType.Weapon, new EquipmentBonuses { LifeSteal = 0.1f });
+        c.WeaponSlot = Gear(EquipmentType.Weapon, new EquipmentBonuses { LifeSteal = 10f });
         Assert.Equal(0.1f, c.LifeStealFraction, 4);
     }
 
     [Fact]
     public void GearPercent_ScalesWithUpgrades()
     {
-        var b = new EquipmentBonuses { Percent = new() { ["DEF"] = 0.1f } };
+        var b = new EquipmentBonuses { Percent = new() { ["DEF"] = 10f } };
         var scaled = b.Scale(2f);
         Assert.Equal(0.2f, scaled.PercentFor("def"), 4);
         Assert.Equal(0.1f, b.PercentFor("DEF"), 4);   // the original is not changed

@@ -30,9 +30,15 @@ public class ItemSetBonusTests
     private static Myria.Lib.Core.Entities.Skills.Skill Effective(Myria.Lib.Core.Entities.Characters.Character c, string id) =>
         SkillLevelingService.ResolveEffectiveSkill(c, SkillFactory.GetSkill(id)!);
 
-    /// <summary>The pieces of <paramref name="setId"/> a character of its class can wear.</summary>
-    private static List<EquipmentItem> Wearable(Myria.Lib.Core.Entities.Characters.Character c, string setId) =>
-        ItemSetRegistry.All.Single(s => s.Id == setId).Items.Select(Piece).Where(p => p.FitsClass(c)).ToList();
+    /// <summary>The pieces of <paramref name="setId"/> a character of its class can wear together: one
+    /// main-hand weapon (v0.3 class rework: a set has a weapon per kind, e.g. the Druid's slingshot and
+    /// spear) and every other piece that fits.</summary>
+    private static List<EquipmentItem> Wearable(Myria.Lib.Core.Entities.Characters.Character c, string setId)
+    {
+        var fits = ItemSetRegistry.All.Single(s => s.Id == setId).Items.Select(Piece).Where(p => p.FitsClass(c)).ToList();
+        var extraMainHands = fits.Where(p => p.SlotType == EquipmentType.Weapon && c.EquipSlotsFor(p)[0] == EquipmentType.Weapon).Skip(1);
+        return fits.Except(extraMainHands).ToList();
+    }
 
     private static void Wear(Myria.Lib.Core.Entities.Characters.Character c, IEnumerable<EquipmentItem> pieces)
     {
@@ -162,7 +168,7 @@ public class ItemSetBonusTests
     [Fact]
     public void EverySet_IsAFullSet_AndBoostsEveryClass_AtEveryTier()
     {
-        string[] classes = { "Knight", "Barbarian", "Fighter", "SoulsKnight", "Rogue", "Archer", "Hunter", "Cleric", "ArcanMage", "ElementalMage", "Druid" };
+        string[] classes = Myria.Lib.Core.Systems.Enums.CharacterClass.AllBuiltIn.ToArray();
         Assert.Equal(8, ItemSetRegistry.All.Count);   // a stage-boss and an end-boss set per dungeon
         foreach (var set in ItemSetRegistry.All)
         {

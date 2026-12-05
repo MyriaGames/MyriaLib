@@ -82,7 +82,7 @@ public class LastingBuffTests : IDisposable
     public void OutOfCombatCast_CostsMana_AndCountsAsAUse()
     {
         var druid = Hero("Druid");
-        var ally = Hero("Ally", "Knight");
+        var ally = Hero("Ally", "Guardian");
         int mana = druid.CurrentMana;
 
         var buff = LastingBuffService.TryCast(druid, Vigor(), ally, out var error);

@@ -19,11 +19,7 @@ public class StartingEquipmentServiceTests
 {
     public StartingEquipmentServiceTests(GameDataFixture _) { }
 
-    public static TheoryData<string> Classes => new()
-    {
-        "Knight", "Barbarian", "Fighter", "SoulsKnight", "Rogue", "Archer", "Hunter",
-        "Cleric", "ArcanMage", "ElementalMage", "Druid", "RunicMage",
-    };
+    public static TheoryData<string> Classes => new(Myria.Lib.Core.Systems.Enums.CharacterClass.AllBuiltIn);
 
     [Theory]
     [MemberData(nameof(Classes))]
@@ -48,10 +44,10 @@ public class StartingEquipmentServiceTests
     [Fact]
     public void StartingGear_ThatDoesntFit_GoesIntoTheBag()
     {
-        StartingEquipmentService.Load(new Dictionary<string, string[]> { ["Knight"] = new[] { "iron_sword", "iron_sword", "leather_vest" } });
+        StartingEquipmentService.Load(new Dictionary<string, string[]> { ["Guardian"] = new[] { "iron_sword", "iron_sword", "leather_vest" } });
         try
         {
-            var knight = new Character("test", new Stats()) { Class = "Knight" };
+            var knight = new Character("test", new Stats()) { Class = "Guardian" };
             StartingEquipmentService.GrantStartingEquipment(knight);
             Assert.Equal("iron_sword", knight.WeaponSlot?.Id);
             Assert.Equal(2, knight.Inventory.Items.Count);          // the second sword, the rogue's vest

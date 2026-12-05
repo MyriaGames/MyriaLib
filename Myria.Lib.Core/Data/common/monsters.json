@@ -345,6 +345,18 @@
         "DropChance": 0.015
       },
       {
+        "ItemId": "gravewarden_greatsword",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "gravewarden_katana",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "gravewarden_spear",
+        "DropChance": 0.015
+      },
+      {
         "ItemId": "gravewarden_hatchet",
         "DropChance": 0.015
       },
@@ -357,7 +369,27 @@
         "DropChance": 0.015
       },
       {
+        "ItemId": "gravewarden_soulblade",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "gravewarden_hammer",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "gravewarden_lance",
+        "DropChance": 0.015
+      },
+      {
         "ItemId": "bonewhisper_bow",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "gravewarden_crossbow",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "gravewarden_slingshot",
         "DropChance": 0.015
       },
       {
@@ -670,6 +702,18 @@
         "DropChance": 0.024
       },
       {
+        "ItemId": "crimsonwing_greatsword",
+        "DropChance": 0.024
+      },
+      {
+        "ItemId": "crimsonwing_katana",
+        "DropChance": 0.024
+      },
+      {
+        "ItemId": "crimsonwing_spear",
+        "DropChance": 0.024
+      },
+      {
         "ItemId": "crimsonwing_hatchet",
         "DropChance": 0.024
       },
@@ -682,7 +726,27 @@
         "DropChance": 0.024
       },
       {
+        "ItemId": "crimsonwing_soulblade",
+        "DropChance": 0.024
+      },
+      {
+        "ItemId": "crimsonwing_hammer",
+        "DropChance": 0.024
+      },
+      {
+        "ItemId": "crimsonwing_lance",
+        "DropChance": 0.024
+      },
+      {
         "ItemId": "crimsonwing_bow",
+        "DropChance": 0.024
+      },
+      {
+        "ItemId": "crimsonwing_crossbow",
+        "DropChance": 0.024
+      },
+      {
+        "ItemId": "crimsonwing_slingshot",
         "DropChance": 0.024
       },
       {
@@ -1090,6 +1154,18 @@
         "DropChance": 0.014
       },
       {
+        "ItemId": "breswelc_greatsword",
+        "DropChance": 0.014
+      },
+      {
+        "ItemId": "breswelc_katana",
+        "DropChance": 0.014
+      },
+      {
+        "ItemId": "breswelc_spear",
+        "DropChance": 0.014
+      },
+      {
         "ItemId": "breswelc_hatchet",
         "DropChance": 0.014
       },
@@ -1102,7 +1178,27 @@
         "DropChance": 0.014
       },
       {
+        "ItemId": "breswelc_soulblade",
+        "DropChance": 0.014
+      },
+      {
+        "ItemId": "breswelc_hammer",
+        "DropChance": 0.014
+      },
+      {
+        "ItemId": "breswelc_lance",
+        "DropChance": 0.014
+      },
+      {
         "ItemId": "breswelc_spinebow",
+        "DropChance": 0.014
+      },
+      {
+        "ItemId": "breswelc_crossbow",
+        "DropChance": 0.014
+      },
+      {
+        "ItemId": "breswelc_slingshot",
         "DropChance": 0.014
       },
       {
@@ -1298,6 +1394,18 @@
         "DropChance": 0.028
       },
       {
+        "ItemId": "thornguard_greatsword",
+        "DropChance": 0.028
+      },
+      {
+        "ItemId": "thornguard_katana",
+        "DropChance": 0.028
+      },
+      {
+        "ItemId": "thornguard_spear",
+        "DropChance": 0.028
+      },
+      {
         "ItemId": "thornguard_hatchet",
         "DropChance": 0.028
       },
@@ -1310,7 +1418,27 @@
         "DropChance": 0.028
       },
       {
+        "ItemId": "thornguard_soulblade",
+        "DropChance": 0.028
+      },
+      {
+        "ItemId": "thornguard_hammer",
+        "DropChance": 0.028
+      },
+      {
+        "ItemId": "thornguard_lance",
+        "DropChance": 0.028
+      },
+      {
         "ItemId": "thornguard_bow",
+        "DropChance": 0.028
+      },
+      {
+        "ItemId": "thornguard_crossbow",
+        "DropChance": 0.028
+      },
+      {
+        "ItemId": "thornguard_slingshot",
         "DropChance": 0.028
       },
       {
@@ -1434,6 +1562,18 @@
         "DropChance": 0.017
       },
       {
+        "ItemId": "rootwarden_greatsword",
+        "DropChance": 0.017
+      },
+      {
+        "ItemId": "rootwarden_katana",
+        "DropChance": 0.017
+      },
+      {
+        "ItemId": "rootwarden_spear",
+        "DropChance": 0.017
+      },
+      {
         "ItemId": "rootwarden_hatchet",
         "DropChance": 0.017
       },
@@ -1446,7 +1586,27 @@
         "DropChance": 0.017
       },
       {
+        "ItemId": "rootwarden_soulblade",
+        "DropChance": 0.017
+      },
+      {
+        "ItemId": "rootwarden_hammer",
+        "DropChance": 0.017
+      },
+      {
+        "ItemId": "rootwarden_lance",
+        "DropChance": 0.017
+      },
+      {
         "ItemId": "blightbane_bow",
+        "DropChance": 0.017
+      },
+      {
+        "ItemId": "rootwarden_crossbow",
+        "DropChance": 0.017
+      },
+      {
+        "ItemId": "rootwarden_slingshot",
         "DropChance": 0.017
       },
       {
@@ -1642,6 +1802,18 @@
         "DropChance": 0.015
       },
       {
+        "ItemId": "emberscale_greatsword",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "emberscale_katana",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "emberscale_spear",
+        "DropChance": 0.015
+      },
+      {
         "ItemId": "emberscale_hatchet",
         "DropChance": 0.015
       },
@@ -1654,7 +1826,27 @@
         "DropChance": 0.015
       },
       {
+        "ItemId": "emberscale_soulblade",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "emberscale_hammer",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "emberscale_lance",
+        "DropChance": 0.015
+      },
+      {
         "ItemId": "cinderwing_bow",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "emberscale_crossbow",
+        "DropChance": 0.015
+      },
+      {
+        "ItemId": "emberscale_slingshot",
         "DropChance": 0.015
       },
       {
@@ -1782,6 +1974,18 @@
         "DropChance": 0.018
       },
       {
+        "ItemId": "sepulcher_greatsword",
+        "DropChance": 0.018
+      },
+      {
+        "ItemId": "sepulcher_katana",
+        "DropChance": 0.018
+      },
+      {
+        "ItemId": "sepulcher_spear",
+        "DropChance": 0.018
+      },
+      {
         "ItemId": "sepulcher_hatchet",
         "DropChance": 0.018
       },
@@ -1794,7 +1998,27 @@
         "DropChance": 0.018
       },
       {
+        "ItemId": "sepulcher_soulblade",
+        "DropChance": 0.018
+      },
+      {
+        "ItemId": "sepulcher_hammer",
+        "DropChance": 0.018
+      },
+      {
+        "ItemId": "sepulcher_lance",
+        "DropChance": 0.018
+      },
+      {
         "ItemId": "sepulcher_bow",
+        "DropChance": 0.018
+      },
+      {
+        "ItemId": "sepulcher_crossbow",
+        "DropChance": 0.018
+      },
+      {
+        "ItemId": "sepulcher_slingshot",
         "DropChance": 0.018
       },
       {
@@ -1922,6 +2146,18 @@
         "DropChance": 0.033
       },
       {
+        "ItemId": "siltshell_greatsword",
+        "DropChance": 0.033
+      },
+      {
+        "ItemId": "siltshell_katana",
+        "DropChance": 0.033
+      },
+      {
+        "ItemId": "siltshell_spear",
+        "DropChance": 0.033
+      },
+      {
         "ItemId": "siltshell_hatchet",
         "DropChance": 0.033
       },
@@ -1934,7 +2170,27 @@
         "DropChance": 0.033
       },
       {
+        "ItemId": "siltshell_soulblade",
+        "DropChance": 0.033
+      },
+      {
+        "ItemId": "siltshell_hammer",
+        "DropChance": 0.033
+      },
+      {
+        "ItemId": "siltshell_lance",
+        "DropChance": 0.033
+      },
+      {
         "ItemId": "siltshell_bow",
+        "DropChance": 0.033
+      },
+      {
+        "ItemId": "siltshell_crossbow",
+        "DropChance": 0.033
+      },
+      {
+        "ItemId": "siltshell_slingshot",
         "DropChance": 0.033
       },
       {

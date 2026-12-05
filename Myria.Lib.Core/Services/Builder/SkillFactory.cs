@@ -11,6 +11,22 @@ namespace Myria.Lib.Core.Services.Builder
 {
     public static class SkillFactory
     {
+        /// <summary>Platform id of the turn-based clients (Wpf, Console) and their realm.</summary>
+        public const string Classic = "classic";
+        /// <summary>Platform id of the real-time client (Mono) and its realm.</summary>
+        public const string Mono = "mono";
+
+        /// <summary>
+        /// Which client this process runs (v0.3 class rework): skills marked for another platform aren't
+        /// learned (the Hunter lays traps in Mono; Wpf, which can't show traps, gets extra area attacks).
+        /// Default <see cref="Classic"/>; Mono and its realm set <see cref="Mono"/> at startup.
+        /// </summary>
+        public static string ClientPlatform { get; set; } = Classic;
+
+        /// <summary>Whether a skill with <paramref name="platform"/> exists on this client.</summary>
+        public static bool IsOnThisClient(string? platform) =>
+            string.IsNullOrEmpty(platform) || platform.Equals(ClientPlatform, StringComparison.OrdinalIgnoreCase);
+
         private static List<Skill> _skills = new();
         private static Dictionary<string, Skill> _skillsById = new();
         // private static List<BaseSkill> _baseSkills = new();
@@ -58,6 +74,7 @@ namespace Myria.Lib.Core.Services.Builder
                 Heal            = d.Heal,
                 StatToScaleFrom = d.StatToScaleFrom,
                 MinLevel        = d.MinLevel,
+                Platform        = string.IsNullOrWhiteSpace(d.Platform) ? null : d.Platform.Trim().ToLowerInvariant(),
                 Range           = d.Range,
                 IsHealing       = d.IsHealing,
                 AggroModifier   = d.AggroModifier,
@@ -79,7 +96,8 @@ namespace Myria.Lib.Core.Services.Builder
 
         public static List<Skill> GetSkillsFor(Character character)
         {
-            return _skills.Where(s => s.Class.Equals(character.Class, StringComparison.OrdinalIgnoreCase) && s.MinLevel <= character.Level).ToList();
+            return _skills.Where(s => s.Class.Equals(character.Class, StringComparison.OrdinalIgnoreCase) && s.MinLevel <= character.Level
+                                      && IsOnThisClient(s.Platform)).ToList();
         }
         //public static List<BaseSkill> GetBaseSkillsFor(Character character)
         //{
@@ -93,6 +111,15 @@ namespace Myria.Lib.Core.Services.Builder
             // This cleans up wrong skills set before the class was known (e.g. from saves
             // written with a stale default class) without touching combined/composite skills.
             character.Skills.RemoveAll(s => !s.Class.Equals(character.Class, StringComparison.OrdinalIgnoreCase));
+            // ...and skills of another client (a Mono trap in a Wpf save), or ones no longer in the data.
+            character.Skills.RemoveAll(s => !IsOnThisClient(GetSkill(s.Id)?.Platform ?? s.Platform)
+                                         || (_skillsById.Count > 0 && !_skillsById.ContainsKey(s.Id)));
+            // Learned skills follow the current data: a local save stores whole skill objects, so a skill
+            // changed since (the class rework turned the Souls Knight's strikes magical) used to keep its
+            // old values there. Templates are what LearnSkill stores anyway.
+            for (int i = 0; i < character.Skills.Count; i++)
+                if (_skillsById.TryGetValue(character.Skills[i].Id, out var template))
+                    character.Skills[i] = template;
 
             var unlocked = GetSkillsFor(character);
             foreach (var skill in unlocked)

@@ -1,35 +1,7 @@
 [
   {
-    "class": "Archer",
-    "statGrowth": {
-      "STR": 7,
-      "DEX": 4,
-      "END": 3,
-      "INT": 1,
-      "SPR": 2
-    },
-    "hpPerLevel": 120,
-    "manaPerLevel": 40,
-    "group": "RangerRogue",
-    "attackRange": 10.0
-  },
-  {
-    "class": "Hunter",
-    "statGrowth": {
-      "STR": 3,
-      "DEX": 7,
-      "END": 2,
-      "INT": 2,
-      "SPR": 3
-    },
-    "hpPerLevel": 110,
-    "manaPerLevel": 45,
-    "instinctDodge": 0.2,
-    "group": "RangerRogue",
-    "attackRange": 10.0
-  },
-  {
-    "class": "Knight",
+    "class": "Guardian",
+    "group": "Physical",
     "statGrowth": {
       "STR": 3,
       "DEX": 2,
@@ -39,49 +11,111 @@
     },
     "hpPerLevel": 190,
     "manaPerLevel": 5,
-    "group": "Physical"
+    "mainHand": [
+      "sword",
+      "hammer"
+    ],
+    "offHand": [
+      "shield"
+    ],
+    "modifiers": {
+      "DEF": {
+        "percent": 0.6
+      },
+      "MDEF": {
+        "percent": 0.25
+      },
+      "HP": {
+        "percent": 0.2
+      },
+      "BLOCK": {
+        "flat": 0.1
+      }
+    }
+  },
+  {
+    "class": "SoulsKnight",
+    "group": "DivineHybrid",
+    "statGrowth": {
+      "STR": 1,
+      "DEX": 1,
+      "END": 4,
+      "INT": 4,
+      "SPR": 7
+    },
+    "hpPerLevel": 170,
+    "manaPerLevel": 15,
+    "mainHand": [
+      "soulblade"
+    ],
+    "offHand": [
+      "soulblade"
+    ],
+    "modifiers": {
+      "MDEF": {
+        "percent": 0.6
+      },
+      "DEF": {
+        "percent": 0.25
+      },
+      "HP": {
+        "percent": 0.1
+      }
+    }
   },
   {
     "class": "Fighter",
+    "group": "Physical",
     "statGrowth": {
       "STR": 7,
       "DEX": 3,
-      "END": 4,
-      "INT": 1,
+      "END": 5,
+      "INT": 0,
       "SPR": 2
     },
     "hpPerLevel": 160,
     "manaPerLevel": 20,
-    "group": "Physical"
+    "mainHand": [
+      "greatsword"
+    ],
+    "modifiers": {
+      "DEF": {
+        "percent": 0.15
+      },
+      "HP": {
+        "percent": 0.05
+      }
+    }
   },
   {
-    "class": "Barbarian",
+    "class": "EarthMage",
+    "group": "Mage",
     "statGrowth": {
-      "STR": 12,
-      "DEX": 3,
-      "END": 1,
-      "INT": 0,
-      "SPR": 1
+      "STR": 0,
+      "DEX": 2,
+      "END": 3,
+      "INT": 7,
+      "SPR": 5
     },
-    "hpPerLevel": 100,
-    "manaPerLevel": 50,
-    "group": "Physical"
-  },
-  {
-    "class": "Cleric",
-    "statGrowth": {
-      "STR": 2,
-      "DEX": 1,
-      "END": 4,
-      "INT": 4,
-      "SPR": 6
-    },
-    "hpPerLevel": 160,
-    "manaPerLevel": 20,
-    "group": "DivineHybrid"
+    "hpPerLevel": 110,
+    "manaPerLevel": 45,
+    "mainHand": [
+      "staff",
+      "wand"
+    ],
+    "offHand": [
+      "tome"
+    ],
+    "attackRange": 8,
+    "modifiers": {
+      "MDEF": {
+        "percent": 0.1
+      }
+    }
   },
   {
     "class": "Rogue",
+    "group": "RangerRogue",
     "statGrowth": {
       "STR": 4,
       "DEX": 8,
@@ -91,25 +125,111 @@
     },
     "hpPerLevel": 130,
     "manaPerLevel": 35,
+    "mainHand": [
+      "dagger",
+      "katana"
+    ],
+    "offHand": [
+      "dagger"
+    ],
     "instinctDodge": 0.25,
-    "group": "RangerRogue"
+    "modifiers": {
+      "EVA": {
+        "percent": 0.3
+      },
+      "AIM": {
+        "percent": 0.2
+      },
+      "CRIT": {
+        "flat": 0.05
+      },
+      "BACKDMG": {
+        "flat": 0.5
+      },
+      "BACKCRIT": {
+        "flat": 0.25
+      }
+    }
   },
   {
-    "class": "ElementalMage",
+    "class": "Hunter",
+    "group": "RangerRogue",
     "statGrowth": {
-      "STR": 0,
-      "DEX": 4,
-      "END": 1,
-      "INT": 7,
-      "SPR": 5
+      "STR": 3,
+      "DEX": 7,
+      "END": 2,
+      "INT": 2,
+      "SPR": 3
     },
-    "hpPerLevel": 80,
-    "manaPerLevel": 60,
-    "group": "Mage",
-    "attackRange": 8.0
+    "hpPerLevel": 110,
+    "manaPerLevel": 45,
+    "mainHand": [
+      "bow"
+    ],
+    "instinctDodge": 0.2,
+    "attackRange": 10,
+    "modifiers": {
+      "EVA": {
+        "percent": 0.3
+      },
+      "AIM": {
+        "percent": 0.1
+      }
+    }
   },
   {
-    "class": "ArcanMage",
+    "class": "Archer",
+    "group": "RangerRogue",
+    "statGrowth": {
+      "STR": 7,
+      "DEX": 4,
+      "END": 3,
+      "INT": 1,
+      "SPR": 2
+    },
+    "hpPerLevel": 120,
+    "manaPerLevel": 40,
+    "mainHand": [
+      "crossbow"
+    ],
+    "attackRange": 10,
+    "modifiers": {
+      "AIM": {
+        "percent": 0.25
+      },
+      "CRITDMG": {
+        "flat": 0.25
+      }
+    }
+  },
+  {
+    "class": "Barbarian",
+    "group": "Physical",
+    "statGrowth": {
+      "STR": 12,
+      "DEX": 3,
+      "END": 1,
+      "INT": 0,
+      "SPR": 1
+    },
+    "hpPerLevel": 140,
+    "manaPerLevel": 30,
+    "mainHand": [
+      "axe",
+      "greataxe"
+    ],
+    "offHand": [
+      "axe"
+    ],
+    "modifiers": {
+      "ATK": {
+        "percent": 0.15
+      }
+    }
+  },
+  {
+    "class": "FireMage",
+    "group": "Mage",
     "statGrowth": {
       "STR": 0,
       "DEX": 2,
@@ -119,47 +239,123 @@
     },
     "hpPerLevel": 40,
     "manaPerLevel": 80,
+    "mainHand": [
+      "staff",
+      "wand"
+    ],
+    "offHand": [
+      "tome"
+    ],
+    "attackRange": 8,
+    "modifiers": {
+      "MATK": {
+        "percent": 0.15
+      }
+    }
+  },
+  {
+    "class": "IceMage",
     "group": "Mage",
-    "attackRange": 8.0
-  },
-  {
-    "class": "Druid",
     "statGrowth": {
-      "STR": 1,
-      "DEX": 4,
-      "END": 2,
-      "INT": 5,
-      "SPR": 5
+      "STR": 0,
+      "DEX": 3,
+      "END": 1,
+      "INT": 11,
+      "SPR": 2
     },
-    "hpPerLevel": 90,
-    "manaPerLevel": 55,
-    "group": "DivineHybrid"
+    "hpPerLevel": 40,
+    "manaPerLevel": 80,
+    "mainHand": [
+      "staff",
+      "wand"
+    ],
+    "offHand": [
+      "tome"
+    ],
+    "attackRange": 8,
+    "modifiers": {
+      "MATK": {
+        "percent": 0.15
+      },
+      "CRIT": {
+        "flat": 0.05
+      }
+    }
   },
   {
-    "class": "SoulsKnight",
+    "class": "Cleric",
+    "group": "DivineHybrid",
     "statGrowth": {
-      "STR": 3,
+      "STR": 5,
       "DEX": 1,
       "END": 4,
       "INT": 1,
-      "SPR": 8
+      "SPR": 6
     },
-    "hpPerLevel": 180,
-    "manaPerLevel": 10,
-    "group": "DivineHybrid"
+    "hpPerLevel": 160,
+    "manaPerLevel": 20,
+    "mainHand": [
+      "lance"
+    ],
+    "offHand": [
+      "shield"
+    ],
+    "modifiers": {
+      "DEF": {
+        "percent": 0.1
+      },
+      "BLOCK": {
+        "flat": 0.05
+      }
+    }
   },
   {
-    "class": "RunicMage",
+    "class": "Druid",
+    "group": "DivineHybrid",
     "statGrowth": {
-      "STR": 1,
-      "DEX": 2,
-      "END": 3,
-      "INT": 6,
-      "SPR": 5
+      "STR": 3,
+      "DEX": 4,
+      "END": 2,
+      "INT": 1,
+      "SPR": 7
     },
-    "hpPerLevel": 110,
-    "manaPerLevel": 45,
-    "group": "Mage",
-    "attackRange": 8.0
+    "hpPerLevel": 100,
+    "manaPerLevel": 50,
+    "mainHand": [
+      "slingshot",
+      "spear"
+    ],
+    "attackRange": 6,
+    "modifiers": {
+      "HEAL": {
+        "flat": 0.1
+      }
+    }
+  },
+  {
+    "class": "NatureMage",
+    "group": "DivineHybrid",
+    "statGrowth": {
+      "STR": 0,
+      "DEX": 2,
+      "END": 2,
+      "INT": 5,
+      "SPR": 8
+    },
+    "hpPerLevel": 80,
+    "manaPerLevel": 60,
+    "mainHand": [
+      "staff",
+      "wand"
+    ],
+    "offHand": [
+      "tome"
+    ],
+    "attackRange": 8,
+    "modifiers": {
+      "HEAL": {
+        "flat": 0.25
+      }
+    }
   }
 ]

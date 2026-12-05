@@ -17,7 +17,7 @@ public class RaceClassProfileTests
 {
     public RaceClassProfileTests(GameDataFixture _) { }
 
-    private static readonly string[] InnerMagicClasses = { "ElementalMage", "ArcanMage", "Druid", "SoulsKnight" };
+    private static readonly string[] InnerMagicClasses = { "EarthMage", "FireMage", "IceMage", "NatureMage", "Druid", "SoulsKnight" };
 
     [Fact]
     public void ThePlayableRaces_AreTheStorysPeoples()
@@ -29,7 +29,7 @@ public class RaceClassProfileTests
     }
 
     [Fact]
-    public void OnlyTheAmato_AreRestricted_FromTheInnerMagicClasses_AndAnyoneCanBeARunicMage()
+    public void OnlyTheAmato_AreRestricted_FromTheInnerMagicClasses()
     {
         foreach (var (race, profile) in RaceProfile.All)
         {

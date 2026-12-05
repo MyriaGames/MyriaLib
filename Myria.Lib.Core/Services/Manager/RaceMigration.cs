@@ -8,7 +8,8 @@ namespace Myria.Lib.Core.Services.Manager
     /// retired race is moved to the nearest lore race when it's loaded - the retired race's start
     /// bonuses and per-level growth (baked into the stats at creation and on every level-up) are
     /// swapped for the new race's, so the character ends up exactly as if made with the new race.
-    /// Runs on every load path (server, clients, local saves); a no-op for everything else.
+    /// Runs on every load path (server, clients, local saves); a no-op for everything else. Also runs
+    /// <see cref="ClassMigration.Apply"/> (renamed classes), since every load path already calls this.
     /// </summary>
     public static class RaceMigration
     {
@@ -35,6 +36,7 @@ namespace Myria.Lib.Core.Services.Manager
         public static bool Apply(Character character)
         {
             bool moved = MoveRetiredRace(character);
+            moved |= ClassMigration.Apply(character);   // v0.3 class rework: Knight -> Guardian
             return Rebalance(character) | moved;
         }
 

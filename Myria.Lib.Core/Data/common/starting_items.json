@@ -1,14 +1,15 @@
 [
-  { "ClassId": "Archer", "ItemIds": ["leather_bow", "leather_vest", "novice_leather_hood", "novice_leather_gloves", "novice_leather_pants", "novice_leather_boots", "novice_amulet", "novice_ring"] },
-  { "ClassId": "Hunter", "ItemIds": ["leather_bow", "leather_vest", "novice_leather_hood", "novice_leather_gloves", "novice_leather_pants", "novice_leather_boots", "novice_amulet", "novice_ring"] },
-  { "ClassId": "Knight", "ItemIds": ["iron_sword", "novice_shield", "chain_armor", "novice_plate_helm", "novice_plate_gloves", "novice_plate_pants", "novice_plate_boots", "novice_amulet", "novice_ring"] },
-  { "ClassId": "Fighter", "ItemIds": ["iron_sword", "novice_hatchet", "chain_armor", "novice_plate_helm", "novice_plate_gloves", "novice_plate_pants", "novice_plate_boots", "novice_amulet", "novice_ring"] },
-  { "ClassId": "Barbarian", "ItemIds": ["novice_greataxe", "chain_armor", "novice_plate_helm", "novice_plate_gloves", "novice_plate_pants", "novice_plate_boots", "novice_amulet", "novice_ring"] },
-  { "ClassId": "Cleric", "ItemIds": ["novice_scepter", "novice_tome", "linen_robe", "novice_cloth_circlet", "novice_cloth_gloves", "novice_cloth_pants", "novice_cloth_boots", "novice_amulet", "novice_ring"] },
+  { "ClassId": "Guardian", "ItemIds": ["iron_sword", "novice_shield", "chain_armor", "novice_plate_helm", "novice_plate_gloves", "novice_plate_pants", "novice_plate_boots", "novice_amulet", "novice_ring"] },
+  { "ClassId": "SoulsKnight", "ItemIds": ["novice_soulblade", "novice_soulblade", "chain_armor", "novice_plate_helm", "novice_plate_gloves", "novice_plate_pants", "novice_plate_boots", "novice_amulet", "novice_ring"] },
+  { "ClassId": "Fighter", "ItemIds": ["novice_greatsword", "chain_armor", "novice_plate_helm", "novice_plate_gloves", "novice_plate_pants", "novice_plate_boots", "novice_amulet", "novice_ring"] },
+  { "ClassId": "EarthMage", "ItemIds": ["novice_scepter", "novice_tome", "linen_robe", "novice_cloth_circlet", "novice_cloth_gloves", "novice_cloth_pants", "novice_cloth_boots", "novice_amulet", "novice_ring"] },
   { "ClassId": "Rogue", "ItemIds": ["steel_dagger", "novice_parrying_dagger", "leather_vest", "novice_leather_hood", "novice_leather_gloves", "novice_leather_pants", "novice_leather_boots", "novice_amulet", "novice_ring"] },
-  { "ClassId": "ElementalMage", "ItemIds": ["novice_scepter", "novice_orb", "linen_robe", "novice_cloth_circlet", "novice_cloth_gloves", "novice_cloth_pants", "novice_cloth_boots", "novice_amulet", "novice_ring"] },
-  { "ClassId": "ArcanMage", "ItemIds": ["oaken_staff", "linen_robe", "novice_cloth_circlet", "novice_cloth_gloves", "novice_cloth_pants", "novice_cloth_boots", "novice_amulet", "novice_ring"] },
-  { "ClassId": "Druid", "ItemIds": ["oaken_staff", "linen_robe", "novice_cloth_circlet", "novice_cloth_gloves", "novice_cloth_pants", "novice_cloth_boots", "novice_amulet", "novice_ring"] },
-  { "ClassId": "SoulsKnight", "ItemIds": ["iron_sword", "novice_shield", "chain_armor", "novice_plate_helm", "novice_plate_gloves", "novice_plate_pants", "novice_plate_boots", "novice_amulet", "novice_ring"] },
-  { "ClassId": "RunicMage", "ItemIds": ["oaken_staff", "linen_robe", "novice_cloth_circlet", "novice_cloth_gloves", "novice_cloth_pants", "novice_cloth_boots", "novice_amulet", "novice_ring"] }
+  { "ClassId": "Hunter", "ItemIds": ["leather_bow", "leather_vest", "novice_leather_hood", "novice_leather_gloves", "novice_leather_pants", "novice_leather_boots", "novice_amulet", "novice_ring"] },
+  { "ClassId": "Archer", "ItemIds": ["novice_crossbow", "leather_vest", "novice_leather_hood", "novice_leather_gloves", "novice_leather_pants", "novice_leather_boots", "novice_amulet", "novice_ring"] },
+  { "ClassId": "Barbarian", "ItemIds": ["novice_greataxe", "chain_armor", "novice_plate_helm", "novice_plate_gloves", "novice_plate_pants", "novice_plate_boots", "novice_amulet", "novice_ring"] },
+  { "ClassId": "FireMage", "ItemIds": ["oaken_staff", "linen_robe", "novice_cloth_circlet", "novice_cloth_gloves", "novice_cloth_pants", "novice_cloth_boots", "novice_amulet", "novice_ring"] },
+  { "ClassId": "IceMage", "ItemIds": ["oaken_staff", "linen_robe", "novice_cloth_circlet", "novice_cloth_gloves", "novice_cloth_pants", "novice_cloth_boots", "novice_amulet", "novice_ring"] },
+  { "ClassId": "Cleric", "ItemIds": ["novice_lance", "novice_shield", "linen_robe", "novice_cloth_circlet", "novice_cloth_gloves", "novice_cloth_pants", "novice_cloth_boots", "novice_amulet", "novice_ring"] },
+  { "ClassId": "Druid", "ItemIds": ["novice_slingshot", "linen_robe", "novice_cloth_circlet", "novice_cloth_gloves", "novice_cloth_pants", "novice_cloth_boots", "novice_amulet", "novice_ring"] },
+  { "ClassId": "NatureMage", "ItemIds": ["novice_scepter", "novice_tome", "linen_robe", "novice_cloth_circlet", "novice_cloth_gloves", "novice_cloth_pants", "novice_cloth_boots", "novice_amulet", "novice_ring"] }
 ]

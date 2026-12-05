@@ -10,6 +10,8 @@ namespace Myria.Lib.Core.Systems.Enums
     public static class WeaponType
     {
         public const string Sword      = "sword";       // 1H
+        /// <summary>A one-handed sword that channels the wielder's magic (MATK/INT): the Souls Knight's, one in each hand.</summary>
+        public const string Soulblade  = "soulblade";   // 1H
         public const string Hammer     = "hammer";      // 1H
         public const string Greatsword = "greatsword";  // 2H
         public const string Dagger     = "dagger";      // 1H
@@ -29,7 +31,7 @@ namespace Myria.Lib.Core.Systems.Enums
 
         public static readonly IReadOnlyList<string> All = new[]
         {
-            Sword, Hammer, Greatsword, Dagger, Katana, Bow, Crossbow, Axe, Greataxe,
+            Sword, Soulblade, Hammer, Greatsword, Dagger, Katana, Bow, Crossbow, Axe, Greataxe,
             Lance, Slingshot, Spear, Staff, Wand, Shield, Tome,
         };
     }

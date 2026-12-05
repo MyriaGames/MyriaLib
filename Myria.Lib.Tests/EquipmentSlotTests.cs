@@ -37,7 +37,7 @@ public class EquipmentSlotTests
     [Fact]
     public void Rings_FillTheRingSlots_InOrder()
     {
-        var c = Hero("Knight");
+        var c = Hero("Guardian");
         for (int i = 1; i <= 6; i++)
         {
             var ring = Piece("siltshell_ring");
@@ -56,7 +56,7 @@ public class EquipmentSlotTests
     [Fact]
     public void ARing_CanGoIntoAChosenRingSlot_ButNotAnotherSlot()
     {
-        var c = Hero("Knight");
+        var c = Hero("Guardian");
         var ring = Piece("siltshell_ring");
         c.Inventory.Items.Add(ring);
         Assert.False(c.Inventory.SwapEquipment(ring, c, EquipmentType.Helmet, out _));
@@ -67,28 +67,27 @@ public class EquipmentSlotTests
     [Fact]
     public void ATwoHandedWeapon_EmptiesTheOffHand_AndBlocksIt()
     {
-        var c = Hero("Fighter");
+        var c = Hero("Guardian");
         var sword = Piece("siltshell_cleaver");
-        var hatchet = Piece("siltshell_hatchet");
-        c.Inventory.Items.AddRange(new Item[] { sword, hatchet });
+        var shield = Piece("siltshell_shield");
+        c.Inventory.Items.AddRange(new Item[] { sword, shield });
         Assert.True(c.Inventory.SwapEquipment(sword, c, out _));
-        Assert.True(c.Inventory.SwapEquipment(hatchet, c, out _));
-        Assert.Same(hatchet, c.OffHandSlot);
+        Assert.True(c.Inventory.SwapEquipment(shield, c, out _));
+        Assert.Same(shield, c.OffHandSlot);
 
         var barbarian = Hero("Barbarian");
         var greataxe = Piece("siltshell_greataxe");
         Assert.True(greataxe.TwoHanded);
         barbarian.Inventory.Items.Add(greataxe);
         Assert.True(barbarian.Inventory.SwapEquipment(greataxe, barbarian, out _));
-        var shield = Piece("siltshell_shield");
-        barbarian.Inventory.Items.Add(shield);
-        Assert.False(barbarian.Inventory.SwapEquipment(shield, barbarian, out _));   // not his class anyway
+        var otherShield = Piece("siltshell_shield");
+        barbarian.Inventory.Items.Add(otherShield);
+        Assert.False(barbarian.Inventory.SwapEquipment(otherShield, barbarian, out _));   // not his class anyway
 
-        // a class with both: wielding a two-hander puts the off-hand back into the bag
-        var c2 = Hero("Fighter");
+        // a dual wielder: a two-hander puts the off-hand axe back into the bag, and blocks it
+        var c2 = Hero("Barbarian");
         c2.OffHandSlot = Piece("siltshell_hatchet");
         var bigOne = Piece("siltshell_greataxe");
-        bigOne.AllowedClasses = new() { "Fighter" };
         c2.Inventory.Items.Add(bigOne);
         Assert.True(c2.Inventory.SwapEquipment(bigOne, c2, out _));
         Assert.Null(c2.OffHandSlot);
@@ -96,7 +95,7 @@ public class EquipmentSlotTests
 
         var offHand = Piece("siltshell_hatchet");
         c2.Inventory.Items.Add(offHand);
-        Assert.False(c2.Inventory.SwapEquipment(offHand, c2, out var reason));
+        Assert.False(c2.Inventory.SwapEquipment(offHand, c2, Myria.Lib.Core.Systems.Enums.EquipmentType.OffHand, out var reason));
         Assert.Contains("both hands", reason);
     }
 
@@ -104,29 +103,29 @@ public class EquipmentSlotTests
     public void ATwoHander_WithAFullBag_IsRefused_InsteadOfDeletingTheOffHand()
     {
         // CON-001: the two-hander frees one slot, the old weapon takes it, and the off-hand used to vanish.
-        var c = Hero("Fighter");
-        var oldWeapon = Piece("siltshell_cleaver");
-        var hatchet = Piece("siltshell_hatchet");
-        c.Inventory.Items.AddRange(new Item[] { oldWeapon, hatchet });
+        var c = Hero("Barbarian");
+        var oldWeapon = Piece("siltshell_hatchet");
+        var offAxe = Piece("siltshell_hatchet");
+        c.Inventory.Items.AddRange(new Item[] { oldWeapon, offAxe });
         Assert.True(c.Inventory.SwapEquipment(oldWeapon, c, out _));
-        Assert.True(c.Inventory.SwapEquipment(hatchet, c, out _));
+        Assert.True(c.Inventory.SwapEquipment(offAxe, c, out _));
+        Assert.Same(offAxe, c.OffHandSlot);
 
         var bigOne = Piece("siltshell_greataxe");
-        bigOne.AllowedClasses = new() { "Fighter" };
         c.Inventory.Items.Add(bigOne);
         while (c.Inventory.Items.Count < c.Inventory.Capacity) c.Inventory.Items.Add(Piece("siltshell_shield"));
 
         Assert.False(c.Inventory.SwapEquipment(bigOne, c, out var reason));
         Assert.Equal("inventory_full", reason);
         Assert.Same(oldWeapon, c.WeaponSlot);
-        Assert.Same(hatchet, c.OffHandSlot);
+        Assert.Same(offAxe, c.OffHandSlot);
         Assert.Contains(bigOne, c.Inventory.Items);
     }
 
     [Fact]
     public void ArmorPieces_GoIntoTheirOwnSlots()
     {
-        var c = Hero("Knight");
+        var c = Hero("Guardian");
         foreach (var (id, slot) in new[] { ("siltshell_plate_helm", EquipmentType.Helmet), ("siltshell_plate", EquipmentType.Armor),
                      ("siltshell_plate_gloves", EquipmentType.Gloves), ("siltshell_plate_pants", EquipmentType.Pants),
                      ("siltshell_plate_boots", EquipmentType.Boots), ("siltshell_amulet", EquipmentType.Accessory) })
@@ -142,7 +141,7 @@ public class EquipmentSlotTests
     [Fact]
     public void Tools_GoIntoTheToolSlotOfTheirType()
     {
-        var c = Hero("Knight");
+        var c = Hero("Guardian");
         foreach (var (id, type) in new[] { ("pickaxe", GatheringType.Ore), ("woodcutter_axe", GatheringType.Tree), ("herbalist_sickle", GatheringType.Herb) })
         {
             var tool = Piece(id);
@@ -178,7 +177,7 @@ public class EquipmentSlotTests
     [Fact]
     public void AFullLoadout_IsWhatTheOldThreePiecesGave()
     {
-        var c = Hero("Knight");
+        var c = Hero("Guardian");
         foreach (var id in new[] { "siltshell_cleaver", "siltshell_shield", "siltshell_plate_helm", "siltshell_plate", "siltshell_plate_gloves",
                      "siltshell_plate_pants", "siltshell_plate_boots", "siltshell_amulet" })
             c.Equip(Piece(id));

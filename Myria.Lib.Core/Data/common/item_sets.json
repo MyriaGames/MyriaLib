@@ -4,10 +4,18 @@
     "Name": "item_set.siltshell",
     "Items": [
       "siltshell_greataxe",
+      "siltshell_greatsword",
+      "siltshell_katana",
+      "siltshell_spear",
       "siltshell_hatchet",
       "siltshell_shield",
       "siltshell_cleaver",
+      "siltshell_soulblade",
+      "siltshell_hammer",
+      "siltshell_lance",
       "siltshell_bow",
+      "siltshell_crossbow",
+      "siltshell_slingshot",
       "siltshell_parrying_dagger",
       "siltshell_dirk",
       "siltshell_scepter",
@@ -38,15 +46,11 @@
         "Pieces": 2,
         "Bonuses": [
           {
-            "SkillId": "venomous_shot",
-            "EffectPower": 0.2
-          },
-          {
-            "SkillId": "mark_prey",
-            "EffectPower": 0.2
-          },
-          {
             "SkillId": "guard_strike",
+            "EffectPower": 0.2
+          },
+          {
+            "SkillId": "dark_slash",
             "EffectPower": 0.2
           },
           {
@@ -54,31 +58,43 @@
             "EffectPower": 0.2
           },
           {
-            "SkillId": "berserk_blow",
-            "EffectPower": 0.2
-          },
-          {
-            "SkillId": "holy_light",
-            "EffectDuration": 1
+            "SkillId": "stone_spike",
+            "Power": 0.15
           },
           {
             "SkillId": "backstab",
             "EffectPower": 0.2
           },
           {
-            "SkillId": "spark",
+            "SkillId": "mark_prey",
+            "EffectPower": 0.2
+          },
+          {
+            "SkillId": "venomous_shot",
+            "EffectPower": 0.2
+          },
+          {
+            "SkillId": "berserk_blow",
+            "EffectPower": 0.2
+          },
+          {
+            "SkillId": "flame_bolt",
+            "EffectPower": 0.2
+          },
+          {
+            "SkillId": "frost_shard",
             "EffectDuration": 1
           },
           {
-            "SkillId": "void_spike",
+            "SkillId": "holy_light",
+            "EffectDuration": 1
+          },
+          {
+            "SkillId": "barkskin",
             "EffectPower": 0.2
           },
           {
             "SkillId": "thorn_lash",
-            "EffectPower": 0.2
-          },
-          {
-            "SkillId": "dark_slash",
             "EffectPower": 0.2
           }
         ]
@@ -87,15 +103,11 @@
         "Pieces": 4,
         "Bonuses": [
           {
-            "SkillId": "venomous_shot",
-            "ManaCost": -0.2
-          },
-          {
-            "SkillId": "mark_prey",
-            "ManaCost": -0.2
-          },
-          {
             "SkillId": "guard_strike",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "dark_slash",
             "ManaCost": -0.2
           },
           {
@@ -103,11 +115,7 @@
             "ManaCost": -0.2
           },
           {
-            "SkillId": "berserk_blow",
-            "ManaCost": -0.2
-          },
-          {
-            "SkillId": "holy_light",
+            "SkillId": "stone_spike",
             "ManaCost": -0.2
           },
           {
@@ -115,19 +123,35 @@
             "ManaCost": -0.2
           },
           {
-            "SkillId": "spark",
+            "SkillId": "mark_prey",
             "ManaCost": -0.2
           },
           {
-            "SkillId": "void_spike",
+            "SkillId": "venomous_shot",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "berserk_blow",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "flame_bolt",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "frost_shard",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "holy_light",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "barkskin",
             "ManaCost": -0.2
           },
           {
             "SkillId": "thorn_lash",
-            "ManaCost": -0.2
-          },
-          {
-            "SkillId": "dark_slash",
             "ManaCost": -0.2
           }
         ]
@@ -136,15 +160,11 @@
         "Pieces": 6,
         "Bonuses": [
           {
-            "SkillId": "venomous_shot",
-            "Cooldown": -1
-          },
-          {
-            "SkillId": "mark_prey",
-            "Cooldown": -1
-          },
-          {
             "SkillId": "guard_strike",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "dark_slash",
             "Cooldown": -1
           },
           {
@@ -152,11 +172,7 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "berserk_blow",
-            "Cooldown": -1
-          },
-          {
-            "SkillId": "holy_light",
+            "SkillId": "stone_spike",
             "Cooldown": -1
           },
           {
@@ -164,19 +180,35 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "spark",
+            "SkillId": "mark_prey",
             "Cooldown": -1
           },
           {
-            "SkillId": "void_spike",
+            "SkillId": "venomous_shot",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "berserk_blow",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "flame_bolt",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "frost_shard",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "holy_light",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "barkskin",
             "Cooldown": -1
           },
           {
             "SkillId": "thorn_lash",
-            "Cooldown": -1
-          },
-          {
-            "SkillId": "dark_slash",
             "Cooldown": -1
           }
         ]
@@ -185,15 +217,11 @@
         "Pieces": 8,
         "Bonuses": [
           {
-            "SkillId": "venomous_shot",
-            "EffectPower": 0.2
-          },
-          {
-            "SkillId": "mark_prey",
-            "EffectPower": 0.2
-          },
-          {
             "SkillId": "guard_strike",
+            "EffectPower": 0.2
+          },
+          {
+            "SkillId": "dark_slash",
             "EffectPower": 0.2
           },
           {
@@ -201,31 +229,43 @@
             "EffectPower": 0.2
           },
           {
-            "SkillId": "berserk_blow",
-            "EffectPower": 0.2
-          },
-          {
-            "SkillId": "holy_light",
-            "EffectDuration": 1
+            "SkillId": "stone_spike",
+            "Power": 0.15
           },
           {
             "SkillId": "backstab",
             "EffectPower": 0.2
           },
           {
-            "SkillId": "spark",
+            "SkillId": "mark_prey",
+            "EffectPower": 0.2
+          },
+          {
+            "SkillId": "venomous_shot",
+            "EffectPower": 0.2
+          },
+          {
+            "SkillId": "berserk_blow",
+            "EffectPower": 0.2
+          },
+          {
+            "SkillId": "flame_bolt",
+            "EffectPower": 0.2
+          },
+          {
+            "SkillId": "frost_shard",
             "EffectDuration": 1
           },
           {
-            "SkillId": "void_spike",
+            "SkillId": "holy_light",
+            "EffectDuration": 1
+          },
+          {
+            "SkillId": "barkskin",
             "EffectPower": 0.2
           },
           {
             "SkillId": "thorn_lash",
-            "EffectPower": 0.2
-          },
-          {
-            "SkillId": "dark_slash",
             "EffectPower": 0.2
           }
         ]
@@ -237,10 +277,18 @@
     "Name": "item_set.breswelc",
     "Items": [
       "breswelc_greataxe",
+      "breswelc_greatsword",
+      "breswelc_katana",
+      "breswelc_spear",
       "breswelc_hatchet",
       "breswelc_shield",
       "breswelc_greatblade",
+      "breswelc_soulblade",
+      "breswelc_hammer",
+      "breswelc_lance",
       "breswelc_spinebow",
+      "breswelc_crossbow",
+      "breswelc_slingshot",
       "breswelc_parrying_dagger",
       "serpent_fang",
       "breswelc_scepter",
@@ -271,15 +319,11 @@
         "Pieces": 2,
         "Bonuses": [
           {
-            "SkillId": "crippling_shot",
-            "EffectDuration": 1
-          },
-          {
-            "SkillId": "snare",
-            "EffectDuration": 1
-          },
-          {
             "SkillId": "shield_wall",
+            "EffectPower": 0.25
+          },
+          {
+            "SkillId": "dark_shield",
             "EffectPower": 0.25
           },
           {
@@ -287,23 +331,35 @@
             "EffectDuration": 1
           },
           {
-            "SkillId": "battle_roar",
-            "EffectPower": 0.25
-          },
-          {
-            "SkillId": "divine_protection",
-            "EffectPower": 0.25
+            "SkillId": "tremor",
+            "Power": 0.2
           },
           {
             "SkillId": "evasive_strike",
             "EffectPower": 0.25
           },
           {
-            "SkillId": "mana_barrier",
+            "SkillId": "snare",
+            "EffectDuration": 1
+          },
+          {
+            "SkillId": "crippling_shot",
+            "EffectDuration": 1
+          },
+          {
+            "SkillId": "battle_roar",
             "EffectPower": 0.25
           },
           {
-            "SkillId": "mana_drain",
+            "SkillId": "fire_wave",
+            "Power": 0.2
+          },
+          {
+            "SkillId": "ice_lance",
+            "Power": 0.2
+          },
+          {
+            "SkillId": "divine_protection",
             "EffectPower": 0.25
           },
           {
@@ -311,8 +367,8 @@
             "EffectPower": 0.25
           },
           {
-            "SkillId": "dark_shield",
-            "EffectPower": 0.25
+            "SkillId": "nature_bolt",
+            "Power": 0.2
           }
         ]
       },
@@ -320,15 +376,11 @@
         "Pieces": 4,
         "Bonuses": [
           {
-            "SkillId": "crippling_shot",
-            "ManaCost": -0.2
-          },
-          {
-            "SkillId": "snare",
-            "ManaCost": -0.2
-          },
-          {
             "SkillId": "shield_wall",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "dark_shield",
             "ManaCost": -0.2
           },
           {
@@ -336,11 +388,7 @@
             "ManaCost": -0.2
           },
           {
-            "SkillId": "battle_roar",
-            "ManaCost": -0.2
-          },
-          {
-            "SkillId": "divine_protection",
+            "SkillId": "tremor",
             "ManaCost": -0.2
           },
           {
@@ -348,11 +396,27 @@
             "ManaCost": -0.2
           },
           {
-            "SkillId": "mana_barrier",
+            "SkillId": "snare",
             "ManaCost": -0.2
           },
           {
-            "SkillId": "mana_drain",
+            "SkillId": "crippling_shot",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "battle_roar",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "fire_wave",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "ice_lance",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "divine_protection",
             "ManaCost": -0.2
           },
           {
@@ -360,7 +424,7 @@
             "ManaCost": -0.2
           },
           {
-            "SkillId": "dark_shield",
+            "SkillId": "nature_bolt",
             "ManaCost": -0.2
           }
         ]
@@ -369,15 +433,11 @@
         "Pieces": 6,
         "Bonuses": [
           {
-            "SkillId": "crippling_shot",
-            "Cooldown": -1
-          },
-          {
-            "SkillId": "snare",
-            "Cooldown": -1
-          },
-          {
             "SkillId": "shield_wall",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "dark_shield",
             "Cooldown": -1
           },
           {
@@ -385,11 +445,7 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "battle_roar",
-            "Cooldown": -1
-          },
-          {
-            "SkillId": "divine_protection",
+            "SkillId": "tremor",
             "Cooldown": -1
           },
           {
@@ -397,11 +453,27 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "mana_barrier",
+            "SkillId": "snare",
             "Cooldown": -1
           },
           {
-            "SkillId": "mana_drain",
+            "SkillId": "crippling_shot",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "battle_roar",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "fire_wave",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "ice_lance",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "divine_protection",
             "Cooldown": -1
           },
           {
@@ -409,7 +481,7 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "dark_shield",
+            "SkillId": "nature_bolt",
             "Cooldown": -1
           }
         ]
@@ -418,15 +490,11 @@
         "Pieces": 8,
         "Bonuses": [
           {
-            "SkillId": "crippling_shot",
-            "EffectDuration": 1
-          },
-          {
-            "SkillId": "snare",
-            "EffectDuration": 1
-          },
-          {
             "SkillId": "shield_wall",
+            "EffectPower": 0.25
+          },
+          {
+            "SkillId": "dark_shield",
             "EffectPower": 0.25
           },
           {
@@ -434,23 +502,35 @@
             "EffectDuration": 1
           },
           {
-            "SkillId": "battle_roar",
-            "EffectPower": 0.25
-          },
-          {
-            "SkillId": "divine_protection",
-            "EffectPower": 0.25
+            "SkillId": "tremor",
+            "Power": 0.2
           },
           {
             "SkillId": "evasive_strike",
             "EffectPower": 0.25
           },
           {
-            "SkillId": "mana_barrier",
+            "SkillId": "snare",
+            "EffectDuration": 1
+          },
+          {
+            "SkillId": "crippling_shot",
+            "EffectDuration": 1
+          },
+          {
+            "SkillId": "battle_roar",
             "EffectPower": 0.25
           },
           {
-            "SkillId": "mana_drain",
+            "SkillId": "fire_wave",
+            "Power": 0.2
+          },
+          {
+            "SkillId": "ice_lance",
+            "Power": 0.2
+          },
+          {
+            "SkillId": "divine_protection",
             "EffectPower": 0.25
           },
           {
@@ -458,8 +538,8 @@
             "EffectPower": 0.25
           },
           {
-            "SkillId": "dark_shield",
-            "EffectPower": 0.25
+            "SkillId": "nature_bolt",
+            "Power": 0.2
           }
         ]
       }
@@ -470,10 +550,18 @@
     "Name": "item_set.thornguard",
     "Items": [
       "thornguard_greataxe",
+      "thornguard_greatsword",
+      "thornguard_katana",
+      "thornguard_spear",
       "thornguard_hatchet",
       "thornguard_shield",
       "thornguard_blade",
+      "thornguard_soulblade",
+      "thornguard_hammer",
+      "thornguard_lance",
       "thornguard_bow",
+      "thornguard_crossbow",
+      "thornguard_slingshot",
       "thornguard_parrying_dagger",
       "thornguard_spike",
       "thornguard_scepter",
@@ -504,27 +592,19 @@
         "Pieces": 2,
         "Bonuses": [
           {
-            "SkillId": "eagle_eye",
-            "EffectPower": 0.2
-          },
-          {
-            "SkillId": "feral_slash",
-            "EffectPower": 0.2
-          },
-          {
             "SkillId": "holy_strike",
             "Power": 0.15
+          },
+          {
+            "SkillId": "soul_drain",
+            "EffectPower": 0.2
           },
           {
             "SkillId": "war_cry",
             "EffectPower": 0.2
           },
           {
-            "SkillId": "primal_fury",
-            "EffectPower": 0.2
-          },
-          {
-            "SkillId": "blessing",
+            "SkillId": "boulder_toss",
             "EffectPower": 0.2
           },
           {
@@ -532,20 +612,36 @@
             "EffectPower": 0.2
           },
           {
-            "SkillId": "flame_bolt",
+            "SkillId": "feral_slash",
             "EffectPower": 0.2
           },
           {
-            "SkillId": "arcane_bolt",
-            "Power": 0.15
+            "SkillId": "eagle_eye",
+            "EffectPower": 0.2
+          },
+          {
+            "SkillId": "primal_fury",
+            "EffectPower": 0.2
+          },
+          {
+            "SkillId": "inferno",
+            "EffectPower": 0.2
+          },
+          {
+            "SkillId": "glacial_spike",
+            "EffectDuration": 1
+          },
+          {
+            "SkillId": "purify",
+            "EffectPower": 0.2
           },
           {
             "SkillId": "natures_healing",
             "EffectPower": 0.2
           },
           {
-            "SkillId": "soul_drain",
-            "EffectPower": 0.2
+            "SkillId": "spring_renewal",
+            "Power": 0.15
           }
         ]
       },
@@ -553,15 +649,11 @@
         "Pieces": 4,
         "Bonuses": [
           {
-            "SkillId": "eagle_eye",
-            "ManaCost": -0.2
-          },
-          {
-            "SkillId": "feral_slash",
-            "ManaCost": -0.2
-          },
-          {
             "SkillId": "holy_strike",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "soul_drain",
             "ManaCost": -0.2
           },
           {
@@ -569,11 +661,7 @@
             "ManaCost": -0.2
           },
           {
-            "SkillId": "primal_fury",
-            "ManaCost": -0.2
-          },
-          {
-            "SkillId": "blessing",
+            "SkillId": "boulder_toss",
             "ManaCost": -0.2
           },
           {
@@ -581,11 +669,27 @@
             "ManaCost": -0.2
           },
           {
-            "SkillId": "flame_bolt",
+            "SkillId": "feral_slash",
             "ManaCost": -0.2
           },
           {
-            "SkillId": "arcane_bolt",
+            "SkillId": "eagle_eye",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "primal_fury",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "inferno",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "glacial_spike",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "purify",
             "ManaCost": -0.2
           },
           {
@@ -593,7 +697,7 @@
             "ManaCost": -0.2
           },
           {
-            "SkillId": "soul_drain",
+            "SkillId": "spring_renewal",
             "ManaCost": -0.2
           }
         ]
@@ -602,15 +706,11 @@
         "Pieces": 6,
         "Bonuses": [
           {
-            "SkillId": "eagle_eye",
-            "Cooldown": -1
-          },
-          {
-            "SkillId": "feral_slash",
-            "Cooldown": -1
-          },
-          {
             "SkillId": "holy_strike",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "soul_drain",
             "Cooldown": -1
           },
           {
@@ -618,11 +718,7 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "primal_fury",
-            "Cooldown": -1
-          },
-          {
-            "SkillId": "blessing",
+            "SkillId": "boulder_toss",
             "Cooldown": -1
           },
           {
@@ -630,11 +726,27 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "flame_bolt",
+            "SkillId": "feral_slash",
             "Cooldown": -1
           },
           {
-            "SkillId": "arcane_bolt",
+            "SkillId": "eagle_eye",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "primal_fury",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "inferno",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "glacial_spike",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "purify",
             "Cooldown": -1
           },
           {
@@ -642,7 +754,7 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "soul_drain",
+            "SkillId": "spring_renewal",
             "Cooldown": -1
           }
         ]
@@ -651,27 +763,19 @@
         "Pieces": 8,
         "Bonuses": [
           {
-            "SkillId": "eagle_eye",
-            "EffectPower": 0.2
-          },
-          {
-            "SkillId": "feral_slash",
-            "EffectPower": 0.2
-          },
-          {
             "SkillId": "holy_strike",
             "Power": 0.15
+          },
+          {
+            "SkillId": "soul_drain",
+            "EffectPower": 0.2
           },
           {
             "SkillId": "war_cry",
             "EffectPower": 0.2
           },
           {
-            "SkillId": "primal_fury",
-            "EffectPower": 0.2
-          },
-          {
-            "SkillId": "blessing",
+            "SkillId": "boulder_toss",
             "EffectPower": 0.2
           },
           {
@@ -679,20 +783,36 @@
             "EffectPower": 0.2
           },
           {
-            "SkillId": "flame_bolt",
+            "SkillId": "feral_slash",
             "EffectPower": 0.2
           },
           {
-            "SkillId": "arcane_bolt",
-            "Power": 0.15
+            "SkillId": "eagle_eye",
+            "EffectPower": 0.2
+          },
+          {
+            "SkillId": "primal_fury",
+            "EffectPower": 0.2
+          },
+          {
+            "SkillId": "inferno",
+            "EffectPower": 0.2
+          },
+          {
+            "SkillId": "glacial_spike",
+            "EffectDuration": 1
+          },
+          {
+            "SkillId": "purify",
+            "EffectPower": 0.2
           },
           {
             "SkillId": "natures_healing",
             "EffectPower": 0.2
           },
           {
-            "SkillId": "soul_drain",
-            "EffectPower": 0.2
+            "SkillId": "spring_renewal",
+            "Power": 0.15
           }
         ]
       }
@@ -703,10 +823,18 @@
     "Name": "item_set.rootwarden",
     "Items": [
       "rootwarden_greataxe",
+      "rootwarden_greatsword",
+      "rootwarden_katana",
+      "rootwarden_spear",
       "rootwarden_hatchet",
       "rootwarden_shield",
       "rootwarden_cleaver",
+      "rootwarden_soulblade",
+      "rootwarden_hammer",
+      "rootwarden_lance",
       "blightbane_bow",
+      "rootwarden_crossbow",
+      "rootwarden_slingshot",
       "rootwarden_parrying_dagger",
       "thornroot_dirk",
       "rootwarden_scepter",
@@ -737,15 +865,11 @@
         "Pieces": 2,
         "Bonuses": [
           {
-            "SkillId": "volley",
-            "Power": 0.2
-          },
-          {
-            "SkillId": "hunters_focus",
-            "Power": 0.2
-          },
-          {
             "SkillId": "challenge",
+            "EffectPower": 0.25
+          },
+          {
+            "SkillId": "necrotic_strike",
             "EffectPower": 0.25
           },
           {
@@ -753,11 +877,7 @@
             "Power": 0.2
           },
           {
-            "SkillId": "cleave",
-            "Power": 0.2
-          },
-          {
-            "SkillId": "smite",
+            "SkillId": "stone_skin",
             "EffectPower": 0.25
           },
           {
@@ -765,20 +885,36 @@
             "EffectPower": 0.25
           },
           {
-            "SkillId": "frost_shard",
-            "EffectDuration": 1
+            "SkillId": "venom_cloud",
+            "EffectPower": 0.25
           },
           {
-            "SkillId": "arcane_surge",
+            "SkillId": "volley",
             "Power": 0.2
           },
           {
-            "SkillId": "barkskin",
+            "SkillId": "cleave",
+            "Power": 0.2
+          },
+          {
+            "SkillId": "ignite",
             "EffectPower": 0.25
           },
           {
-            "SkillId": "necrotic_strike",
+            "SkillId": "frost_nova",
             "EffectPower": 0.25
+          },
+          {
+            "SkillId": "smite",
+            "EffectPower": 0.25
+          },
+          {
+            "SkillId": "entangling_roots",
+            "EffectDuration": 1
+          },
+          {
+            "SkillId": "healing_bloom",
+            "Power": 0.2
           }
         ]
       },
@@ -786,15 +922,11 @@
         "Pieces": 4,
         "Bonuses": [
           {
-            "SkillId": "volley",
-            "ManaCost": -0.2
-          },
-          {
-            "SkillId": "hunters_focus",
-            "ManaCost": -0.2
-          },
-          {
             "SkillId": "challenge",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "necrotic_strike",
             "ManaCost": -0.2
           },
           {
@@ -802,11 +934,7 @@
             "ManaCost": -0.2
           },
           {
-            "SkillId": "cleave",
-            "ManaCost": -0.2
-          },
-          {
-            "SkillId": "smite",
+            "SkillId": "stone_skin",
             "ManaCost": -0.2
           },
           {
@@ -814,19 +942,35 @@
             "ManaCost": -0.2
           },
           {
-            "SkillId": "frost_shard",
+            "SkillId": "venom_cloud",
             "ManaCost": -0.2
           },
           {
-            "SkillId": "arcane_surge",
+            "SkillId": "volley",
             "ManaCost": -0.2
           },
           {
-            "SkillId": "barkskin",
+            "SkillId": "cleave",
             "ManaCost": -0.2
           },
           {
-            "SkillId": "necrotic_strike",
+            "SkillId": "ignite",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "frost_nova",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "smite",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "entangling_roots",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "healing_bloom",
             "ManaCost": -0.2
           }
         ]
@@ -835,15 +979,11 @@
         "Pieces": 6,
         "Bonuses": [
           {
-            "SkillId": "volley",
-            "Cooldown": -1
-          },
-          {
-            "SkillId": "hunters_focus",
-            "Cooldown": -1
-          },
-          {
             "SkillId": "challenge",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "necrotic_strike",
             "Cooldown": -1
           },
           {
@@ -851,11 +991,7 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "cleave",
-            "Cooldown": -1
-          },
-          {
-            "SkillId": "smite",
+            "SkillId": "stone_skin",
             "Cooldown": -1
           },
           {
@@ -863,19 +999,35 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "frost_shard",
+            "SkillId": "venom_cloud",
             "Cooldown": -1
           },
           {
-            "SkillId": "arcane_surge",
+            "SkillId": "volley",
             "Cooldown": -1
           },
           {
-            "SkillId": "barkskin",
+            "SkillId": "cleave",
             "Cooldown": -1
           },
           {
-            "SkillId": "necrotic_strike",
+            "SkillId": "ignite",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "frost_nova",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "smite",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "entangling_roots",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "healing_bloom",
             "Cooldown": -1
           }
         ]
@@ -884,15 +1036,11 @@
         "Pieces": 8,
         "Bonuses": [
           {
-            "SkillId": "volley",
-            "Power": 0.2
-          },
-          {
-            "SkillId": "hunters_focus",
-            "Power": 0.2
-          },
-          {
             "SkillId": "challenge",
+            "EffectPower": 0.25
+          },
+          {
+            "SkillId": "necrotic_strike",
             "EffectPower": 0.25
           },
           {
@@ -900,11 +1048,7 @@
             "Power": 0.2
           },
           {
-            "SkillId": "cleave",
-            "Power": 0.2
-          },
-          {
-            "SkillId": "smite",
+            "SkillId": "stone_skin",
             "EffectPower": 0.25
           },
           {
@@ -912,20 +1056,36 @@
             "EffectPower": 0.25
           },
           {
-            "SkillId": "frost_shard",
-            "EffectDuration": 1
+            "SkillId": "venom_cloud",
+            "EffectPower": 0.25
           },
           {
-            "SkillId": "arcane_surge",
+            "SkillId": "volley",
             "Power": 0.2
           },
           {
-            "SkillId": "barkskin",
+            "SkillId": "cleave",
+            "Power": 0.2
+          },
+          {
+            "SkillId": "ignite",
             "EffectPower": 0.25
           },
           {
-            "SkillId": "necrotic_strike",
+            "SkillId": "frost_nova",
             "EffectPower": 0.25
+          },
+          {
+            "SkillId": "smite",
+            "EffectPower": 0.25
+          },
+          {
+            "SkillId": "entangling_roots",
+            "EffectDuration": 1
+          },
+          {
+            "SkillId": "healing_bloom",
+            "Power": 0.2
           }
         ]
       }
@@ -936,10 +1096,18 @@
     "Name": "item_set.crimsonwing",
     "Items": [
       "crimsonwing_greataxe",
+      "crimsonwing_greatsword",
+      "crimsonwing_katana",
+      "crimsonwing_spear",
       "crimsonwing_hatchet",
       "crimsonwing_shield",
       "crimsonwing_blade",
+      "crimsonwing_soulblade",
+      "crimsonwing_hammer",
+      "crimsonwing_lance",
       "crimsonwing_bow",
+      "crimsonwing_crossbow",
+      "crimsonwing_slingshot",
       "crimsonwing_parrying_dagger",
       "crimsonwing_talon",
       "crimsonwing_scepter",
@@ -971,7 +1139,23 @@
         "Pieces": 2,
         "Bonuses": [
           {
-            "SkillId": "quick_shot",
+            "SkillId": "crusader_strike",
+            "Power": 0.15
+          },
+          {
+            "SkillId": "shadow_veil",
+            "EffectPower": 0.2
+          },
+          {
+            "SkillId": "battle_rush",
+            "Power": 0.15
+          },
+          {
+            "SkillId": "granite_form",
+            "EffectPower": 0.2
+          },
+          {
+            "SkillId": "quick_slash",
             "Power": 0.15
           },
           {
@@ -979,15 +1163,19 @@
             "Power": 0.15
           },
           {
-            "SkillId": "crusader_strike",
-            "Power": 0.15
-          },
-          {
-            "SkillId": "battle_rush",
+            "SkillId": "quick_shot",
             "Power": 0.15
           },
           {
             "SkillId": "reckless_strike",
+            "EffectPower": 0.2
+          },
+          {
+            "SkillId": "combustion",
+            "Power": 0.15
+          },
+          {
+            "SkillId": "absolute_zero",
             "Power": 0.15
           },
           {
@@ -995,24 +1183,12 @@
             "Power": 0.15
           },
           {
-            "SkillId": "quick_slash",
-            "Power": 0.15
+            "SkillId": "rejuvenation",
+            "EffectPower": 0.2
           },
           {
-            "SkillId": "elemental_wave",
-            "Power": 0.15
-          },
-          {
-            "SkillId": "arcane_blast",
-            "Power": 0.15
-          },
-          {
-            "SkillId": "nature_bolt",
-            "Power": 0.15
-          },
-          {
-            "SkillId": "shadow_veil",
-            "Power": 0.15
+            "SkillId": "tranquility",
+            "EffectPower": 0.2
           }
         ]
       },
@@ -1020,15 +1196,11 @@
         "Pieces": 4,
         "Bonuses": [
           {
-            "SkillId": "quick_shot",
-            "ManaCost": -0.2
-          },
-          {
-            "SkillId": "swift_strike",
-            "ManaCost": -0.2
-          },
-          {
             "SkillId": "crusader_strike",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "shadow_veil",
             "ManaCost": -0.2
           },
           {
@@ -1036,11 +1208,7 @@
             "ManaCost": -0.2
           },
           {
-            "SkillId": "reckless_strike",
-            "ManaCost": -0.2
-          },
-          {
-            "SkillId": "minor_heal",
+            "SkillId": "granite_form",
             "ManaCost": -0.2
           },
           {
@@ -1048,19 +1216,35 @@
             "ManaCost": -0.2
           },
           {
-            "SkillId": "elemental_wave",
+            "SkillId": "swift_strike",
             "ManaCost": -0.2
           },
           {
-            "SkillId": "arcane_blast",
+            "SkillId": "quick_shot",
             "ManaCost": -0.2
           },
           {
-            "SkillId": "nature_bolt",
+            "SkillId": "reckless_strike",
             "ManaCost": -0.2
           },
           {
-            "SkillId": "shadow_veil",
+            "SkillId": "combustion",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "absolute_zero",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "minor_heal",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "rejuvenation",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "tranquility",
             "ManaCost": -0.2
           }
         ]
@@ -1069,15 +1253,11 @@
         "Pieces": 6,
         "Bonuses": [
           {
-            "SkillId": "quick_shot",
-            "Cooldown": -1
-          },
-          {
-            "SkillId": "swift_strike",
-            "Cooldown": -1
-          },
-          {
             "SkillId": "crusader_strike",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "shadow_veil",
             "Cooldown": -1
           },
           {
@@ -1085,11 +1265,7 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "reckless_strike",
-            "Cooldown": -1
-          },
-          {
-            "SkillId": "minor_heal",
+            "SkillId": "granite_form",
             "Cooldown": -1
           },
           {
@@ -1097,19 +1273,35 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "elemental_wave",
+            "SkillId": "swift_strike",
             "Cooldown": -1
           },
           {
-            "SkillId": "arcane_blast",
+            "SkillId": "quick_shot",
             "Cooldown": -1
           },
           {
-            "SkillId": "nature_bolt",
+            "SkillId": "reckless_strike",
             "Cooldown": -1
           },
           {
-            "SkillId": "shadow_veil",
+            "SkillId": "combustion",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "absolute_zero",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "minor_heal",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "rejuvenation",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "tranquility",
             "Cooldown": -1
           }
         ]
@@ -1118,7 +1310,23 @@
         "Pieces": 8,
         "Bonuses": [
           {
-            "SkillId": "quick_shot",
+            "SkillId": "crusader_strike",
+            "Power": 0.15
+          },
+          {
+            "SkillId": "shadow_veil",
+            "EffectPower": 0.2
+          },
+          {
+            "SkillId": "battle_rush",
+            "Power": 0.15
+          },
+          {
+            "SkillId": "granite_form",
+            "EffectPower": 0.2
+          },
+          {
+            "SkillId": "quick_slash",
             "Power": 0.15
           },
           {
@@ -1126,15 +1334,19 @@
             "Power": 0.15
           },
           {
-            "SkillId": "crusader_strike",
-            "Power": 0.15
-          },
-          {
-            "SkillId": "battle_rush",
+            "SkillId": "quick_shot",
             "Power": 0.15
           },
           {
             "SkillId": "reckless_strike",
+            "EffectPower": 0.2
+          },
+          {
+            "SkillId": "combustion",
+            "Power": 0.15
+          },
+          {
+            "SkillId": "absolute_zero",
             "Power": 0.15
           },
           {
@@ -1142,24 +1354,12 @@
             "Power": 0.15
           },
           {
-            "SkillId": "quick_slash",
-            "Power": 0.15
+            "SkillId": "rejuvenation",
+            "EffectPower": 0.2
           },
           {
-            "SkillId": "elemental_wave",
-            "Power": 0.15
-          },
-          {
-            "SkillId": "arcane_blast",
-            "Power": 0.15
-          },
-          {
-            "SkillId": "nature_bolt",
-            "Power": 0.15
-          },
-          {
-            "SkillId": "shadow_veil",
-            "Power": 0.15
+            "SkillId": "tranquility",
+            "EffectPower": 0.2
           }
         ]
       }
@@ -1170,10 +1370,18 @@
     "Name": "item_set.emberscale",
     "Items": [
       "emberscale_greataxe",
+      "emberscale_greatsword",
+      "emberscale_katana",
+      "emberscale_spear",
       "emberscale_hatchet",
       "emberscale_shield",
       "embermaw_greatblade",
+      "emberscale_soulblade",
+      "emberscale_hammer",
+      "emberscale_lance",
       "cinderwing_bow",
+      "emberscale_crossbow",
+      "emberscale_slingshot",
       "emberscale_parrying_dagger",
       "cinder_fang",
       "emberscale_scepter",
@@ -1205,15 +1413,11 @@
         "Pieces": 2,
         "Bonuses": [
           {
-            "SkillId": "piercing_arrow",
-            "EffectPower": 0.25
-          },
-          {
-            "SkillId": "pack_howl",
-            "EffectPower": 0.25
-          },
-          {
             "SkillId": "bulwark",
+            "EffectPower": 0.25
+          },
+          {
+            "SkillId": "grave_pact",
             "EffectPower": 0.25
           },
           {
@@ -1221,32 +1425,44 @@
             "EffectDuration": 1
           },
           {
-            "SkillId": "bloodletting",
-            "EffectPower": 0.25
-          },
-          {
-            "SkillId": "purify",
-            "EffectPower": 0.25
+            "SkillId": "earthen_grip",
+            "EffectDuration": 1
           },
           {
             "SkillId": "shadowstep",
             "EffectPower": 0.25
           },
           {
-            "SkillId": "chain_lightning",
+            "SkillId": "arrow_storm",
+            "Power": 0.2
+          },
+          {
+            "SkillId": "piercing_arrow",
             "EffectPower": 0.25
           },
           {
-            "SkillId": "arcane_missiles",
+            "SkillId": "bloodletting",
             "EffectPower": 0.25
           },
           {
-            "SkillId": "entangling_roots",
-            "EffectDuration": 1
+            "SkillId": "fireball",
+            "EffectPower": 0.25
           },
           {
-            "SkillId": "grave_pact",
+            "SkillId": "shatter",
+            "Power": 0.2
+          },
+          {
+            "SkillId": "condemn",
             "EffectPower": 0.25
+          },
+          {
+            "SkillId": "sling_stone",
+            "Power": 0.2
+          },
+          {
+            "SkillId": "wild_growth",
+            "Power": 0.2
           }
         ]
       },
@@ -1254,15 +1470,11 @@
         "Pieces": 4,
         "Bonuses": [
           {
-            "SkillId": "piercing_arrow",
-            "ManaCost": -0.2
-          },
-          {
-            "SkillId": "pack_howl",
-            "ManaCost": -0.2
-          },
-          {
             "SkillId": "bulwark",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "grave_pact",
             "ManaCost": -0.2
           },
           {
@@ -1270,11 +1482,7 @@
             "ManaCost": -0.2
           },
           {
-            "SkillId": "bloodletting",
-            "ManaCost": -0.2
-          },
-          {
-            "SkillId": "purify",
+            "SkillId": "earthen_grip",
             "ManaCost": -0.2
           },
           {
@@ -1282,19 +1490,35 @@
             "ManaCost": -0.2
           },
           {
-            "SkillId": "chain_lightning",
+            "SkillId": "arrow_storm",
             "ManaCost": -0.2
           },
           {
-            "SkillId": "arcane_missiles",
+            "SkillId": "piercing_arrow",
             "ManaCost": -0.2
           },
           {
-            "SkillId": "entangling_roots",
+            "SkillId": "bloodletting",
             "ManaCost": -0.2
           },
           {
-            "SkillId": "grave_pact",
+            "SkillId": "fireball",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "shatter",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "condemn",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "sling_stone",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "wild_growth",
             "ManaCost": -0.2
           }
         ]
@@ -1303,15 +1527,11 @@
         "Pieces": 6,
         "Bonuses": [
           {
-            "SkillId": "piercing_arrow",
-            "Cooldown": -1
-          },
-          {
-            "SkillId": "pack_howl",
-            "Cooldown": -1
-          },
-          {
             "SkillId": "bulwark",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "grave_pact",
             "Cooldown": -1
           },
           {
@@ -1319,11 +1539,7 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "bloodletting",
-            "Cooldown": -1
-          },
-          {
-            "SkillId": "purify",
+            "SkillId": "earthen_grip",
             "Cooldown": -1
           },
           {
@@ -1331,19 +1547,35 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "chain_lightning",
+            "SkillId": "arrow_storm",
             "Cooldown": -1
           },
           {
-            "SkillId": "arcane_missiles",
+            "SkillId": "piercing_arrow",
             "Cooldown": -1
           },
           {
-            "SkillId": "entangling_roots",
+            "SkillId": "bloodletting",
             "Cooldown": -1
           },
           {
-            "SkillId": "grave_pact",
+            "SkillId": "fireball",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "shatter",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "condemn",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "sling_stone",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "wild_growth",
             "Cooldown": -1
           }
         ]
@@ -1352,15 +1584,11 @@
         "Pieces": 8,
         "Bonuses": [
           {
-            "SkillId": "piercing_arrow",
-            "EffectPower": 0.25
-          },
-          {
-            "SkillId": "pack_howl",
-            "EffectPower": 0.25
-          },
-          {
             "SkillId": "bulwark",
+            "EffectPower": 0.25
+          },
+          {
+            "SkillId": "grave_pact",
             "EffectPower": 0.25
           },
           {
@@ -1368,32 +1596,44 @@
             "EffectDuration": 1
           },
           {
-            "SkillId": "bloodletting",
-            "EffectPower": 0.25
-          },
-          {
-            "SkillId": "purify",
-            "EffectPower": 0.25
+            "SkillId": "earthen_grip",
+            "EffectDuration": 1
           },
           {
             "SkillId": "shadowstep",
             "EffectPower": 0.25
           },
           {
-            "SkillId": "chain_lightning",
+            "SkillId": "arrow_storm",
+            "Power": 0.2
+          },
+          {
+            "SkillId": "piercing_arrow",
             "EffectPower": 0.25
           },
           {
-            "SkillId": "arcane_missiles",
+            "SkillId": "bloodletting",
             "EffectPower": 0.25
           },
           {
-            "SkillId": "entangling_roots",
-            "EffectDuration": 1
+            "SkillId": "fireball",
+            "EffectPower": 0.25
           },
           {
-            "SkillId": "grave_pact",
+            "SkillId": "shatter",
+            "Power": 0.2
+          },
+          {
+            "SkillId": "condemn",
             "EffectPower": 0.25
+          },
+          {
+            "SkillId": "sling_stone",
+            "Power": 0.2
+          },
+          {
+            "SkillId": "wild_growth",
+            "Power": 0.2
           }
         ]
       }
@@ -1404,10 +1644,18 @@
     "Name": "item_set.sepulcher",
     "Items": [
       "sepulcher_greataxe",
+      "sepulcher_greatsword",
+      "sepulcher_katana",
+      "sepulcher_spear",
       "sepulcher_hatchet",
       "sepulcher_shield",
       "sepulcher_sword",
+      "sepulcher_soulblade",
+      "sepulcher_hammer",
+      "sepulcher_lance",
       "sepulcher_bow",
+      "sepulcher_crossbow",
+      "sepulcher_slingshot",
       "sepulcher_parrying_dagger",
       "sepulcher_dirk",
       "sepulcher_scepter",
@@ -1439,48 +1687,56 @@
         "Pieces": 2,
         "Bonuses": [
           {
-            "SkillId": "rain_of_arrows",
-            "EffectPower": 0.2
-          },
-          {
-            "SkillId": "bear_trap",
-            "EffectDuration": 1
-          },
-          {
             "SkillId": "judgement",
             "EffectDuration": 1
+          },
+          {
+            "SkillId": "dread_aura",
+            "EffectPower": 0.2
           },
           {
             "SkillId": "sundering_strike",
             "EffectPower": 0.2
           },
           {
-            "SkillId": "whirlwind",
-            "EffectPower": 0.2
-          },
-          {
-            "SkillId": "sanctuary",
-            "EffectPower": 0.2
+            "SkillId": "earthquake",
+            "EffectDuration": 1
           },
           {
             "SkillId": "garrote",
             "EffectDuration": 1
           },
           {
-            "SkillId": "glacial_spike",
+            "SkillId": "rain_of_venom",
+            "EffectPower": 0.2
+          },
+          {
+            "SkillId": "killshot",
+            "Power": 0.15
+          },
+          {
+            "SkillId": "whirlwind",
+            "EffectPower": 0.2
+          },
+          {
+            "SkillId": "meteor",
+            "EffectPower": 0.2
+          },
+          {
+            "SkillId": "deep_freeze",
             "EffectDuration": 1
           },
           {
-            "SkillId": "mana_shield",
+            "SkillId": "resurrection_prayer",
             "EffectPower": 0.2
           },
           {
-            "SkillId": "rejuvenation",
+            "SkillId": "call_of_the_wild",
             "EffectPower": 0.2
           },
           {
-            "SkillId": "dread_aura",
-            "EffectPower": 0.2
+            "SkillId": "gaias_embrace",
+            "Power": 0.15
           }
         ]
       },
@@ -1488,15 +1744,11 @@
         "Pieces": 4,
         "Bonuses": [
           {
-            "SkillId": "rain_of_arrows",
-            "ManaCost": -0.2
-          },
-          {
-            "SkillId": "bear_trap",
-            "ManaCost": -0.2
-          },
-          {
             "SkillId": "judgement",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "dread_aura",
             "ManaCost": -0.2
           },
           {
@@ -1504,11 +1756,7 @@
             "ManaCost": -0.2
           },
           {
-            "SkillId": "whirlwind",
-            "ManaCost": -0.2
-          },
-          {
-            "SkillId": "sanctuary",
+            "SkillId": "earthquake",
             "ManaCost": -0.2
           },
           {
@@ -1516,19 +1764,35 @@
             "ManaCost": -0.2
           },
           {
-            "SkillId": "glacial_spike",
+            "SkillId": "rain_of_venom",
             "ManaCost": -0.2
           },
           {
-            "SkillId": "mana_shield",
+            "SkillId": "killshot",
             "ManaCost": -0.2
           },
           {
-            "SkillId": "rejuvenation",
+            "SkillId": "whirlwind",
             "ManaCost": -0.2
           },
           {
-            "SkillId": "dread_aura",
+            "SkillId": "meteor",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "deep_freeze",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "resurrection_prayer",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "call_of_the_wild",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "gaias_embrace",
             "ManaCost": -0.2
           }
         ]
@@ -1537,15 +1801,11 @@
         "Pieces": 6,
         "Bonuses": [
           {
-            "SkillId": "rain_of_arrows",
-            "Cooldown": -1
-          },
-          {
-            "SkillId": "bear_trap",
-            "Cooldown": -1
-          },
-          {
             "SkillId": "judgement",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "dread_aura",
             "Cooldown": -1
           },
           {
@@ -1553,11 +1813,7 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "whirlwind",
-            "Cooldown": -1
-          },
-          {
-            "SkillId": "sanctuary",
+            "SkillId": "earthquake",
             "Cooldown": -1
           },
           {
@@ -1565,19 +1821,35 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "glacial_spike",
+            "SkillId": "rain_of_venom",
             "Cooldown": -1
           },
           {
-            "SkillId": "mana_shield",
+            "SkillId": "killshot",
             "Cooldown": -1
           },
           {
-            "SkillId": "rejuvenation",
+            "SkillId": "whirlwind",
             "Cooldown": -1
           },
           {
-            "SkillId": "dread_aura",
+            "SkillId": "meteor",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "deep_freeze",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "resurrection_prayer",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "call_of_the_wild",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "gaias_embrace",
             "Cooldown": -1
           }
         ]
@@ -1586,48 +1858,56 @@
         "Pieces": 8,
         "Bonuses": [
           {
-            "SkillId": "rain_of_arrows",
-            "EffectPower": 0.2
-          },
-          {
-            "SkillId": "bear_trap",
-            "EffectDuration": 1
-          },
-          {
             "SkillId": "judgement",
             "EffectDuration": 1
+          },
+          {
+            "SkillId": "dread_aura",
+            "EffectPower": 0.2
           },
           {
             "SkillId": "sundering_strike",
             "EffectPower": 0.2
           },
           {
-            "SkillId": "whirlwind",
-            "EffectPower": 0.2
-          },
-          {
-            "SkillId": "sanctuary",
-            "EffectPower": 0.2
+            "SkillId": "earthquake",
+            "EffectDuration": 1
           },
           {
             "SkillId": "garrote",
             "EffectDuration": 1
           },
           {
-            "SkillId": "glacial_spike",
+            "SkillId": "rain_of_venom",
+            "EffectPower": 0.2
+          },
+          {
+            "SkillId": "killshot",
+            "Power": 0.15
+          },
+          {
+            "SkillId": "whirlwind",
+            "EffectPower": 0.2
+          },
+          {
+            "SkillId": "meteor",
+            "EffectPower": 0.2
+          },
+          {
+            "SkillId": "deep_freeze",
             "EffectDuration": 1
           },
           {
-            "SkillId": "mana_shield",
+            "SkillId": "resurrection_prayer",
             "EffectPower": 0.2
           },
           {
-            "SkillId": "rejuvenation",
+            "SkillId": "call_of_the_wild",
             "EffectPower": 0.2
           },
           {
-            "SkillId": "dread_aura",
-            "EffectPower": 0.2
+            "SkillId": "gaias_embrace",
+            "Power": 0.15
           }
         ]
       }
@@ -1638,10 +1918,18 @@
     "Name": "item_set.gravewarden",
     "Items": [
       "gravewarden_greataxe",
+      "gravewarden_greatsword",
+      "gravewarden_katana",
+      "gravewarden_spear",
       "gravewarden_hatchet",
       "gravewarden_shield",
       "gravewarden_blade",
+      "gravewarden_soulblade",
+      "gravewarden_hammer",
+      "gravewarden_lance",
       "bonewhisper_bow",
+      "gravewarden_crossbow",
+      "gravewarden_slingshot",
       "gravewarden_parrying_dagger",
       "soulreaver_dirk",
       "gravewarden_scepter",
@@ -1673,15 +1961,11 @@
         "Pieces": 2,
         "Bonuses": [
           {
-            "SkillId": "hawks_focus",
-            "EffectPower": 0.25
-          },
-          {
-            "SkillId": "predators_strike",
-            "EffectPower": 0.25
-          },
-          {
             "SkillId": "rallying_banner",
+            "EffectPower": 0.25
+          },
+          {
+            "SkillId": "undying_will",
             "EffectPower": 0.25
           },
           {
@@ -1689,11 +1973,7 @@
             "EffectPower": 0.25
           },
           {
-            "SkillId": "unbound_rage",
-            "EffectPower": 0.25
-          },
-          {
-            "SkillId": "resurrection_prayer",
+            "SkillId": "mountains_call",
             "EffectPower": 0.25
           },
           {
@@ -1701,19 +1981,35 @@
             "EffectPower": 0.25
           },
           {
-            "SkillId": "meteor",
+            "SkillId": "multishot",
+            "Power": 0.2
+          },
+          {
+            "SkillId": "heavy_bolt",
+            "Power": 0.2
+          },
+          {
+            "SkillId": "unbound_rage",
             "EffectPower": 0.25
           },
           {
-            "SkillId": "singularity",
-            "EffectDuration": 1
+            "SkillId": "kindle",
+            "EffectPower": 0.25
+          },
+          {
+            "SkillId": "ice_barrier",
+            "EffectPower": 0.25
+          },
+          {
+            "SkillId": "weaken",
+            "EffectPower": 0.25
           },
           {
             "SkillId": "verdant_vigor",
             "EffectPower": 0.25
           },
           {
-            "SkillId": "undying_will",
+            "SkillId": "lifebloom",
             "EffectPower": 0.25
           }
         ]
@@ -1722,15 +2018,11 @@
         "Pieces": 4,
         "Bonuses": [
           {
-            "SkillId": "hawks_focus",
-            "ManaCost": -0.2
-          },
-          {
-            "SkillId": "predators_strike",
-            "ManaCost": -0.2
-          },
-          {
             "SkillId": "rallying_banner",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "undying_will",
             "ManaCost": -0.2
           },
           {
@@ -1738,11 +2030,7 @@
             "ManaCost": -0.2
           },
           {
-            "SkillId": "unbound_rage",
-            "ManaCost": -0.2
-          },
-          {
-            "SkillId": "resurrection_prayer",
+            "SkillId": "mountains_call",
             "ManaCost": -0.2
           },
           {
@@ -1750,11 +2038,27 @@
             "ManaCost": -0.2
           },
           {
-            "SkillId": "meteor",
+            "SkillId": "multishot",
             "ManaCost": -0.2
           },
           {
-            "SkillId": "singularity",
+            "SkillId": "heavy_bolt",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "unbound_rage",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "kindle",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "ice_barrier",
+            "ManaCost": -0.2
+          },
+          {
+            "SkillId": "weaken",
             "ManaCost": -0.2
           },
           {
@@ -1762,7 +2066,7 @@
             "ManaCost": -0.2
           },
           {
-            "SkillId": "undying_will",
+            "SkillId": "lifebloom",
             "ManaCost": -0.2
           }
         ]
@@ -1771,15 +2075,11 @@
         "Pieces": 6,
         "Bonuses": [
           {
-            "SkillId": "hawks_focus",
-            "Cooldown": -1
-          },
-          {
-            "SkillId": "predators_strike",
-            "Cooldown": -1
-          },
-          {
             "SkillId": "rallying_banner",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "undying_will",
             "Cooldown": -1
           },
           {
@@ -1787,11 +2087,7 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "unbound_rage",
-            "Cooldown": -1
-          },
-          {
-            "SkillId": "resurrection_prayer",
+            "SkillId": "mountains_call",
             "Cooldown": -1
           },
           {
@@ -1799,11 +2095,27 @@
             "Cooldown": -1
           },
           {
-            "SkillId": "meteor",
+            "SkillId": "multishot",
             "Cooldown": -1
           },
           {
-            "SkillId": "singularity",
+            "SkillId": "heavy_bolt",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "unbound_rage",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "kindle",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "ice_barrier",
+            "Cooldown": -1
+          },
+          {
+            "SkillId": "weaken",
             "Cooldown": -1
           },
           {
@@ -1811,7 +2123,7 @@
             "BuffMinutes": 60
           },
           {
-            "SkillId": "undying_will",
+            "SkillId": "lifebloom",
             "Cooldown": -1
           }
         ]
@@ -1820,15 +2132,11 @@
         "Pieces": 8,
         "Bonuses": [
           {
-            "SkillId": "hawks_focus",
-            "EffectPower": 0.25
-          },
-          {
-            "SkillId": "predators_strike",
-            "EffectPower": 0.25
-          },
-          {
             "SkillId": "rallying_banner",
+            "EffectPower": 0.25
+          },
+          {
+            "SkillId": "undying_will",
             "EffectPower": 0.25
           },
           {
@@ -1836,11 +2144,7 @@
             "EffectPower": 0.25
           },
           {
-            "SkillId": "unbound_rage",
-            "EffectPower": 0.25
-          },
-          {
-            "SkillId": "resurrection_prayer",
+            "SkillId": "mountains_call",
             "EffectPower": 0.25
           },
           {
@@ -1848,19 +2152,35 @@
             "EffectPower": 0.25
           },
           {
-            "SkillId": "meteor",
+            "SkillId": "multishot",
+            "Power": 0.2
+          },
+          {
+            "SkillId": "heavy_bolt",
+            "Power": 0.2
+          },
+          {
+            "SkillId": "unbound_rage",
             "EffectPower": 0.25
           },
           {
-            "SkillId": "singularity",
-            "EffectDuration": 1
+            "SkillId": "kindle",
+            "EffectPower": 0.25
+          },
+          {
+            "SkillId": "ice_barrier",
+            "EffectPower": 0.25
+          },
+          {
+            "SkillId": "weaken",
+            "EffectPower": 0.25
           },
           {
             "SkillId": "verdant_vigor",
             "EffectPower": 0.25
           },
           {
-            "SkillId": "undying_will",
+            "SkillId": "lifebloom",
             "EffectPower": 0.25
           }
         ]

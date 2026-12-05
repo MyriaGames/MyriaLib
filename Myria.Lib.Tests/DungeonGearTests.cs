@@ -1,3 +1,4 @@
+using Myria.Lib.Core.Entities.Characters;
 using Myria.Lib.Core.Entities.Items;
 using Myria.Lib.Core.Services.Builder;
 using Myria.Lib.Core.Services.Regestries;
@@ -16,10 +17,7 @@ public class DungeonGearTests
 {
     public DungeonGearTests(GameDataFixture _) { }
 
-    private static readonly string[] SelectableClasses =
-        { "Knight", "Barbarian", "Fighter", "SoulsKnight", "Rogue", "Archer", "Hunter", "Cleric", "ArcanMage", "ElementalMage", "Druid" };
-
-    private static readonly string[] Casters = { "Cleric", "ArcanMage", "ElementalMage", "Druid", "RunicMage" };
+    private static readonly string[] SelectableClasses = Myria.Lib.Core.Systems.Enums.CharacterClass.AllBuiltIn.ToArray();
 
     private static readonly string[] Slots =
         { Myria.Lib.Core.Systems.Enums.EquipmentType.Weapon, Myria.Lib.Core.Systems.Enums.EquipmentType.Armor, Myria.Lib.Core.Systems.Enums.EquipmentType.Accessory };
@@ -33,12 +31,18 @@ public class DungeonGearTests
         ItemSetRegistry.All.Single(s => s.Id == setId).Items
             .Select(id => (EquipmentItem)ItemFactory.CreateItem(id)!).ToList();
 
-    private static EquipmentItem PieceFor(string setId, string cls, string slot) =>
-        Pieces(setId).Single(p => p.SlotType == slot && p.AllowedClasses.Contains(cls));
+    private static EquipmentItem PieceFor(string setId, string cls, string slot, string? kind = null) =>
+        Pieces(setId).Single(p => p.SlotType == slot && p.AllowedClasses.Contains(cls) && (kind is null || p.WeaponType == kind));
 
-    /// <summary>What the piece gives its wearer: their attack (physical or magic), defenses and half the HP.</summary>
+    /// <summary>The kinds to compare a slot by: each main-hand weapon kind of the class for the weapon slot
+    /// (v0.3 class rework: a Guardian has a sword and a hammer in every set), one entry for other slots.</summary>
+    private static IEnumerable<string?> KindsFor(string cls, string slot) =>
+        slot == Myria.Lib.Core.Systems.Enums.EquipmentType.Weapon ? ClassProfile.All[cls].MainHand : new string?[] { null };
+
+    /// <summary>What the piece gives its wearer: its attack (physical or magic, whichever it has more of),
+    /// defenses and half the HP. (v0.3 class rework: healers fight physically but heal with MATK gear.)</summary>
     private static float Power(EquipmentBonuses b, string cls) =>
-        (Casters.Contains(cls) ? b.MATK : b.ATK) + b.DEF + b.MDEF + b.HP / 2f;
+        Math.Max(b.ATK, b.MATK) + b.DEF + b.MDEF + b.HP / 2f;
 
     [Fact]
     public void EveryDungeonSet_HasItsRequiredLevel()
@@ -53,8 +57,9 @@ public class DungeonGearTests
         foreach (var (set, _) in Chain)
             foreach (var cls in SelectableClasses)
                 foreach (var slot in Slots)
-                    Assert.True(Pieces(set).Count(p => p.SlotType == slot && p.AllowedClasses.Contains(cls)) == 1,
-                        $"{set}: {cls} needs exactly one {slot}");
+                    foreach (var kind in KindsFor(cls, slot))
+                        Assert.True(Pieces(set).Count(p => p.SlotType == slot && p.AllowedClasses.Contains(cls) && (kind is null || p.WeaponType == kind)) == 1,
+                            $"{set}: {cls} needs exactly one {slot} {kind}");
     }
 
     [Fact]
@@ -64,9 +69,10 @@ public class DungeonGearTests
         for (int i = 2; i < Chain.Length; i += 2)   // stage sets vs the previous end set
             foreach (var cls in SelectableClasses)
                 foreach (var slot in Slots)
+                foreach (var kind in KindsFor(cls, slot))
                 {
-                    var now = PieceFor(Chain[i].Set, cls, slot);
-                    var before = PieceFor(Chain[i - 1].Set, cls, slot);
+                    var now = PieceFor(Chain[i].Set, cls, slot, kind);
+                    var before = PieceFor(Chain[i - 1].Set, cls, slot, kind);
                     Assert.True(Power(now.BaseStats, cls) > Power(before.BaseStats, cls) * plusTen,
                         $"{now.Id} +0 ({Power(now.BaseStats, cls)}) vs {before.Id} +10 ({Power(before.BaseStats, cls) * plusTen}) for {cls}");
                 }
@@ -78,9 +84,10 @@ public class DungeonGearTests
         for (int i = 1; i < Chain.Length; i += 2)   // Breswelc > Siltshell, Rootwarden > Thornguard ...
             foreach (var cls in SelectableClasses)
                 foreach (var slot in Slots)
+                foreach (var kind in KindsFor(cls, slot))
                 {
-                    var end = PieceFor(Chain[i].Set, cls, slot);
-                    var stage = PieceFor(Chain[i - 1].Set, cls, slot);
+                    var end = PieceFor(Chain[i].Set, cls, slot, kind);
+                    var stage = PieceFor(Chain[i - 1].Set, cls, slot, kind);
                     Assert.True(Power(end.BaseStats, cls) > Power(stage.BaseStats, cls) * 1.3f, $"{end.Id} vs {stage.Id} for {cls}");
                 }
     }
@@ -96,7 +103,7 @@ public class DungeonGearTests
     public void CannotEquip_BelowTheRequiredLevel()
     {
         var ch = TestHelpers.CreateCharacter("Eager", 29);
-        ch.Class = "Knight";
+        ch.Class = "Guardian";
         var mail = (EquipmentItem)ItemFactory.CreateItem("wardens_thornmail")!;
         ch.Inventory.AddItem(mail, ch);
 
@@ -114,7 +121,7 @@ public class DungeonGearTests
     public void GearBelowItsLevel_StaysOn_ButGivesNothing()
     {
         var ch = TestHelpers.CreateCharacter("Boosted", 30);
-        ch.Class = "Knight";
+        ch.Class = "Guardian";
         int bareDef = ch.TotalPhysicalDefense, bareHp = ch.MaxHealth;
         ch.ArmorSlot = (EquipmentItem)ItemFactory.CreateItem("crimson_scale_mail")!;   // level 40
 
@@ -130,7 +137,7 @@ public class DungeonGearTests
     public void SetPieces_BelowTheirLevel_DontCountForTheSet()
     {
         var ch = TestHelpers.CreateCharacter("Collector", 30);
-        ch.Class = "Knight";
+        ch.Class = "Guardian";
         var set = ItemSetRegistry.All.Single(s => s.Id == "emberscale");
         ch.WeaponSlot = (EquipmentItem)ItemFactory.CreateItem("embermaw_greatblade")!;
         ch.ArmorSlot = (EquipmentItem)ItemFactory.CreateItem("crimson_scale_mail")!;

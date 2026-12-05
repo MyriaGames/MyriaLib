@@ -30,8 +30,7 @@ public class RarityGuidelineTests
             .Select(e => ItemFactory.CreateItem(e.GetProperty("Id").GetString()!) as EquipmentItem)
             .Where(i => i != null).Cast<EquipmentItem>().ToList();
 
-    private static readonly string[] Classes =
-        { "Knight", "Barbarian", "Fighter", "SoulsKnight", "Rogue", "Archer", "Hunter", "Cleric", "ArcanMage", "ElementalMage", "Druid" };
+    private static readonly string[] Classes = Myria.Lib.Core.Systems.Enums.CharacterClass.AllBuiltIn.ToArray();
 
     [Fact]
     public void NoLegendaryOrGodlyGear_Yet()
@@ -74,7 +73,7 @@ public class RarityGuidelineTests
             var dungeon = ItemSetRegistry.All.Single(s => s.Id == set).Items.Select(id => gear.Single(g => g.Id == id)).ToList();
             foreach (var npc in gear.Where(i => i.Rarity == "Common" && i.RequiredLevel == level))
             {
-                var match = dungeon.First(d => d.SlotType == npc.SlotType && d.AllowedClasses.Intersect(npc.AllowedClasses).Any());
+                var match = dungeon.First(d => d.SlotType == npc.SlotType && d.WeaponType == npc.WeaponType && d.AllowedClasses.Intersect(npc.AllowedClasses).Any());
                 int npcMain = npc.BaseStats.ATK + npc.BaseStats.MATK + npc.BaseStats.DEF + npc.BaseStats.HP;
                 int setMain = match.BaseStats.ATK + match.BaseStats.MATK + match.BaseStats.DEF + match.BaseStats.HP;
                 Assert.True(npcMain < setMain, $"{npc.Id} ({npcMain}) vs {match.Id} ({setMain})");

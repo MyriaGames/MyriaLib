@@ -2,7 +2,7 @@
   {
     "Id": "quick_shot",
     "Name": "Quick Shot",
-    "Description": "A rapid, light ranged attack.",
+    "Description": "A fast crossbow bolt.",
     "Class": "Archer",
     "ManaCost": 6,
     "Type": "Physical",
@@ -112,6 +112,69 @@
     ]
   },
   {
+    "Id": "piercing_arrow",
+    "Name": "Piercing Bolt",
+    "Description": "A bolt that punches through armour, lowering the target's defense.",
+    "Class": "Archer",
+    "ManaCost": 14,
+    "Type": "Physical",
+    "Target": "SingleEnemy",
+    "Damage": 210,
+    "StatToScaleFrom": "ATK",
+    "MinLevel": 25,
+    "Cooldown": 3,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "def_debuff_minor", "ApplyTo": "Target" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "piercing_arrow_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 25 },
+      { "Id": "piercing_arrow_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 25, "MaxPurchases": 2 },
+      { "Id": "piercing_arrow_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 30, "MaxPurchases": 2 },
+      { "Id": "piercing_arrow_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 35 }
+    ]
+  },
+  {
+    "Id": "heavy_bolt",
+    "Name": "Heavy Bolt",
+    "Description": "A fully wound crossbow fires a bolt that strikes with crushing force.",
+    "Class": "Archer",
+    "ManaCost": 18,
+    "Type": "Physical",
+    "Target": "SingleEnemy",
+    "Damage": 240,
+    "StatToScaleFrom": "ATK",
+    "MinLevel": 35,
+    "Cooldown": 4,
+    "AggroModifier": 1,
+    "UpgradeOptions": [
+      { "Id": "heavy_bolt_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 35 },
+      { "Id": "heavy_bolt_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 35, "MaxPurchases": 2 },
+      { "Id": "heavy_bolt_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 40, "MaxPurchases": 2 },
+      { "Id": "heavy_bolt_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 45 }
+    ]
+  },
+  {
+    "Id": "killshot",
+    "Name": "Killshot",
+    "Description": "A perfectly aimed bolt at a vital spot - the Archer's strongest shot.",
+    "Class": "Archer",
+    "ManaCost": 24,
+    "Type": "Physical",
+    "Target": "SingleEnemy",
+    "Damage": 330,
+    "StatToScaleFrom": "ATK",
+    "MinLevel": 45,
+    "Cooldown": 5,
+    "AggroModifier": 1,
+    "UpgradeOptions": [
+      { "Id": "killshot_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 45 },
+      { "Id": "killshot_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 45, "MaxPurchases": 2 },
+      { "Id": "killshot_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 48, "MaxPurchases": 2 },
+      { "Id": "killshot_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 50 }
+    ]
+  },
+  {
     "Id": "swift_strike",
     "Name": "Swift Strike",
     "Description": "A quick, precise attack that hits before the enemy can react.",
@@ -204,30 +267,121 @@
     ]
   },
   {
-    "Id": "hunters_focus",
-    "Name": "Hunter's Focus",
-    "Description": "A patient, deliberate strike from careful observation of the prey.",
+    "Id": "multishot",
+    "Name": "Multishot",
+    "Description": "Looses several arrows at once, hitting every enemy.",
     "Class": "Hunter",
-    "ManaCost": 14,
+    "ManaCost": 18,
     "Type": "Physical",
-    "Target": "SingleEnemy",
-    "Damage": 85,
+    "Target": "AllEnemies",
+    "Damage": 45,
     "StatToScaleFrom": "DEX",
     "MinLevel": 1,
     "Cooldown": 2,
+    "AggroModifier": 1,
     "UpgradeOptions": [
-      { "Id": "hunters_focus_power", "Description": "Increases damage.", "PowerPercent": 0.04 },
-      { "Id": "hunters_focus_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "MaxPurchases": 2 },
-      { "Id": "hunters_focus_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
-      { "Id": "hunters_focus_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 11 },
-      { "Id": "hunters_focus_exposed", "Description": "Finds a gap in the target's guard, weakening its defense.", "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "def_debuff_minor", "ApplyTo": "Target" } ] }
+      { "Id": "multishot_power", "Description": "Increases damage.", "PowerPercent": 0.04 },
+      { "Id": "multishot_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
+      { "Id": "multishot_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
+      { "Id": "multishot_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 11 }
+    ]
+  },
+  {
+    "Id": "venom_cloud",
+    "Name": "Venom Cloud",
+    "Description": "An arrow bursts into a poisonous cloud over every enemy.",
+    "Class": "Hunter",
+    "ManaCost": 18,
+    "Type": "Physical",
+    "Target": "AllEnemies",
+    "Damage": 70,
+    "StatToScaleFrom": "DEX",
+    "MinLevel": 25,
+    "Cooldown": 4,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "poison_moderate", "ApplyTo": "Target" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "venom_cloud_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 25 },
+      { "Id": "venom_cloud_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 25, "MaxPurchases": 2 },
+      { "Id": "venom_cloud_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 30, "MaxPurchases": 2 },
+      { "Id": "venom_cloud_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 35 }
+    ]
+  },
+  {
+    "Id": "bear_trap",
+    "Name": "Bear Trap",
+    "Description": "Lays a heavy trap; the first enemy to step on it is caught fast and wounded.",
+    "Class": "Hunter",
+    "ManaCost": 18,
+    "Type": "Physical",
+    "Target": "SingleEnemy",
+    "Damage": 100,
+    "StatToScaleFrom": "DEX",
+    "MinLevel": 35,
+    "Cooldown": 5,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "stun_long", "ApplyTo": "Target" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "bear_trap_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 35 },
+      { "Id": "bear_trap_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 35, "MaxPurchases": 2 },
+      { "Id": "bear_trap_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 40, "MaxPurchases": 2 },
+      { "Id": "bear_trap_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 45 }
+    ],
+    "Platform": "mono"
+  },
+  {
+    "Id": "arrow_storm",
+    "Name": "Arrow Storm",
+    "Description": "A storm of arrows rains down on every enemy.",
+    "Class": "Hunter",
+    "ManaCost": 20,
+    "Type": "Physical",
+    "Target": "AllEnemies",
+    "Damage": 130,
+    "StatToScaleFrom": "DEX",
+    "MinLevel": 35,
+    "Cooldown": 4,
+    "AggroModifier": 1,
+    "UpgradeOptions": [
+      { "Id": "arrow_storm_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 35 },
+      { "Id": "arrow_storm_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 35, "MaxPurchases": 2 },
+      { "Id": "arrow_storm_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 40, "MaxPurchases": 2 },
+      { "Id": "arrow_storm_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 45 }
+    ],
+    "Platform": "classic"
+  },
+  {
+    "Id": "rain_of_venom",
+    "Name": "Rain of Venom",
+    "Description": "Poisoned arrows fall on every enemy, leaving them all badly poisoned.",
+    "Class": "Hunter",
+    "ManaCost": 27,
+    "Type": "Physical",
+    "Target": "AllEnemies",
+    "Damage": 170,
+    "StatToScaleFrom": "DEX",
+    "MinLevel": 45,
+    "Cooldown": 5,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "poison_strong", "ApplyTo": "Target" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "rain_of_venom_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 45 },
+      { "Id": "rain_of_venom_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 45, "MaxPurchases": 2 },
+      { "Id": "rain_of_venom_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 48, "MaxPurchases": 2 },
+      { "Id": "rain_of_venom_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 50 }
     ]
   },
   {
     "Id": "guard_strike",
     "Name": "Guard Strike",
     "Description": "A disciplined strike delivered from a defensive stance, reinforcing your guard.",
-    "Class": "Knight",
+    "Class": "Guardian",
     "ManaCost": 8,
     "Type": "Physical",
     "Target": "SingleEnemy",
@@ -251,7 +405,7 @@
     "Id": "holy_strike",
     "Name": "Holy Strike",
     "Description": "A righteous blow empowered by faith.",
-    "Class": "Knight",
+    "Class": "Guardian",
     "ManaCost": 12,
     "Type": "Physical",
     "Target": "SingleEnemy",
@@ -272,7 +426,7 @@
     "Id": "shield_wall",
     "Name": "Shield Wall",
     "Description": "Channels defensive energy to restore health and fortify your defenses.",
-    "Class": "Knight",
+    "Class": "Guardian",
     "ManaCost": 14,
     "Type": "Magical",
     "Target": "Self",
@@ -281,7 +435,7 @@
     "MinLevel": 1,
     "Cooldown": 2,
     "IsHealing": true,
-    "AggroModifier": 1.0,
+    "AggroModifier": 1,
     "Effects": [
       { "EffectId": "def_buff_minor", "ApplyTo": "Caster" }
     ],
@@ -297,7 +451,7 @@
     "Id": "challenge",
     "Name": "Challenge",
     "Description": "Issues a challenge that draws the enemy's focus while dealing damage.",
-    "Class": "Knight",
+    "Class": "Guardian",
     "ManaCost": 10,
     "Type": "Physical",
     "Target": "SingleEnemy",
@@ -305,7 +459,7 @@
     "StatToScaleFrom": "ATK",
     "MinLevel": 1,
     "Cooldown": 2,
-    "AggroModifier": 4.0,
+    "AggroModifier": 4,
     "Effects": [
       { "EffectId": "taunt_minor", "ApplyTo": "Caster" }
     ],
@@ -321,7 +475,7 @@
     "Id": "crusader_strike",
     "Name": "Crusader Strike",
     "Description": "A powerful forward strike that uses the full weight of your armor.",
-    "Class": "Knight",
+    "Class": "Guardian",
     "ManaCost": 16,
     "Type": "Physical",
     "Target": "SingleEnemy",
@@ -336,6 +490,76 @@
       { "Id": "crusader_strike_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.07, "RequiredLevel": 6, "MaxPurchases": 2 },
       { "Id": "crusader_strike_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 11 },
       { "Id": "crusader_strike_vigor", "Description": "A righteous blow that briefly heals you.", "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "hp_regen_burst", "ApplyTo": "Caster" } ] }
+    ]
+  },
+  {
+    "Id": "bulwark",
+    "Name": "Bulwark",
+    "Description": "Plants the shield and dares every foe to strike: a burst of armor and magic resistance, and the enemies' attention.",
+    "Class": "Guardian",
+    "ManaCost": 14,
+    "Type": "Physical",
+    "Target": "Self",
+    "StatToScaleFrom": "END",
+    "MinLevel": 25,
+    "Cooldown": 4,
+    "AggroModifier": 2,
+    "Effects": [
+      { "EffectId": "def_buff_short", "ApplyTo": "Caster" },
+      { "EffectId": "mdef_buff_short", "ApplyTo": "Caster" },
+      { "EffectId": "taunt_minor", "ApplyTo": "Caster" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "bulwark_power", "Description": "Increases effects.", "PowerPercent": 0.04, "RequiredLevel": 25 },
+      { "Id": "bulwark_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 25, "MaxPurchases": 2 },
+      { "Id": "bulwark_mastery", "Description": "Greatly increases effects.", "PowerPercent": 0.06, "RequiredLevel": 30, "MaxPurchases": 2 },
+      { "Id": "bulwark_power_2", "Description": "Further increases effects.", "PowerPercent": 0.05, "RequiredLevel": 35 }
+    ]
+  },
+  {
+    "Id": "judgement",
+    "Name": "Judgement",
+    "Description": "A heavy, righteous blow that leaves the target reeling.",
+    "Class": "Guardian",
+    "ManaCost": 18,
+    "Type": "Physical",
+    "Target": "SingleEnemy",
+    "Damage": 160,
+    "StatToScaleFrom": "ATK",
+    "MinLevel": 35,
+    "Cooldown": 4,
+    "AggroModifier": 2,
+    "Effects": [
+      { "EffectId": "stun_short", "ApplyTo": "Target" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "judgement_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 35 },
+      { "Id": "judgement_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 35, "MaxPurchases": 2 },
+      { "Id": "judgement_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 40, "MaxPurchases": 2 },
+      { "Id": "judgement_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 45 }
+    ]
+  },
+  {
+    "Id": "rallying_banner",
+    "Name": "Rallying Banner",
+    "Description": "Raises the banner: the whole party stands firmer and strikes harder for a few turns.",
+    "Class": "Guardian",
+    "ManaCost": 24,
+    "Type": "Physical",
+    "Target": "AllAllies",
+    "StatToScaleFrom": "ATK",
+    "MinLevel": 45,
+    "Cooldown": 5,
+    "AggroModifier": 1.5,
+    "Effects": [
+      { "EffectId": "def_buff_minor", "ApplyTo": "AllAllies" },
+      { "EffectId": "atk_buff_minor", "ApplyTo": "AllAllies" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "rallying_banner_power", "Description": "Increases effects.", "PowerPercent": 0.04, "RequiredLevel": 45 },
+      { "Id": "rallying_banner_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 45, "MaxPurchases": 2 },
+      { "Id": "rallying_banner_mastery", "Description": "Greatly increases effects.", "PowerPercent": 0.06, "RequiredLevel": 48, "MaxPurchases": 2 },
+      { "Id": "rallying_banner_power_2", "Description": "Further increases effects.", "PowerPercent": 0.05, "RequiredLevel": 50 }
     ]
   },
   {
@@ -385,7 +609,7 @@
   {
     "Id": "war_cry",
     "Name": "War Cry",
-    "Description": "An intimidating battle cry that strikes fear and deals damage, bolstering your own strength.",
+    "Description": "A battle cry that raises strength and draws the enemies' attention.",
     "Class": "Fighter",
     "ManaCost": 10,
     "Type": "Physical",
@@ -396,7 +620,8 @@
     "Cooldown": 2,
     "AggroModifier": 0.5,
     "Effects": [
-      { "EffectId": "fighter_str_buff", "ApplyTo": "Caster" }
+      { "EffectId": "fighter_str_buff", "ApplyTo": "Caster" },
+      { "EffectId": "taunt_minor", "ApplyTo": "Caster" }
     ],
     "UpgradeOptions": [
       { "Id": "war_cry_power", "Description": "Increases damage.", "PowerPercent": 0.04 },
@@ -448,6 +673,76 @@
       { "Id": "battle_rush_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
       { "Id": "battle_rush_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 11 },
       { "Id": "battle_rush_adrenaline", "Description": "The rush also raises your STR.", "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "fighter_str_buff", "ApplyTo": "Caster" } ] }
+    ]
+  },
+  {
+    "Id": "shield_bash",
+    "Name": "Pommel Strike",
+    "Description": "Slams the greatsword's pommel into the enemy, stunning it.",
+    "Class": "Fighter",
+    "ManaCost": 14,
+    "Type": "Physical",
+    "Target": "SingleEnemy",
+    "Damage": 120,
+    "StatToScaleFrom": "ATK",
+    "MinLevel": 25,
+    "Cooldown": 4,
+    "AggroModifier": 1.5,
+    "Effects": [
+      { "EffectId": "stun_short", "ApplyTo": "Target" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "shield_bash_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 25 },
+      { "Id": "shield_bash_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 25, "MaxPurchases": 2 },
+      { "Id": "shield_bash_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 30, "MaxPurchases": 2 },
+      { "Id": "shield_bash_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 35 }
+    ]
+  },
+  {
+    "Id": "sundering_strike",
+    "Name": "Sundering Strike",
+    "Description": "A precise strike at the seams of the armor that leaves the target exposed.",
+    "Class": "Fighter",
+    "ManaCost": 18,
+    "Type": "Physical",
+    "Target": "SingleEnemy",
+    "Damage": 200,
+    "StatToScaleFrom": "ATK",
+    "MinLevel": 35,
+    "Cooldown": 3,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "fighter_def_debuff", "ApplyTo": "Target" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "sundering_strike_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 35 },
+      { "Id": "sundering_strike_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 35, "MaxPurchases": 2 },
+      { "Id": "sundering_strike_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 40, "MaxPurchases": 2 },
+      { "Id": "sundering_strike_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 45 }
+    ]
+  },
+  {
+    "Id": "second_wind",
+    "Name": "Second Wind",
+    "Description": "Catches a breath in the thick of the fight: heals and steels the arm.",
+    "Class": "Fighter",
+    "ManaCost": 20,
+    "Type": "Physical",
+    "Target": "Self",
+    "Heal": 180,
+    "StatToScaleFrom": "END",
+    "MinLevel": 45,
+    "Cooldown": 5,
+    "IsHealing": true,
+    "AggroModifier": 0.5,
+    "Effects": [
+      { "EffectId": "fighter_str_buff", "ApplyTo": "Caster" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "second_wind_power", "Description": "Increases healing.", "PowerPercent": 0.04, "RequiredLevel": 45 },
+      { "Id": "second_wind_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 45, "MaxPurchases": 2 },
+      { "Id": "second_wind_mastery", "Description": "Greatly increases healing.", "PowerPercent": 0.06, "RequiredLevel": 48, "MaxPurchases": 2 },
+      { "Id": "second_wind_power_2", "Description": "Further increases healing.", "PowerPercent": 0.05, "RequiredLevel": 50 }
     ]
   },
   {
@@ -523,7 +818,7 @@
   {
     "Id": "reckless_strike",
     "Name": "Reckless Strike",
-    "Description": "An all-out attack with no regard for your own defense.",
+    "Description": "A wild, reckless swing that leaves a bleeding wound.",
     "Class": "Barbarian",
     "ManaCost": 12,
     "Type": "Physical",
@@ -538,6 +833,9 @@
       { "Id": "reckless_strike_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.07, "RequiredLevel": 6, "MaxPurchases": 2 },
       { "Id": "reckless_strike_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 11 },
       { "Id": "reckless_strike_concussive", "Description": "A reckless blow that can stun. Lengthens the cooldown by 2 turns.", "CooldownDelta": 2, "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "stun_short", "ApplyTo": "Target" } ] }
+    ],
+    "Effects": [
+      { "EffectId": "bleed_minor", "ApplyTo": "Target" }
     ]
   },
   {
@@ -552,7 +850,7 @@
     "StatToScaleFrom": "STR",
     "MinLevel": 1,
     "Cooldown": 2,
-    "AggroModifier": 1.0,
+    "AggroModifier": 1,
     "Effects": [
       { "EffectId": "barbarian_fury", "ApplyTo": "Caster" }
     ],
@@ -565,15 +863,84 @@
     ]
   },
   {
+    "Id": "bloodletting",
+    "Name": "Bloodletting",
+    "Description": "A savage cut that keeps bleeding long after the swing.",
+    "Class": "Barbarian",
+    "ManaCost": 14,
+    "Type": "Physical",
+    "Target": "SingleEnemy",
+    "Damage": 220,
+    "StatToScaleFrom": "STR",
+    "MinLevel": 25,
+    "Cooldown": 3,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "bleed_heavy", "ApplyTo": "Target" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "bloodletting_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 25 },
+      { "Id": "bloodletting_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 25, "MaxPurchases": 2 },
+      { "Id": "bloodletting_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 30, "MaxPurchases": 2 },
+      { "Id": "bloodletting_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 35 }
+    ]
+  },
+  {
+    "Id": "whirlwind",
+    "Name": "Whirlwind",
+    "Description": "Spins through every foe at once, battering their guard down.",
+    "Class": "Barbarian",
+    "ManaCost": 20,
+    "Type": "Physical",
+    "Target": "AllEnemies",
+    "Damage": 140,
+    "StatToScaleFrom": "STR",
+    "MinLevel": 35,
+    "Cooldown": 3,
+    "AggroModifier": 1.5,
+    "Effects": [
+      { "EffectId": "barbarian_def_debuff", "ApplyTo": "Target" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "whirlwind_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 35 },
+      { "Id": "whirlwind_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 35, "MaxPurchases": 2 },
+      { "Id": "whirlwind_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 40, "MaxPurchases": 2 },
+      { "Id": "whirlwind_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 45 }
+    ]
+  },
+  {
+    "Id": "unbound_rage",
+    "Name": "Unbound Rage",
+    "Description": "Lets the rage loose: a huge surge of attack for a few turns.",
+    "Class": "Barbarian",
+    "ManaCost": 22,
+    "Type": "Physical",
+    "Target": "Self",
+    "StatToScaleFrom": "STR",
+    "MinLevel": 45,
+    "Cooldown": 5,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "atk_buff_strong", "ApplyTo": "Caster" },
+      { "EffectId": "barbarian_fury", "ApplyTo": "Caster" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "unbound_rage_power", "Description": "Increases effects.", "PowerPercent": 0.04, "RequiredLevel": 45 },
+      { "Id": "unbound_rage_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 45, "MaxPurchases": 2 },
+      { "Id": "unbound_rage_mastery", "Description": "Greatly increases effects.", "PowerPercent": 0.06, "RequiredLevel": 48, "MaxPurchases": 2 },
+      { "Id": "unbound_rage_power_2", "Description": "Further increases effects.", "PowerPercent": 0.05, "RequiredLevel": 50 }
+    ]
+  },
+  {
     "Id": "holy_light",
-    "Name": "Holy Light",
-    "Description": "Calls down holy light to smite an enemy, silencing them with its radiance.",
+    "Name": "Holy Thrust",
+    "Description": "A blessed lance thrust that silences the target.",
     "Class": "Cleric",
     "ManaCost": 10,
-    "Type": "Magical",
+    "Type": "Physical",
     "Target": "SingleEnemy",
     "Damage": 76,
-    "StatToScaleFrom": "MATK",
+    "StatToScaleFrom": "ATK",
     "MinLevel": 1,
     "Cooldown": 2,
     "AggroModifier": 1,
@@ -596,7 +963,7 @@
     "ManaCost": 8,
     "Type": "Magical",
     "Target": "SingleAlly",
-    "Heal": 91,
+    "Heal": 45,
     "StatToScaleFrom": "SPR",
     "MinLevel": 1,
     "Cooldown": 2,
@@ -635,36 +1002,12 @@
     ]
   },
   {
-    "Id": "blessing",
-    "Name": "Blessing",
-    "Description": "Invokes a divine blessing on the caster or a friendly target, empowering their physical and magical attacks.",
-    "Class": "Cleric",
-    "ManaCost": 12,
-    "Type": "Magical",
-    "Target": "SingleAlly",
-    "StatToScaleFrom": "SPR",
-    "MinLevel": 1,
-    "Cooldown": 2,
-    "AggroModifier": 1.0,
-    "Effects": [
-      { "EffectId": "atk_buff_minor", "ApplyTo": "Target" },
-      { "EffectId": "matk_buff_minor", "ApplyTo": "Target" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "blessing_power", "Description": "Strengthens the effect.", "PowerPercent": 0.04 },
-      { "Id": "blessing_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
-      { "Id": "blessing_mastery", "Description": "Greatly strengthens the effect.", "PowerPercent": 0.07, "RequiredLevel": 6, "MaxPurchases": 2 },
-      { "Id": "blessing_power_2", "Description": "Further strengthens the effect.", "PowerPercent": 0.05, "RequiredLevel": 11 },
-      { "Id": "blessing_swiftness", "Description": "The blessing also raises DEX.", "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "dex_buff_minor", "ApplyTo": "Target" } ] }
-    ]
-  },
-  {
     "Id": "smite",
     "Name": "Smite",
-    "Description": "Calls down divine wrath on a single enemy, shattering their defenses.",
+    "Description": "A holy blow that exposes the target, lowering its physical and magical defense by 25%.",
     "Class": "Cleric",
     "ManaCost": 14,
-    "Type": "Magical",
+    "Type": "Physical",
     "Target": "SingleEnemy",
     "Damage": 98,
     "StatToScaleFrom": "ATK",
@@ -672,8 +1015,8 @@
     "Cooldown": 2,
     "AggroModifier": 1,
     "Effects": [
-      { "EffectId": "def_debuff_minor", "ApplyTo": "Target" },
-      { "EffectId": "mdef_debuff_minor", "ApplyTo": "Target" }
+      { "EffectId": "cleric_expose_def", "ApplyTo": "Target" },
+      { "EffectId": "cleric_expose_mdef", "ApplyTo": "Target" }
     ],
     "UpgradeOptions": [
       { "Id": "smite_power", "Description": "Increases damage.", "PowerPercent": 0.03 },
@@ -681,6 +1024,100 @@
       { "Id": "smite_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
       { "Id": "smite_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 11 },
       { "Id": "smite_rebuke", "Description": "Briefly silences the target.", "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "silence_burst", "ApplyTo": "Target" } ] }
+    ]
+  },
+  {
+    "Id": "weaken",
+    "Name": "Weaken",
+    "Description": "A curse that saps the target's strength: its physical and magic attack drop by 25%.",
+    "Class": "Cleric",
+    "ManaCost": 12,
+    "Type": "Physical",
+    "Target": "SingleEnemy",
+    "Damage": 70,
+    "StatToScaleFrom": "ATK",
+    "MinLevel": 1,
+    "Cooldown": 3,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "cleric_weaken_atk", "ApplyTo": "Target" },
+      { "EffectId": "cleric_weaken_matk", "ApplyTo": "Target" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "weaken_power", "Description": "Increases damage.", "PowerPercent": 0.04 },
+      { "Id": "weaken_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
+      { "Id": "weaken_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
+      { "Id": "weaken_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 11 }
+    ]
+  },
+  {
+    "Id": "purify",
+    "Name": "Purify",
+    "Description": "Cleanses an ally's wounds and leaves a healing glow.",
+    "Class": "Cleric",
+    "ManaCost": 14,
+    "Type": "Magical",
+    "Target": "SingleAlly",
+    "Heal": 80,
+    "StatToScaleFrom": "SPR",
+    "MinLevel": 25,
+    "Cooldown": 3,
+    "IsHealing": true,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "hp_regen_moderate", "ApplyTo": "Target" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "purify_power", "Description": "Increases healing.", "PowerPercent": 0.04, "RequiredLevel": 25 },
+      { "Id": "purify_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 25, "MaxPurchases": 2 },
+      { "Id": "purify_mastery", "Description": "Greatly increases healing.", "PowerPercent": 0.06, "RequiredLevel": 30, "MaxPurchases": 2 },
+      { "Id": "purify_power_2", "Description": "Further increases healing.", "PowerPercent": 0.05, "RequiredLevel": 35 }
+    ]
+  },
+  {
+    "Id": "condemn",
+    "Name": "Condemn",
+    "Description": "Passes judgement on every enemy: their attack and physical defense drop by 30%.",
+    "Class": "Cleric",
+    "ManaCost": 24,
+    "Type": "Physical",
+    "Target": "AllEnemies",
+    "Damage": 80,
+    "StatToScaleFrom": "ATK",
+    "MinLevel": 35,
+    "Cooldown": 5,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "cleric_condemn_atk", "ApplyTo": "Target" },
+      { "EffectId": "cleric_condemn_def", "ApplyTo": "Target" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "condemn_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 35 },
+      { "Id": "condemn_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 35, "MaxPurchases": 2 },
+      { "Id": "condemn_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 40, "MaxPurchases": 2 },
+      { "Id": "condemn_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 45 }
+    ]
+  },
+  {
+    "Id": "resurrection_prayer",
+    "Name": "Resurrection Prayer",
+    "Description": "Blesses an ally: should they fall, they rise again.",
+    "Class": "Cleric",
+    "ManaCost": 28,
+    "Type": "Magical",
+    "Target": "SingleAlly",
+    "StatToScaleFrom": "SPR",
+    "MinLevel": 45,
+    "Cooldown": 6,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "resurrection_weak", "ApplyTo": "Target" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "resurrection_prayer_power", "Description": "Increases effects.", "PowerPercent": 0.04, "RequiredLevel": 45 },
+      { "Id": "resurrection_prayer_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 45, "MaxPurchases": 2 },
+      { "Id": "resurrection_prayer_mastery", "Description": "Greatly increases effects.", "PowerPercent": 0.06, "RequiredLevel": 48, "MaxPurchases": 2 },
+      { "Id": "resurrection_prayer_power_2", "Description": "Further increases effects.", "PowerPercent": 0.05, "RequiredLevel": 50 }
     ]
   },
   {
@@ -800,10 +1237,79 @@
     ]
   },
   {
+    "Id": "shadowstep",
+    "Name": "Shadowstep",
+    "Description": "Strikes from the shadows and slips away, harder to hit.",
+    "Class": "Rogue",
+    "ManaCost": 12,
+    "Type": "Physical",
+    "Target": "SingleEnemy",
+    "Damage": 140,
+    "StatToScaleFrom": "DEX",
+    "MinLevel": 25,
+    "Cooldown": 3,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "rogue_eva_buff", "ApplyTo": "Caster" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "shadowstep_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 25 },
+      { "Id": "shadowstep_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 25, "MaxPurchases": 2 },
+      { "Id": "shadowstep_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 30, "MaxPurchases": 2 },
+      { "Id": "shadowstep_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 35 }
+    ]
+  },
+  {
+    "Id": "garrote",
+    "Name": "Garrote",
+    "Description": "A wire around the throat: the target can't cast for a while.",
+    "Class": "Rogue",
+    "ManaCost": 16,
+    "Type": "Physical",
+    "Target": "SingleEnemy",
+    "Damage": 110,
+    "StatToScaleFrom": "DEX",
+    "MinLevel": 35,
+    "Cooldown": 3,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "silence_short", "ApplyTo": "Target" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "garrote_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 35 },
+      { "Id": "garrote_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 35, "MaxPurchases": 2 },
+      { "Id": "garrote_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 40, "MaxPurchases": 2 },
+      { "Id": "garrote_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 45 }
+    ]
+  },
+  {
+    "Id": "death_mark",
+    "Name": "Death Mark",
+    "Description": "Marks a weak spot and drives the blade in.",
+    "Class": "Rogue",
+    "ManaCost": 22,
+    "Type": "Physical",
+    "Target": "SingleEnemy",
+    "Damage": 260,
+    "StatToScaleFrom": "DEX",
+    "MinLevel": 45,
+    "Cooldown": 4,
+    "AggroModifier": 1.5,
+    "Effects": [
+      { "EffectId": "rogue_def_debuff", "ApplyTo": "Target" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "death_mark_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 45 },
+      { "Id": "death_mark_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 45, "MaxPurchases": 2 },
+      { "Id": "death_mark_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 48, "MaxPurchases": 2 },
+      { "Id": "death_mark_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 50 }
+    ]
+  },
+  {
     "Id": "flame_bolt",
     "Name": "Flame Bolt",
-    "Description": "Hurls a bolt of fire that ignites a burning wound on the target.",
-    "Class": "ElementalMage",
+    "Description": "Hurls a bolt of fire that sets the target burning.",
+    "Class": "FireMage",
     "ManaCost": 10,
     "Type": "Magical",
     "Target": "SingleEnemy",
@@ -813,7 +1319,7 @@
     "Cooldown": 2,
     "AggroModifier": 1,
     "Effects": [
-      { "EffectId": "poison_weak", "ApplyTo": "Target" }
+      { "EffectId": "burn_minor", "ApplyTo": "Target" }
     ],
     "UpgradeOptions": [
       { "Id": "flame_bolt_power", "Description": "Increases damage.", "PowerPercent": 0.03 },
@@ -824,10 +1330,164 @@
     ]
   },
   {
+    "Id": "fire_wave",
+    "Name": "Fire Wave",
+    "Description": "A wave of flame washes over every enemy.",
+    "Class": "FireMage",
+    "ManaCost": 22,
+    "Type": "Magical",
+    "Target": "AllEnemies",
+    "Damage": 80,
+    "StatToScaleFrom": "MATK",
+    "MinLevel": 1,
+    "Cooldown": 2,
+    "AggroModifier": 1,
+    "UpgradeOptions": [
+      { "Id": "fire_wave_power", "Description": "Increases damage.", "PowerPercent": 0.04 },
+      { "Id": "fire_wave_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
+      { "Id": "fire_wave_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
+      { "Id": "fire_wave_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 11 }
+    ]
+  },
+  {
+    "Id": "ignite",
+    "Name": "Ignite",
+    "Description": "Sets the target ablaze with fierce, lasting flames.",
+    "Class": "FireMage",
+    "ManaCost": 12,
+    "Type": "Magical",
+    "Target": "SingleEnemy",
+    "Damage": 60,
+    "StatToScaleFrom": "MATK",
+    "MinLevel": 1,
+    "Cooldown": 3,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "burn_moderate", "ApplyTo": "Target" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "ignite_power", "Description": "Increases damage.", "PowerPercent": 0.04 },
+      { "Id": "ignite_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
+      { "Id": "ignite_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
+      { "Id": "ignite_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 11 }
+    ]
+  },
+  {
+    "Id": "fireball",
+    "Name": "Fireball",
+    "Description": "An exploding fireball that burns every enemy.",
+    "Class": "FireMage",
+    "ManaCost": 24,
+    "Type": "Magical",
+    "Target": "AllEnemies",
+    "Damage": 70,
+    "StatToScaleFrom": "MATK",
+    "MinLevel": 1,
+    "Cooldown": 3,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "burn_minor", "ApplyTo": "Target" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "fireball_power", "Description": "Increases damage.", "PowerPercent": 0.04 },
+      { "Id": "fireball_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
+      { "Id": "fireball_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
+      { "Id": "fireball_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 11 }
+    ]
+  },
+  {
+    "Id": "kindle",
+    "Name": "Kindle",
+    "Description": "Stokes the inner fire: magic attack +20% for a while.",
+    "Class": "FireMage",
+    "ManaCost": 12,
+    "Type": "Magical",
+    "Target": "Self",
+    "StatToScaleFrom": "MATK",
+    "MinLevel": 1,
+    "Cooldown": 4,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "fire_kindle", "ApplyTo": "Caster" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "kindle_power", "Description": "Strengthens its effects.", "PowerPercent": 0.04 },
+      { "Id": "kindle_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
+      { "Id": "kindle_mastery", "Description": "Greatly strengthens its effects.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
+      { "Id": "kindle_power_2", "Description": "Further strengthens its effects.", "PowerPercent": 0.05, "RequiredLevel": 11 }
+    ]
+  },
+  {
+    "Id": "inferno",
+    "Name": "Inferno",
+    "Description": "Engulfs every enemy in a raging inferno.",
+    "Class": "FireMage",
+    "ManaCost": 20,
+    "Type": "Magical",
+    "Target": "AllEnemies",
+    "Damage": 140,
+    "StatToScaleFrom": "MATK",
+    "MinLevel": 25,
+    "Cooldown": 4,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "burn_moderate", "ApplyTo": "Target" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "inferno_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 25 },
+      { "Id": "inferno_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 25, "MaxPurchases": 2 },
+      { "Id": "inferno_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 30, "MaxPurchases": 2 },
+      { "Id": "inferno_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 35 }
+    ]
+  },
+  {
+    "Id": "combustion",
+    "Name": "Combustion",
+    "Description": "Makes the flames in a single enemy erupt at once.",
+    "Class": "FireMage",
+    "ManaCost": 18,
+    "Type": "Magical",
+    "Target": "SingleEnemy",
+    "Damage": 240,
+    "StatToScaleFrom": "MATK",
+    "MinLevel": 35,
+    "Cooldown": 4,
+    "AggroModifier": 1,
+    "UpgradeOptions": [
+      { "Id": "combustion_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 35 },
+      { "Id": "combustion_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 35, "MaxPurchases": 2 },
+      { "Id": "combustion_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 40, "MaxPurchases": 2 },
+      { "Id": "combustion_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 45 }
+    ]
+  },
+  {
+    "Id": "meteor",
+    "Name": "Meteor",
+    "Description": "Calls down a blazing meteor on every enemy, leaving them all on fire.",
+    "Class": "FireMage",
+    "ManaCost": 30,
+    "Type": "Magical",
+    "Target": "AllEnemies",
+    "Damage": 240,
+    "StatToScaleFrom": "MATK",
+    "MinLevel": 45,
+    "Cooldown": 5,
+    "AggroModifier": 2,
+    "Effects": [
+      { "EffectId": "burn_strong", "ApplyTo": "Target" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "meteor_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 45 },
+      { "Id": "meteor_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 45, "MaxPurchases": 2 },
+      { "Id": "meteor_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 48, "MaxPurchases": 2 },
+      { "Id": "meteor_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 50 }
+    ]
+  },
+  {
     "Id": "frost_shard",
     "Name": "Frost Shard",
-    "Description": "Launches a shard of ice that freezes the target in place.",
-    "Class": "ElementalMage",
+    "Description": "Launches a shard of ice that freezes the target solid.",
+    "Class": "IceMage",
     "ManaCost": 10,
     "Type": "Magical",
     "Target": "SingleEnemy",
@@ -837,7 +1497,7 @@
     "Cooldown": 4,
     "AggroModifier": 1,
     "Effects": [
-      { "EffectId": "stun_short", "ApplyTo": "Target" }
+      { "EffectId": "freeze_short", "ApplyTo": "Target" }
     ],
     "UpgradeOptions": [
       { "Id": "frost_shard_power", "Description": "Increases damage.", "PowerPercent": 0.03 },
@@ -845,6 +1505,158 @@
       { "Id": "frost_shard_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.05, "RequiredLevel": 6, "MaxPurchases": 2 },
       { "Id": "frost_shard_power_2", "Description": "Further increases damage.", "PowerPercent": 0.04, "RequiredLevel": 11 },
       { "Id": "frost_shard_frostbite", "Description": "Frostbite weakens the target's attack.", "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "atk_debuff_minor", "ApplyTo": "Target" } ] }
+    ]
+  },
+  {
+    "Id": "ice_lance",
+    "Name": "Ice Lance",
+    "Description": "A lance of ice that strikes one enemy hard.",
+    "Class": "IceMage",
+    "ManaCost": 11,
+    "Type": "Magical",
+    "Target": "SingleEnemy",
+    "Damage": 150,
+    "StatToScaleFrom": "MATK",
+    "MinLevel": 1,
+    "Cooldown": 2,
+    "AggroModifier": 1,
+    "UpgradeOptions": [
+      { "Id": "ice_lance_power", "Description": "Increases damage.", "PowerPercent": 0.04 },
+      { "Id": "ice_lance_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
+      { "Id": "ice_lance_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
+      { "Id": "ice_lance_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 11 }
+    ]
+  },
+  {
+    "Id": "frost_nova",
+    "Name": "Frost Nova",
+    "Description": "A ring of frost chills every enemy, lowering their aim.",
+    "Class": "IceMage",
+    "ManaCost": 18,
+    "Type": "Magical",
+    "Target": "AllEnemies",
+    "Damage": 45,
+    "StatToScaleFrom": "MATK",
+    "MinLevel": 1,
+    "Cooldown": 3,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "ice_chill", "ApplyTo": "Target" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "frost_nova_power", "Description": "Increases damage.", "PowerPercent": 0.04 },
+      { "Id": "frost_nova_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
+      { "Id": "frost_nova_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
+      { "Id": "frost_nova_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 11 }
+    ]
+  },
+  {
+    "Id": "shatter",
+    "Name": "Shatter",
+    "Description": "Shatters the ice around one enemy with brutal force.",
+    "Class": "IceMage",
+    "ManaCost": 14,
+    "Type": "Magical",
+    "Target": "SingleEnemy",
+    "Damage": 175,
+    "StatToScaleFrom": "MATK",
+    "MinLevel": 1,
+    "Cooldown": 3,
+    "AggroModifier": 1,
+    "UpgradeOptions": [
+      { "Id": "shatter_power", "Description": "Increases damage.", "PowerPercent": 0.04 },
+      { "Id": "shatter_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
+      { "Id": "shatter_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
+      { "Id": "shatter_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 11 }
+    ]
+  },
+  {
+    "Id": "ice_barrier",
+    "Name": "Ice Barrier",
+    "Description": "A shell of ice: physical and magical defense +30% for a while.",
+    "Class": "IceMage",
+    "ManaCost": 14,
+    "Type": "Magical",
+    "Target": "Self",
+    "StatToScaleFrom": "SPR",
+    "MinLevel": 1,
+    "Cooldown": 4,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "ice_barrier_def", "ApplyTo": "Caster" },
+      { "EffectId": "ice_barrier_mdef", "ApplyTo": "Caster" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "ice_barrier_power", "Description": "Strengthens its effects.", "PowerPercent": 0.04 },
+      { "Id": "ice_barrier_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
+      { "Id": "ice_barrier_mastery", "Description": "Greatly strengthens its effects.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
+      { "Id": "ice_barrier_power_2", "Description": "Further strengthens its effects.", "PowerPercent": 0.05, "RequiredLevel": 11 }
+    ]
+  },
+  {
+    "Id": "glacial_spike",
+    "Name": "Glacial Spike",
+    "Description": "A massive spike of ice that impales and freezes the target.",
+    "Class": "IceMage",
+    "ManaCost": 18,
+    "Type": "Magical",
+    "Target": "SingleEnemy",
+    "Damage": 210,
+    "StatToScaleFrom": "MATK",
+    "MinLevel": 25,
+    "Cooldown": 4,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "freeze_short", "ApplyTo": "Target" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "glacial_spike_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 25 },
+      { "Id": "glacial_spike_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 25, "MaxPurchases": 2 },
+      { "Id": "glacial_spike_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 30, "MaxPurchases": 2 },
+      { "Id": "glacial_spike_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 35 }
+    ]
+  },
+  {
+    "Id": "absolute_zero",
+    "Name": "Absolute Zero",
+    "Description": "Drops one enemy to absolute zero - the strongest single strike of frost.",
+    "Class": "IceMage",
+    "ManaCost": 20,
+    "Type": "Magical",
+    "Target": "SingleEnemy",
+    "Damage": 270,
+    "StatToScaleFrom": "MATK",
+    "MinLevel": 35,
+    "Cooldown": 4,
+    "AggroModifier": 1,
+    "UpgradeOptions": [
+      { "Id": "absolute_zero_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 35 },
+      { "Id": "absolute_zero_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 35, "MaxPurchases": 2 },
+      { "Id": "absolute_zero_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 40, "MaxPurchases": 2 },
+      { "Id": "absolute_zero_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 45 }
+    ]
+  },
+  {
+    "Id": "deep_freeze",
+    "Name": "Deep Freeze",
+    "Description": "Encases one enemy in ice: massive damage and frozen for several turns.",
+    "Class": "IceMage",
+    "ManaCost": 26,
+    "Type": "Magical",
+    "Target": "SingleEnemy",
+    "Damage": 300,
+    "StatToScaleFrom": "MATK",
+    "MinLevel": 45,
+    "Cooldown": 6,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "freeze_long", "ApplyTo": "Target" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "deep_freeze_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 45 },
+      { "Id": "deep_freeze_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 45, "MaxPurchases": 2 },
+      { "Id": "deep_freeze_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 48, "MaxPurchases": 2 },
+      { "Id": "deep_freeze_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 50 }
     ]
   },
   {
@@ -915,6 +1727,29 @@
       { "Id": "mana_barrier_mastery", "Description": "Greatly increases healing.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
       { "Id": "mana_barrier_power_2", "Description": "Further increases healing.", "PowerPercent": 0.05, "RequiredLevel": 11 },
       { "Id": "mana_barrier_spell_ward", "Description": "The barrier also raises magic resistance.", "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "mdef_buff_minor", "ApplyTo": "Caster" } ] }
+    ]
+  },
+  {
+    "Id": "chain_lightning",
+    "Name": "Chain Lightning",
+    "Description": "Lightning that leaps from foe to foe.",
+    "Class": "ElementalMage",
+    "ManaCost": 18,
+    "Type": "Magical",
+    "Target": "AllEnemies",
+    "Damage": 130,
+    "StatToScaleFrom": "MATK",
+    "MinLevel": 25,
+    "Cooldown": 3,
+    "AggroModifier": 1.5,
+    "Effects": [
+      { "EffectId": "poison_spark", "ApplyTo": "Target" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "chain_lightning_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 25 },
+      { "Id": "chain_lightning_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 25, "MaxPurchases": 2 },
+      { "Id": "chain_lightning_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 30, "MaxPurchases": 2 },
+      { "Id": "chain_lightning_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 35 }
     ]
   },
   {
@@ -1027,811 +1862,6 @@
     ]
   },
   {
-    "Id": "thorn_lash",
-    "Name": "Thorn Lash",
-    "Description": "Whips the enemy with thorned vines, inflicting a venomous wound.",
-    "Class": "Druid",
-    "ManaCost": 8,
-    "Type": "Magical",
-    "Target": "SingleEnemy",
-    "Damage": 24,
-    "StatToScaleFrom": "INT",
-    "MinLevel": 1,
-    "Cooldown": 2,
-    "AggroModifier": 1,
-    "Effects": [
-      { "EffectId": "poison_weak", "ApplyTo": "Target" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "thorn_lash_power", "Description": "Increases damage.", "PowerPercent": 0.04 },
-      { "Id": "thorn_lash_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 2 },
-      { "Id": "thorn_lash_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.07, "RequiredLevel": 6, "MaxPurchases": 2 },
-      { "Id": "thorn_lash_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 11 },
-      { "Id": "thorn_lash_entangle", "Description": "Thorns can entangle the target, stunning it. Lengthens the cooldown by 2 turns.", "CooldownDelta": 2, "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "stun_short", "ApplyTo": "Target" } ] }
-    ]
-  },
-  {
-    "Id": "nature_bolt",
-    "Name": "Nature Bolt",
-    "Description": "Fires a bolt of concentrated natural energy.",
-    "Class": "Druid",
-    "ManaCost": 10,
-    "Type": "Magical",
-    "Target": "SingleEnemy",
-    "Damage": 35,
-    "StatToScaleFrom": "MATK",
-    "MinLevel": 1,
-    "Cooldown": 2,
-    "UpgradeOptions": [
-      { "Id": "nature_bolt_power", "Description": "Increases damage.", "PowerPercent": 0.04 },
-      { "Id": "nature_bolt_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
-      { "Id": "nature_bolt_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
-      { "Id": "nature_bolt_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 11 },
-      { "Id": "nature_bolt_verdant_echo", "Description": "Nature's echo briefly heals you.", "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "hp_regen_burst", "ApplyTo": "Caster" } ] }
-    ]
-  },
-  {
-    "Id": "barkskin",
-    "Name": "Barkskin",
-    "Description": "Hardens your skin like bark, restoring health and regenerating vitality.",
-    "Class": "Druid",
-    "ManaCost": 12,
-    "Type": "Magical",
-    "Target": "Self",
-    "Heal": 54,
-    "StatToScaleFrom": "INT",
-    "MinLevel": 1,
-    "Cooldown": 2,
-    "IsHealing": true,
-    "AggroModifier": 1,
-    "Effects": [
-      { "EffectId": "hp_regen_small", "ApplyTo": "Caster" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "barkskin_power", "Description": "Increases healing.", "PowerPercent": 0.04 },
-      { "Id": "barkskin_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
-      { "Id": "barkskin_mastery", "Description": "Greatly increases healing.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
-      { "Id": "barkskin_power_2", "Description": "Further increases healing.", "PowerPercent": 0.05, "RequiredLevel": 11 },
-      { "Id": "barkskin_ironbark", "Description": "Bark hardens, also raising defense.", "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "def_buff_minor", "ApplyTo": "Caster" } ] }
-    ]
-  },
-  {
-    "Id": "wind_gust",
-    "Name": "Wind Gust",
-    "Description": "Calls upon the wind to sharpen the reflexes of all allies, increasing their agility.",
-    "Class": "Druid",
-    "ManaCost": 10,
-    "Type": "Magical",
-    "Target": "AllAllies",
-    "StatToScaleFrom": "SPR",
-    "MinLevel": 1,
-    "Cooldown": 2,
-    "AggroModifier": 0.5,
-    "Effects": [
-      { "EffectId": "druid_dex_buff", "ApplyTo": "Target" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "wind_gust_power", "Description": "Strengthens the effect.", "PowerPercent": 0.04 },
-      { "Id": "wind_gust_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
-      { "Id": "wind_gust_mastery", "Description": "Greatly strengthens the effect.", "PowerPercent": 0.07, "RequiredLevel": 6, "MaxPurchases": 2 },
-      { "Id": "wind_gust_power_2", "Description": "Further strengthens the effect.", "PowerPercent": 0.05, "RequiredLevel": 11 },
-      { "Id": "wind_gust_tailwind", "Description": "The tailwind also raises evasion.", "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "druid_eva_buff", "ApplyTo": "Target" } ] }
-    ]
-  },
-  {
-    "Id": "natures_healing",
-    "Name": "Nature's Healing",
-    "Description": "Channels nature's restorative energy to heal a friendly target and grant ongoing regeneration.",
-    "Class": "Druid",
-    "ManaCost": 20,
-    "Type": "Magical",
-    "Target": "SingleAlly",
-    "Heal": 38,
-    "StatToScaleFrom": "INT",
-    "MinLevel": 1,
-    "Cooldown": 2,
-    "IsHealing": true,
-    "AggroModifier": 1.0,
-    "Effects": [
-      { "EffectId": "druid_regen", "ApplyTo": "Target" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "natures_healing_power", "Description": "Increases healing.", "PowerPercent": 0.04 },
-      { "Id": "natures_healing_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "MaxPurchases": 3 },
-      { "Id": "natures_healing_mastery", "Description": "Greatly increases healing.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
-      { "Id": "natures_healing_power_2", "Description": "Further increases healing.", "PowerPercent": 0.05, "RequiredLevel": 11 },
-      { "Id": "natures_healing_embrace", "Description": "The grove's embrace also raises magic resistance.", "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "mdef_buff_minor", "ApplyTo": "Target" } ] }
-    ]
-  },
-  {
-    "Id": "dark_slash",
-    "Name": "Dark Slash",
-    "Description": "A slash infused with dark energy that saps the target's fighting strength.",
-    "Class": "SoulsKnight",
-    "ManaCost": 10,
-    "Type": "Physical",
-    "Target": "SingleEnemy",
-    "Damage": 105,
-    "StatToScaleFrom": "ATK",
-    "MinLevel": 1,
-    "Cooldown": 2,
-    "AggroModifier": 1.5,
-    "Effects": [
-      { "EffectId": "atk_debuff_minor", "ApplyTo": "Target" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "dark_slash_power", "Description": "Increases damage.", "PowerPercent": 0.03 },
-      { "Id": "dark_slash_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
-      { "Id": "dark_slash_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
-      { "Id": "dark_slash_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 11 },
-      { "Id": "dark_slash_hunger", "Description": "A hungering blade that heals you for part of the damage.", "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "lifesteal_soul", "ApplyTo": "Caster" } ] }
-    ]
-  },
-  {
-    "Id": "soul_drain",
-    "Name": "Soul Drain",
-    "Description": "Siphons life force from an enemy, healing the caster for the damage dealt.",
-    "Class": "SoulsKnight",
-    "ManaCost": 12,
-    "Type": "Magical",
-    "Target": "SingleEnemy",
-    "Damage": 62,
-    "StatToScaleFrom": "INT",
-    "MinLevel": 1,
-    "Cooldown": 2,
-    "AggroModifier": 1.0,
-    "Effects": [
-      { "EffectId": "lifesteal_soul", "ApplyTo": "Caster" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "soul_drain_power", "Description": "Increases damage.", "PowerPercent": 0.04 },
-      { "Id": "soul_drain_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
-      { "Id": "soul_drain_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.07, "RequiredLevel": 6, "MaxPurchases": 2 },
-      { "Id": "soul_drain_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 11 },
-      { "Id": "soul_drain_enervate", "Description": "Also weakens the target's attack.", "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "atk_debuff_minor", "ApplyTo": "Target" } ] }
-    ]
-  },
-  {
-    "Id": "dark_shield",
-    "Name": "Dark Shield",
-    "Description": "Surrounds yourself with dark energy, warding you against magic.",
-    "Class": "SoulsKnight",
-    "ManaCost": 10,
-    "Type": "Magical",
-    "Target": "Self",
-    "StatToScaleFrom": "SPR",
-    "MinLevel": 1,
-    "Cooldown": 2,
-    "AggroModifier": 1,
-    "Effects": [
-      { "EffectId": "mdef_buff_minor", "ApplyTo": "Caster" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "dark_shield_power", "Description": "Strengthens the effect.", "PowerPercent": 0.04 },
-      { "Id": "dark_shield_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
-      { "Id": "dark_shield_mastery", "Description": "Greatly strengthens the effect.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
-      { "Id": "dark_shield_power_2", "Description": "Further strengthens the effect.", "PowerPercent": 0.05, "RequiredLevel": 11 },
-      { "Id": "dark_shield_umbral_ward", "Description": "The shield also raises physical defense.", "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "def_buff_minor", "ApplyTo": "Caster" } ] }
-    ]
-  },
-  {
-    "Id": "necrotic_strike",
-    "Name": "Necrotic Strike",
-    "Description": "A strike that corrupts the enemy's vitality, poisoning and weakening their defenses.",
-    "Class": "SoulsKnight",
-    "ManaCost": 12,
-    "Type": "Physical",
-    "Target": "SingleEnemy",
-    "Damage": 71,
-    "StatToScaleFrom": "ATK",
-    "MinLevel": 1,
-    "Cooldown": 2,
-    "AggroModifier": 1.5,
-    "Effects": [
-      { "EffectId": "poison_moderate", "ApplyTo": "Target" },
-      { "EffectId": "def_debuff_minor", "ApplyTo": "Target" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "necrotic_strike_power", "Description": "Increases damage.", "PowerPercent": 0.04 },
-      { "Id": "necrotic_strike_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
-      { "Id": "necrotic_strike_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.07, "RequiredLevel": 6, "MaxPurchases": 2 },
-      { "Id": "necrotic_strike_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 11 },
-      { "Id": "necrotic_strike_deaths_feast", "Description": "Feeds on the target, healing you for part of the damage.", "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "lifesteal_soul", "ApplyTo": "Caster" } ] }
-    ]
-  },
-  {
-    "Id": "shadow_veil",
-    "Name": "Shadow Veil",
-    "Description": "Cloaks yourself in shadow to deliver a forceful, unseen strike.",
-    "Class": "SoulsKnight",
-    "ManaCost": 14,
-    "Type": "Magical",
-    "Target": "SingleEnemy",
-    "Damage": 110,
-    "StatToScaleFrom": "INT",
-    "AggroModifier": 5,
-    "MinLevel": 1,
-    "Cooldown": 2,
-    "UpgradeOptions": [
-      { "Id": "shadow_veil_power", "Description": "Increases damage.", "PowerPercent": 0.04 },
-      { "Id": "shadow_veil_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "MaxPurchases": 2 },
-      { "Id": "shadow_veil_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
-      { "Id": "shadow_veil_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 11 },
-      { "Id": "shadow_veil_night", "Description": "The veil blinds the target, reducing its aim.", "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "aim_debuff_minor", "ApplyTo": "Target" } ] }
-    ]
-  },
-  {
-    "Id": "verdant_vigor",
-    "Name": "Verdant Vigor",
-    "Description": "Fills an ally with the strength of the wild, raising their maximum HP and MP by 5% for 60 minutes - in and out of fights. Can be cast outside of combat.",
-    "Class": "Druid",
-    "ManaCost": 25,
-    "Type": "Magical",
-    "Target": "SingleAlly",
-    "StatToScaleFrom": "SPR",
-    "MinLevel": 1,
-    "AggroModifier": 0.5,
-    "LastingBuff": { "HpPercent": 0.05, "MpPercent": 0.05, "DurationMinutes": 60 },
-    "UpgradeOptions": [
-      { "Id": "verdant_vigor_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "MaxPurchases": 3 },
-      { "Id": "verdant_vigor_power", "Description": "Raises max HP and MP a little more.", "PowerPercent": 0.03, "RequiredLevel": 6, "MaxPurchases": 2 },
-      { "Id": "verdant_vigor_power_2", "Description": "Further raises max HP and MP.", "PowerPercent": 0.03, "RequiredLevel": 11 }
-    ]
-  },
-  {
-    "Id": "bulwark",
-    "Name": "Bulwark",
-    "Description": "Plants the shield and dares every foe to strike: a burst of armor and magic resistance, and the enemies' attention.",
-    "Class": "Knight",
-    "ManaCost": 14,
-    "Type": "Physical",
-    "Target": "Self",
-    "StatToScaleFrom": "END",
-    "MinLevel": 25,
-    "Cooldown": 4,
-    "AggroModifier": 2,
-    "Effects": [
-      { "EffectId": "def_buff_short", "ApplyTo": "Caster" },
-      { "EffectId": "mdef_buff_short", "ApplyTo": "Caster" },
-      { "EffectId": "taunt_minor", "ApplyTo": "Caster" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "bulwark_power", "Description": "Increases effects.", "PowerPercent": 0.04, "RequiredLevel": 25 },
-      { "Id": "bulwark_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 25, "MaxPurchases": 2 },
-      { "Id": "bulwark_mastery", "Description": "Greatly increases effects.", "PowerPercent": 0.06, "RequiredLevel": 30, "MaxPurchases": 2 },
-      { "Id": "bulwark_power_2", "Description": "Further increases effects.", "PowerPercent": 0.05, "RequiredLevel": 35 }
-    ]
-  },
-  {
-    "Id": "judgement",
-    "Name": "Judgement",
-    "Description": "A heavy, righteous blow that leaves the target reeling.",
-    "Class": "Knight",
-    "ManaCost": 18,
-    "Type": "Physical",
-    "Target": "SingleEnemy",
-    "Damage": 160,
-    "StatToScaleFrom": "ATK",
-    "MinLevel": 35,
-    "Cooldown": 4,
-    "AggroModifier": 2,
-    "Effects": [
-      { "EffectId": "stun_short", "ApplyTo": "Target" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "judgement_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 35 },
-      { "Id": "judgement_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 35, "MaxPurchases": 2 },
-      { "Id": "judgement_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 40, "MaxPurchases": 2 },
-      { "Id": "judgement_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 45 }
-    ]
-  },
-  {
-    "Id": "rallying_banner",
-    "Name": "Rallying Banner",
-    "Description": "Raises the banner: the whole party stands firmer and strikes harder for a few turns.",
-    "Class": "Knight",
-    "ManaCost": 24,
-    "Type": "Physical",
-    "Target": "AllAllies",
-    "StatToScaleFrom": "ATK",
-    "MinLevel": 45,
-    "Cooldown": 5,
-    "AggroModifier": 1.5,
-    "Effects": [
-      { "EffectId": "def_buff_minor", "ApplyTo": "AllAllies" },
-      { "EffectId": "atk_buff_minor", "ApplyTo": "AllAllies" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "rallying_banner_power", "Description": "Increases effects.", "PowerPercent": 0.04, "RequiredLevel": 45 },
-      { "Id": "rallying_banner_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 45, "MaxPurchases": 2 },
-      { "Id": "rallying_banner_mastery", "Description": "Greatly increases effects.", "PowerPercent": 0.06, "RequiredLevel": 48, "MaxPurchases": 2 },
-      { "Id": "rallying_banner_power_2", "Description": "Further increases effects.", "PowerPercent": 0.05, "RequiredLevel": 50 }
-    ]
-  },
-  {
-    "Id": "bloodletting",
-    "Name": "Bloodletting",
-    "Description": "A savage cut that keeps bleeding long after the swing.",
-    "Class": "Barbarian",
-    "ManaCost": 14,
-    "Type": "Physical",
-    "Target": "SingleEnemy",
-    "Damage": 220,
-    "StatToScaleFrom": "STR",
-    "MinLevel": 25,
-    "Cooldown": 3,
-    "AggroModifier": 1,
-    "Effects": [
-      { "EffectId": "poison_moderate", "ApplyTo": "Target" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "bloodletting_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 25 },
-      { "Id": "bloodletting_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 25, "MaxPurchases": 2 },
-      { "Id": "bloodletting_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 30, "MaxPurchases": 2 },
-      { "Id": "bloodletting_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 35 }
-    ]
-  },
-  {
-    "Id": "whirlwind",
-    "Name": "Whirlwind",
-    "Description": "Spins through every foe at once, battering their guard down.",
-    "Class": "Barbarian",
-    "ManaCost": 20,
-    "Type": "Physical",
-    "Target": "AllEnemies",
-    "Damage": 140,
-    "StatToScaleFrom": "STR",
-    "MinLevel": 35,
-    "Cooldown": 3,
-    "AggroModifier": 1.5,
-    "Effects": [
-      { "EffectId": "barbarian_def_debuff", "ApplyTo": "Target" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "whirlwind_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 35 },
-      { "Id": "whirlwind_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 35, "MaxPurchases": 2 },
-      { "Id": "whirlwind_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 40, "MaxPurchases": 2 },
-      { "Id": "whirlwind_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 45 }
-    ]
-  },
-  {
-    "Id": "unbound_rage",
-    "Name": "Unbound Rage",
-    "Description": "Lets the rage loose: a huge surge of attack for a few turns.",
-    "Class": "Barbarian",
-    "ManaCost": 22,
-    "Type": "Physical",
-    "Target": "Self",
-    "StatToScaleFrom": "STR",
-    "MinLevel": 45,
-    "Cooldown": 5,
-    "AggroModifier": 1,
-    "Effects": [
-      { "EffectId": "atk_buff_strong", "ApplyTo": "Caster" },
-      { "EffectId": "barbarian_fury", "ApplyTo": "Caster" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "unbound_rage_power", "Description": "Increases effects.", "PowerPercent": 0.04, "RequiredLevel": 45 },
-      { "Id": "unbound_rage_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 45, "MaxPurchases": 2 },
-      { "Id": "unbound_rage_mastery", "Description": "Greatly increases effects.", "PowerPercent": 0.06, "RequiredLevel": 48, "MaxPurchases": 2 },
-      { "Id": "unbound_rage_power_2", "Description": "Further increases effects.", "PowerPercent": 0.05, "RequiredLevel": 50 }
-    ]
-  },
-  {
-    "Id": "shield_bash",
-    "Name": "Shield Bash",
-    "Description": "Slams the target off balance, stunning it.",
-    "Class": "Fighter",
-    "ManaCost": 14,
-    "Type": "Physical",
-    "Target": "SingleEnemy",
-    "Damage": 120,
-    "StatToScaleFrom": "ATK",
-    "MinLevel": 25,
-    "Cooldown": 4,
-    "AggroModifier": 1.5,
-    "Effects": [
-      { "EffectId": "stun_short", "ApplyTo": "Target" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "shield_bash_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 25 },
-      { "Id": "shield_bash_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 25, "MaxPurchases": 2 },
-      { "Id": "shield_bash_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 30, "MaxPurchases": 2 },
-      { "Id": "shield_bash_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 35 }
-    ]
-  },
-  {
-    "Id": "sundering_strike",
-    "Name": "Sundering Strike",
-    "Description": "A precise strike at the seams of the armor that leaves the target exposed.",
-    "Class": "Fighter",
-    "ManaCost": 18,
-    "Type": "Physical",
-    "Target": "SingleEnemy",
-    "Damage": 200,
-    "StatToScaleFrom": "ATK",
-    "MinLevel": 35,
-    "Cooldown": 3,
-    "AggroModifier": 1,
-    "Effects": [
-      { "EffectId": "fighter_def_debuff", "ApplyTo": "Target" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "sundering_strike_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 35 },
-      { "Id": "sundering_strike_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 35, "MaxPurchases": 2 },
-      { "Id": "sundering_strike_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 40, "MaxPurchases": 2 },
-      { "Id": "sundering_strike_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 45 }
-    ]
-  },
-  {
-    "Id": "second_wind",
-    "Name": "Second Wind",
-    "Description": "Catches a breath in the thick of the fight: heals and steels the arm.",
-    "Class": "Fighter",
-    "ManaCost": 20,
-    "Type": "Physical",
-    "Target": "Self",
-    "Heal": 180,
-    "StatToScaleFrom": "END",
-    "MinLevel": 45,
-    "Cooldown": 5,
-    "IsHealing": true,
-    "AggroModifier": 0.5,
-    "Effects": [
-      { "EffectId": "fighter_str_buff", "ApplyTo": "Caster" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "second_wind_power", "Description": "Increases healing.", "PowerPercent": 0.04, "RequiredLevel": 45 },
-      { "Id": "second_wind_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 45, "MaxPurchases": 2 },
-      { "Id": "second_wind_mastery", "Description": "Greatly increases healing.", "PowerPercent": 0.06, "RequiredLevel": 48, "MaxPurchases": 2 },
-      { "Id": "second_wind_power_2", "Description": "Further increases healing.", "PowerPercent": 0.05, "RequiredLevel": 50 }
-    ]
-  },
-  {
-    "Id": "grave_pact",
-    "Name": "Grave Pact",
-    "Description": "Tears at the target's soul and drinks from the wound.",
-    "Class": "SoulsKnight",
-    "ManaCost": 16,
-    "Type": "Magical",
-    "Target": "SingleEnemy",
-    "Damage": 150,
-    "StatToScaleFrom": "INT",
-    "MinLevel": 25,
-    "Cooldown": 3,
-    "AggroModifier": 1,
-    "Effects": [
-      { "EffectId": "lifesteal_soul", "ApplyTo": "Caster" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "grave_pact_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 25 },
-      { "Id": "grave_pact_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 25, "MaxPurchases": 2 },
-      { "Id": "grave_pact_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 30, "MaxPurchases": 2 },
-      { "Id": "grave_pact_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 35 }
-    ]
-  },
-  {
-    "Id": "dread_aura",
-    "Name": "Dread Aura",
-    "Description": "A wave of dread that saps every foe's strength.",
-    "Class": "SoulsKnight",
-    "ManaCost": 20,
-    "Type": "Magical",
-    "Target": "AllEnemies",
-    "Damage": 90,
-    "StatToScaleFrom": "INT",
-    "MinLevel": 35,
-    "Cooldown": 4,
-    "AggroModifier": 2,
-    "Effects": [
-      { "EffectId": "atk_debuff_minor", "ApplyTo": "Target" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "dread_aura_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 35 },
-      { "Id": "dread_aura_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 35, "MaxPurchases": 2 },
-      { "Id": "dread_aura_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 40, "MaxPurchases": 2 },
-      { "Id": "dread_aura_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 45 }
-    ]
-  },
-  {
-    "Id": "undying_will",
-    "Name": "Undying Will",
-    "Description": "Binds the soul to the body: when it falls, it rises again.",
-    "Class": "SoulsKnight",
-    "ManaCost": 26,
-    "Type": "Magical",
-    "Target": "Self",
-    "StatToScaleFrom": "SPR",
-    "MinLevel": 45,
-    "Cooldown": 6,
-    "AggroModifier": 1,
-    "Effects": [
-      { "EffectId": "resurrection_weak", "ApplyTo": "Caster" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "undying_will_power", "Description": "Increases effects.", "PowerPercent": 0.04, "RequiredLevel": 45 },
-      { "Id": "undying_will_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 45, "MaxPurchases": 2 },
-      { "Id": "undying_will_mastery", "Description": "Greatly increases effects.", "PowerPercent": 0.06, "RequiredLevel": 48, "MaxPurchases": 2 },
-      { "Id": "undying_will_power_2", "Description": "Further increases effects.", "PowerPercent": 0.05, "RequiredLevel": 50 }
-    ]
-  },
-  {
-    "Id": "shadowstep",
-    "Name": "Shadowstep",
-    "Description": "Strikes from the shadows and slips away, harder to hit.",
-    "Class": "Rogue",
-    "ManaCost": 12,
-    "Type": "Physical",
-    "Target": "SingleEnemy",
-    "Damage": 140,
-    "StatToScaleFrom": "DEX",
-    "MinLevel": 25,
-    "Cooldown": 3,
-    "AggroModifier": 1,
-    "Effects": [
-      { "EffectId": "rogue_eva_buff", "ApplyTo": "Caster" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "shadowstep_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 25 },
-      { "Id": "shadowstep_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 25, "MaxPurchases": 2 },
-      { "Id": "shadowstep_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 30, "MaxPurchases": 2 },
-      { "Id": "shadowstep_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 35 }
-    ]
-  },
-  {
-    "Id": "garrote",
-    "Name": "Garrote",
-    "Description": "A wire around the throat: the target can't cast for a while.",
-    "Class": "Rogue",
-    "ManaCost": 16,
-    "Type": "Physical",
-    "Target": "SingleEnemy",
-    "Damage": 110,
-    "StatToScaleFrom": "DEX",
-    "MinLevel": 35,
-    "Cooldown": 3,
-    "AggroModifier": 1,
-    "Effects": [
-      { "EffectId": "silence_short", "ApplyTo": "Target" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "garrote_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 35 },
-      { "Id": "garrote_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 35, "MaxPurchases": 2 },
-      { "Id": "garrote_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 40, "MaxPurchases": 2 },
-      { "Id": "garrote_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 45 }
-    ]
-  },
-  {
-    "Id": "death_mark",
-    "Name": "Death Mark",
-    "Description": "Marks a weak spot and drives the blade in.",
-    "Class": "Rogue",
-    "ManaCost": 22,
-    "Type": "Physical",
-    "Target": "SingleEnemy",
-    "Damage": 260,
-    "StatToScaleFrom": "DEX",
-    "MinLevel": 45,
-    "Cooldown": 4,
-    "AggroModifier": 1.5,
-    "Effects": [
-      { "EffectId": "rogue_def_debuff", "ApplyTo": "Target" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "death_mark_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 45 },
-      { "Id": "death_mark_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 45, "MaxPurchases": 2 },
-      { "Id": "death_mark_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 48, "MaxPurchases": 2 },
-      { "Id": "death_mark_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 50 }
-    ]
-  },
-  {
-    "Id": "piercing_arrow",
-    "Name": "Piercing Arrow",
-    "Description": "An arrow that punches straight through armor.",
-    "Class": "Archer",
-    "ManaCost": 14,
-    "Type": "Physical",
-    "Target": "SingleEnemy",
-    "Damage": 210,
-    "StatToScaleFrom": "ATK",
-    "MinLevel": 25,
-    "Cooldown": 3,
-    "AggroModifier": 1,
-    "Effects": [
-      { "EffectId": "def_debuff_minor", "ApplyTo": "Target" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "piercing_arrow_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 25 },
-      { "Id": "piercing_arrow_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 25, "MaxPurchases": 2 },
-      { "Id": "piercing_arrow_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 30, "MaxPurchases": 2 },
-      { "Id": "piercing_arrow_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 35 }
-    ]
-  },
-  {
-    "Id": "rain_of_arrows",
-    "Name": "Rain of Arrows",
-    "Description": "A volley of barbed arrows rains on every foe.",
-    "Class": "Archer",
-    "ManaCost": 20,
-    "Type": "Physical",
-    "Target": "AllEnemies",
-    "Damage": 120,
-    "StatToScaleFrom": "ATK",
-    "MinLevel": 35,
-    "Cooldown": 4,
-    "AggroModifier": 1.5,
-    "Effects": [
-      { "EffectId": "poison_weak", "ApplyTo": "Target" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "rain_of_arrows_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 35 },
-      { "Id": "rain_of_arrows_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 35, "MaxPurchases": 2 },
-      { "Id": "rain_of_arrows_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 40, "MaxPurchases": 2 },
-      { "Id": "rain_of_arrows_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 45 }
-    ]
-  },
-  {
-    "Id": "hawks_focus",
-    "Name": "Hawk's Focus",
-    "Description": "Narrows the world to the target: sharper aim and harder shots.",
-    "Class": "Archer",
-    "ManaCost": 18,
-    "Type": "Physical",
-    "Target": "Self",
-    "StatToScaleFrom": "ATK",
-    "MinLevel": 45,
-    "Cooldown": 4,
-    "AggroModifier": 0.5,
-    "Effects": [
-      { "EffectId": "aim_buff_minor", "ApplyTo": "Caster" },
-      { "EffectId": "atk_buff_minor", "ApplyTo": "Caster" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "hawks_focus_power", "Description": "Increases effects.", "PowerPercent": 0.04, "RequiredLevel": 45 },
-      { "Id": "hawks_focus_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 45, "MaxPurchases": 2 },
-      { "Id": "hawks_focus_mastery", "Description": "Greatly increases effects.", "PowerPercent": 0.06, "RequiredLevel": 48, "MaxPurchases": 2 },
-      { "Id": "hawks_focus_power_2", "Description": "Further increases effects.", "PowerPercent": 0.05, "RequiredLevel": 50 }
-    ]
-  },
-  {
-    "Id": "pack_howl",
-    "Name": "Pack Howl",
-    "Description": "A howl that wakes the predator within.",
-    "Class": "Hunter",
-    "ManaCost": 14,
-    "Type": "Physical",
-    "Target": "Self",
-    "StatToScaleFrom": "DEX",
-    "MinLevel": 25,
-    "Cooldown": 4,
-    "AggroModifier": 1,
-    "Effects": [
-      { "EffectId": "dex_buff_minor", "ApplyTo": "Caster" },
-      { "EffectId": "atk_buff_minor", "ApplyTo": "Caster" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "pack_howl_power", "Description": "Increases effects.", "PowerPercent": 0.04, "RequiredLevel": 25 },
-      { "Id": "pack_howl_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 25, "MaxPurchases": 2 },
-      { "Id": "pack_howl_mastery", "Description": "Greatly increases effects.", "PowerPercent": 0.06, "RequiredLevel": 30, "MaxPurchases": 2 },
-      { "Id": "pack_howl_power_2", "Description": "Further increases effects.", "PowerPercent": 0.05, "RequiredLevel": 35 }
-    ]
-  },
-  {
-    "Id": "bear_trap",
-    "Name": "Bear Trap",
-    "Description": "Snaps shut on the target and holds it fast for several turns.",
-    "Class": "Hunter",
-    "ManaCost": 18,
-    "Type": "Physical",
-    "Target": "SingleEnemy",
-    "Damage": 100,
-    "StatToScaleFrom": "DEX",
-    "MinLevel": 35,
-    "Cooldown": 5,
-    "AggroModifier": 1,
-    "Effects": [
-      { "EffectId": "stun_long", "ApplyTo": "Target" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "bear_trap_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 35 },
-      { "Id": "bear_trap_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 35, "MaxPurchases": 2 },
-      { "Id": "bear_trap_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 40, "MaxPurchases": 2 },
-      { "Id": "bear_trap_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 45 }
-    ]
-  },
-  {
-    "Id": "predators_strike",
-    "Name": "Predator's Strike",
-    "Description": "A killing lunge whose wound festers.",
-    "Class": "Hunter",
-    "ManaCost": 22,
-    "Type": "Physical",
-    "Target": "SingleEnemy",
-    "Damage": 270,
-    "StatToScaleFrom": "DEX",
-    "MinLevel": 45,
-    "Cooldown": 4,
-    "AggroModifier": 1.5,
-    "Effects": [
-      { "EffectId": "poison_moderate", "ApplyTo": "Target" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "predators_strike_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 45 },
-      { "Id": "predators_strike_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 45, "MaxPurchases": 2 },
-      { "Id": "predators_strike_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 48, "MaxPurchases": 2 },
-      { "Id": "predators_strike_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 50 }
-    ]
-  },
-  {
-    "Id": "purify",
-    "Name": "Purify",
-    "Description": "Cleanses an ally's wounds and leaves a healing glow.",
-    "Class": "Cleric",
-    "ManaCost": 14,
-    "Type": "Magical",
-    "Target": "SingleAlly",
-    "Heal": 120,
-    "StatToScaleFrom": "SPR",
-    "MinLevel": 25,
-    "Cooldown": 3,
-    "IsHealing": true,
-    "AggroModifier": 1,
-    "Effects": [
-      { "EffectId": "hp_regen_moderate", "ApplyTo": "Target" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "purify_power", "Description": "Increases healing.", "PowerPercent": 0.04, "RequiredLevel": 25 },
-      { "Id": "purify_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 25, "MaxPurchases": 2 },
-      { "Id": "purify_mastery", "Description": "Greatly increases healing.", "PowerPercent": 0.06, "RequiredLevel": 30, "MaxPurchases": 2 },
-      { "Id": "purify_power_2", "Description": "Further increases healing.", "PowerPercent": 0.05, "RequiredLevel": 35 }
-    ]
-  },
-  {
-    "Id": "sanctuary",
-    "Name": "Sanctuary",
-    "Description": "A circle of holy light shields the whole party.",
-    "Class": "Cleric",
-    "ManaCost": 24,
-    "Type": "Magical",
-    "Target": "AllAllies",
-    "StatToScaleFrom": "SPR",
-    "MinLevel": 35,
-    "Cooldown": 5,
-    "AggroModifier": 1.5,
-    "Effects": [
-      { "EffectId": "def_buff_minor", "ApplyTo": "AllAllies" },
-      { "EffectId": "mdef_buff_minor", "ApplyTo": "AllAllies" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "sanctuary_power", "Description": "Increases effects.", "PowerPercent": 0.04, "RequiredLevel": 35 },
-      { "Id": "sanctuary_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 35, "MaxPurchases": 2 },
-      { "Id": "sanctuary_mastery", "Description": "Greatly increases effects.", "PowerPercent": 0.06, "RequiredLevel": 40, "MaxPurchases": 2 },
-      { "Id": "sanctuary_power_2", "Description": "Further increases effects.", "PowerPercent": 0.05, "RequiredLevel": 45 }
-    ]
-  },
-  {
-    "Id": "resurrection_prayer",
-    "Name": "Resurrection Prayer",
-    "Description": "Blesses an ally: should they fall, they rise again.",
-    "Class": "Cleric",
-    "ManaCost": 28,
-    "Type": "Magical",
-    "Target": "SingleAlly",
-    "StatToScaleFrom": "SPR",
-    "MinLevel": 45,
-    "Cooldown": 6,
-    "AggroModifier": 1,
-    "Effects": [
-      { "EffectId": "resurrection_weak", "ApplyTo": "Target" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "resurrection_prayer_power", "Description": "Increases effects.", "PowerPercent": 0.04, "RequiredLevel": 45 },
-      { "Id": "resurrection_prayer_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 45, "MaxPurchases": 2 },
-      { "Id": "resurrection_prayer_mastery", "Description": "Greatly increases effects.", "PowerPercent": 0.06, "RequiredLevel": 48, "MaxPurchases": 2 },
-      { "Id": "resurrection_prayer_power_2", "Description": "Further increases effects.", "PowerPercent": 0.05, "RequiredLevel": 50 }
-    ]
-  },
-  {
     "Id": "arcane_missiles",
     "Name": "Arcane Missiles",
     "Description": "A barrage of arcane bolts that frays the target's wards.",
@@ -1902,72 +1932,314 @@
     ]
   },
   {
-    "Id": "chain_lightning",
-    "Name": "Chain Lightning",
-    "Description": "Lightning that leaps from foe to foe.",
-    "Class": "ElementalMage",
-    "ManaCost": 18,
-    "Type": "Magical",
-    "Target": "AllEnemies",
-    "Damage": 130,
-    "StatToScaleFrom": "MATK",
-    "MinLevel": 25,
-    "Cooldown": 3,
-    "AggroModifier": 1.5,
-    "Effects": [
-      { "EffectId": "poison_spark", "ApplyTo": "Target" }
-    ],
-    "UpgradeOptions": [
-      { "Id": "chain_lightning_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 25 },
-      { "Id": "chain_lightning_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 25, "MaxPurchases": 2 },
-      { "Id": "chain_lightning_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 30, "MaxPurchases": 2 },
-      { "Id": "chain_lightning_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 35 }
-    ]
-  },
-  {
-    "Id": "glacial_spike",
-    "Name": "Glacial Spike",
-    "Description": "A spike of ice that freezes the target in place.",
-    "Class": "ElementalMage",
-    "ManaCost": 18,
+    "Id": "thorn_lash",
+    "Name": "Thorn Lash",
+    "Description": "Whips the enemy with thorned vines, inflicting a venomous wound.",
+    "Class": "NatureMage",
+    "ManaCost": 8,
     "Type": "Magical",
     "Target": "SingleEnemy",
-    "Damage": 210,
+    "Damage": 24,
     "StatToScaleFrom": "MATK",
-    "MinLevel": 35,
-    "Cooldown": 4,
+    "MinLevel": 1,
+    "Cooldown": 2,
     "AggroModifier": 1,
     "Effects": [
-      { "EffectId": "stun_short", "ApplyTo": "Target" }
+      { "EffectId": "poison_weak", "ApplyTo": "Target" }
     ],
     "UpgradeOptions": [
-      { "Id": "glacial_spike_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 35 },
-      { "Id": "glacial_spike_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 35, "MaxPurchases": 2 },
-      { "Id": "glacial_spike_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 40, "MaxPurchases": 2 },
-      { "Id": "glacial_spike_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 45 }
+      { "Id": "thorn_lash_power", "Description": "Increases damage.", "PowerPercent": 0.04 },
+      { "Id": "thorn_lash_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 2 },
+      { "Id": "thorn_lash_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.07, "RequiredLevel": 6, "MaxPurchases": 2 },
+      { "Id": "thorn_lash_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 11 },
+      { "Id": "thorn_lash_entangle", "Description": "Thorns can entangle the target, stunning it. Lengthens the cooldown by 2 turns.", "CooldownDelta": 2, "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "stun_short", "ApplyTo": "Target" } ] }
     ]
   },
   {
-    "Id": "meteor",
-    "Name": "Meteor",
-    "Description": "Calls down a burning rock that sets every foe ablaze.",
-    "Class": "ElementalMage",
-    "ManaCost": 30,
+    "Id": "nature_bolt",
+    "Name": "Nature Bolt",
+    "Description": "Fires a bolt of concentrated natural energy.",
+    "Class": "NatureMage",
+    "ManaCost": 10,
     "Type": "Magical",
-    "Target": "AllEnemies",
-    "Damage": 240,
+    "Target": "SingleEnemy",
+    "Damage": 35,
     "StatToScaleFrom": "MATK",
-    "MinLevel": 45,
-    "Cooldown": 5,
-    "AggroModifier": 2,
+    "MinLevel": 1,
+    "Cooldown": 2,
+    "UpgradeOptions": [
+      { "Id": "nature_bolt_power", "Description": "Increases damage.", "PowerPercent": 0.04 },
+      { "Id": "nature_bolt_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
+      { "Id": "nature_bolt_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
+      { "Id": "nature_bolt_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 11 },
+      { "Id": "nature_bolt_verdant_echo", "Description": "Nature's echo briefly heals you.", "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "hp_regen_burst", "ApplyTo": "Caster" } ] }
+    ]
+  },
+  {
+    "Id": "healing_bloom",
+    "Name": "Healing Bloom",
+    "Description": "A blossom of light that heals an ally greatly.",
+    "Class": "NatureMage",
+    "ManaCost": 14,
+    "Type": "Magical",
+    "Target": "SingleAlly",
+    "Heal": 95,
+    "StatToScaleFrom": "SPR",
+    "MinLevel": 1,
+    "Cooldown": 2,
+    "IsHealing": true,
+    "AggroModifier": 1,
+    "UpgradeOptions": [
+      { "Id": "healing_bloom_power", "Description": "Increases healing.", "PowerPercent": 0.04 },
+      { "Id": "healing_bloom_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
+      { "Id": "healing_bloom_mastery", "Description": "Greatly increases healing.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
+      { "Id": "healing_bloom_power_2", "Description": "Further increases healing.", "PowerPercent": 0.05, "RequiredLevel": 11 }
+    ]
+  },
+  {
+    "Id": "wild_growth",
+    "Name": "Wild Growth",
+    "Description": "Living growth heals the whole party.",
+    "Class": "NatureMage",
+    "ManaCost": 22,
+    "Type": "Magical",
+    "Target": "AllAllies",
+    "Heal": 50,
+    "StatToScaleFrom": "SPR",
+    "MinLevel": 1,
+    "Cooldown": 3,
+    "IsHealing": true,
+    "AggroModifier": 1,
+    "UpgradeOptions": [
+      { "Id": "wild_growth_power", "Description": "Increases healing.", "PowerPercent": 0.04 },
+      { "Id": "wild_growth_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
+      { "Id": "wild_growth_mastery", "Description": "Greatly increases healing.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
+      { "Id": "wild_growth_power_2", "Description": "Further increases healing.", "PowerPercent": 0.05, "RequiredLevel": 11 }
+    ]
+  },
+  {
+    "Id": "lifebloom",
+    "Name": "Lifebloom",
+    "Description": "Heals an ally and lets life bloom on them, restoring HP every turn.",
+    "Class": "NatureMage",
+    "ManaCost": 16,
+    "Type": "Magical",
+    "Target": "SingleAlly",
+    "Heal": 40,
+    "StatToScaleFrom": "SPR",
+    "MinLevel": 1,
+    "Cooldown": 3,
+    "IsHealing": true,
+    "AggroModifier": 1,
     "Effects": [
-      { "EffectId": "poison_strong", "ApplyTo": "Target" }
+      { "EffectId": "nature_regen", "ApplyTo": "Target" }
     ],
     "UpgradeOptions": [
-      { "Id": "meteor_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 45 },
-      { "Id": "meteor_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 45, "MaxPurchases": 2 },
-      { "Id": "meteor_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 48, "MaxPurchases": 2 },
-      { "Id": "meteor_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 50 }
+      { "Id": "lifebloom_power", "Description": "Increases healing.", "PowerPercent": 0.04 },
+      { "Id": "lifebloom_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
+      { "Id": "lifebloom_mastery", "Description": "Greatly increases healing.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
+      { "Id": "lifebloom_power_2", "Description": "Further increases healing.", "PowerPercent": 0.05, "RequiredLevel": 11 }
+    ]
+  },
+  {
+    "Id": "spring_renewal",
+    "Name": "Spring Renewal",
+    "Description": "The strength of spring heals an ally completely anew.",
+    "Class": "NatureMage",
+    "ManaCost": 18,
+    "Type": "Magical",
+    "Target": "SingleAlly",
+    "Heal": 170,
+    "StatToScaleFrom": "SPR",
+    "MinLevel": 25,
+    "Cooldown": 3,
+    "IsHealing": true,
+    "AggroModifier": 1,
+    "UpgradeOptions": [
+      { "Id": "spring_renewal_power", "Description": "Increases healing.", "PowerPercent": 0.04, "RequiredLevel": 25 },
+      { "Id": "spring_renewal_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 25, "MaxPurchases": 2 },
+      { "Id": "spring_renewal_mastery", "Description": "Greatly increases healing.", "PowerPercent": 0.06, "RequiredLevel": 30, "MaxPurchases": 2 },
+      { "Id": "spring_renewal_power_2", "Description": "Further increases healing.", "PowerPercent": 0.05, "RequiredLevel": 35 }
+    ]
+  },
+  {
+    "Id": "tranquility",
+    "Name": "Tranquility",
+    "Description": "A calm that heals the whole party and leaves them regenerating.",
+    "Class": "NatureMage",
+    "ManaCost": 28,
+    "Type": "Magical",
+    "Target": "AllAllies",
+    "Heal": 110,
+    "StatToScaleFrom": "SPR",
+    "MinLevel": 35,
+    "Cooldown": 5,
+    "IsHealing": true,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "hp_regen_small", "ApplyTo": "Target" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "tranquility_power", "Description": "Increases healing.", "PowerPercent": 0.04, "RequiredLevel": 35 },
+      { "Id": "tranquility_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 35, "MaxPurchases": 2 },
+      { "Id": "tranquility_mastery", "Description": "Greatly increases healing.", "PowerPercent": 0.06, "RequiredLevel": 40, "MaxPurchases": 2 },
+      { "Id": "tranquility_power_2", "Description": "Further increases healing.", "PowerPercent": 0.05, "RequiredLevel": 45 }
+    ]
+  },
+  {
+    "Id": "gaias_embrace",
+    "Name": "Gaia's Embrace",
+    "Description": "The world itself embraces the party, healing everyone greatly.",
+    "Class": "NatureMage",
+    "ManaCost": 34,
+    "Type": "Magical",
+    "Target": "AllAllies",
+    "Heal": 190,
+    "StatToScaleFrom": "SPR",
+    "MinLevel": 45,
+    "Cooldown": 6,
+    "IsHealing": true,
+    "AggroModifier": 1,
+    "UpgradeOptions": [
+      { "Id": "gaias_embrace_power", "Description": "Increases healing.", "PowerPercent": 0.04, "RequiredLevel": 45 },
+      { "Id": "gaias_embrace_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 45, "MaxPurchases": 2 },
+      { "Id": "gaias_embrace_mastery", "Description": "Greatly increases healing.", "PowerPercent": 0.06, "RequiredLevel": 48, "MaxPurchases": 2 },
+      { "Id": "gaias_embrace_power_2", "Description": "Further increases healing.", "PowerPercent": 0.05, "RequiredLevel": 50 }
+    ]
+  },
+  {
+    "Id": "barkskin",
+    "Name": "Barkskin",
+    "Description": "Hardens your skin like bark, restoring health and regenerating vitality.",
+    "Class": "Druid",
+    "ManaCost": 12,
+    "Type": "Magical",
+    "Target": "Self",
+    "Heal": 54,
+    "StatToScaleFrom": "SPR",
+    "MinLevel": 1,
+    "Cooldown": 2,
+    "IsHealing": true,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "hp_regen_small", "ApplyTo": "Caster" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "barkskin_power", "Description": "Increases healing.", "PowerPercent": 0.04 },
+      { "Id": "barkskin_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
+      { "Id": "barkskin_mastery", "Description": "Greatly increases healing.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
+      { "Id": "barkskin_power_2", "Description": "Further increases healing.", "PowerPercent": 0.05, "RequiredLevel": 11 },
+      { "Id": "barkskin_ironbark", "Description": "Bark hardens, also raising defense.", "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "def_buff_minor", "ApplyTo": "Caster" } ] }
+    ]
+  },
+  {
+    "Id": "wind_gust",
+    "Name": "Wind Gust",
+    "Description": "Calls upon the wind to sharpen the reflexes of all allies, increasing their agility.",
+    "Class": "Druid",
+    "ManaCost": 10,
+    "Type": "Magical",
+    "Target": "AllAllies",
+    "StatToScaleFrom": "SPR",
+    "MinLevel": 1,
+    "Cooldown": 2,
+    "AggroModifier": 0.5,
+    "Effects": [
+      { "EffectId": "druid_dex_buff", "ApplyTo": "Target" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "wind_gust_power", "Description": "Strengthens the effect.", "PowerPercent": 0.04 },
+      { "Id": "wind_gust_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
+      { "Id": "wind_gust_mastery", "Description": "Greatly strengthens the effect.", "PowerPercent": 0.07, "RequiredLevel": 6, "MaxPurchases": 2 },
+      { "Id": "wind_gust_power_2", "Description": "Further strengthens the effect.", "PowerPercent": 0.05, "RequiredLevel": 11 },
+      { "Id": "wind_gust_tailwind", "Description": "The tailwind also raises evasion.", "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "druid_eva_buff", "ApplyTo": "Target" } ] }
+    ]
+  },
+  {
+    "Id": "natures_healing",
+    "Name": "Nature's Healing",
+    "Description": "A light touch of nature that heals a little and grants strong regeneration.",
+    "Class": "Druid",
+    "ManaCost": 20,
+    "Type": "Magical",
+    "Target": "SingleAlly",
+    "Heal": 25,
+    "StatToScaleFrom": "SPR",
+    "MinLevel": 1,
+    "Cooldown": 2,
+    "IsHealing": true,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "druid_regen", "ApplyTo": "Target" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "natures_healing_power", "Description": "Increases healing.", "PowerPercent": 0.04 },
+      { "Id": "natures_healing_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "MaxPurchases": 3 },
+      { "Id": "natures_healing_mastery", "Description": "Greatly increases healing.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
+      { "Id": "natures_healing_power_2", "Description": "Further increases healing.", "PowerPercent": 0.05, "RequiredLevel": 11 },
+      { "Id": "natures_healing_embrace", "Description": "The grove's embrace also raises magic resistance.", "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "mdef_buff_minor", "ApplyTo": "Target" } ] }
+    ]
+  },
+  {
+    "Id": "verdant_vigor",
+    "Name": "Verdant Vigor",
+    "Description": "Fills an ally with the strength of the wild, raising their maximum HP and MP by 5% for 60 minutes - in and out of fights. Can be cast outside of combat.",
+    "Class": "Druid",
+    "ManaCost": 25,
+    "Type": "Magical",
+    "Target": "SingleAlly",
+    "StatToScaleFrom": "SPR",
+    "MinLevel": 1,
+    "AggroModifier": 0.5,
+    "LastingBuff": {
+      "HpPercent": 0.05,
+      "MpPercent": 0.05,
+      "DurationMinutes": 60
+    },
+    "UpgradeOptions": [
+      { "Id": "verdant_vigor_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "MaxPurchases": 3 },
+      { "Id": "verdant_vigor_power", "Description": "Raises max HP and MP a little more.", "PowerPercent": 0.03, "RequiredLevel": 6, "MaxPurchases": 2 },
+      { "Id": "verdant_vigor_power_2", "Description": "Further raises max HP and MP.", "PowerPercent": 0.03, "RequiredLevel": 11 }
+    ]
+  },
+  {
+    "Id": "sling_stone",
+    "Name": "Sling Stone",
+    "Description": "A well-aimed stone from the slingshot.",
+    "Class": "Druid",
+    "ManaCost": 8,
+    "Type": "Physical",
+    "Target": "SingleEnemy",
+    "Damage": 75,
+    "StatToScaleFrom": "DEX",
+    "MinLevel": 1,
+    "Cooldown": 2,
+    "AggroModifier": 1,
+    "UpgradeOptions": [
+      { "Id": "sling_stone_power", "Description": "Increases damage.", "PowerPercent": 0.04 },
+      { "Id": "sling_stone_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
+      { "Id": "sling_stone_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
+      { "Id": "sling_stone_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 11 }
+    ]
+  },
+  {
+    "Id": "spear_thrust",
+    "Name": "Spear Thrust",
+    "Description": "A quick thrust of the spear.",
+    "Class": "Druid",
+    "ManaCost": 9,
+    "Type": "Physical",
+    "Target": "SingleEnemy",
+    "Damage": 85,
+    "StatToScaleFrom": "ATK",
+    "MinLevel": 1,
+    "Cooldown": 2,
+    "AggroModifier": 1,
+    "UpgradeOptions": [
+      { "Id": "spear_thrust_power", "Description": "Increases damage.", "PowerPercent": 0.04 },
+      { "Id": "spear_thrust_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
+      { "Id": "spear_thrust_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
+      { "Id": "spear_thrust_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 11 }
     ]
   },
   {
@@ -1976,10 +2248,10 @@
     "Description": "Roots burst from the ground and bind the target.",
     "Class": "Druid",
     "ManaCost": 14,
-    "Type": "Magical",
+    "Type": "Physical",
     "Target": "SingleEnemy",
     "Damage": 90,
-    "StatToScaleFrom": "INT",
+    "StatToScaleFrom": "DEX",
     "MinLevel": 25,
     "Cooldown": 4,
     "AggroModifier": 1,
@@ -2002,7 +2274,7 @@
     "Type": "Magical",
     "Target": "AllAllies",
     "Heal": 90,
-    "StatToScaleFrom": "INT",
+    "StatToScaleFrom": "SPR",
     "MinLevel": 35,
     "Cooldown": 5,
     "IsHealing": true,
@@ -2018,26 +2290,393 @@
     ]
   },
   {
-    "Id": "wrath_of_the_wild",
-    "Name": "Wrath of the Wild",
-    "Description": "Thorns, claws and storms tear into every foe.",
+    "Id": "call_of_the_wild",
+    "Name": "Call of the Wild",
+    "Description": "Calls the wild to the whole party: attack and magic attack +20% and strong regeneration.",
     "Class": "Druid",
-    "ManaCost": 24,
+    "ManaCost": 28,
     "Type": "Magical",
-    "Target": "AllEnemies",
-    "Damage": 180,
-    "StatToScaleFrom": "INT",
+    "Target": "AllAllies",
+    "StatToScaleFrom": "SPR",
     "MinLevel": 45,
-    "Cooldown": 4,
-    "AggroModifier": 1.5,
+    "Cooldown": 6,
+    "AggroModifier": 0.5,
     "Effects": [
-      { "EffectId": "poison_moderate", "ApplyTo": "Target" }
+      { "EffectId": "druid_might", "ApplyTo": "Target" },
+      { "EffectId": "druid_focus", "ApplyTo": "Target" },
+      { "EffectId": "grove_regen", "ApplyTo": "Target" }
     ],
     "UpgradeOptions": [
-      { "Id": "wrath_of_the_wild_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 45 },
-      { "Id": "wrath_of_the_wild_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 45, "MaxPurchases": 2 },
-      { "Id": "wrath_of_the_wild_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 48, "MaxPurchases": 2 },
-      { "Id": "wrath_of_the_wild_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 50 }
+      { "Id": "call_of_the_wild_power", "Description": "Strengthens its effects.", "PowerPercent": 0.04, "RequiredLevel": 45 },
+      { "Id": "call_of_the_wild_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 45, "MaxPurchases": 2 },
+      { "Id": "call_of_the_wild_mastery", "Description": "Greatly strengthens its effects.", "PowerPercent": 0.06, "RequiredLevel": 48, "MaxPurchases": 2 },
+      { "Id": "call_of_the_wild_power_2", "Description": "Further strengthens its effects.", "PowerPercent": 0.05, "RequiredLevel": 50 }
+    ]
+  },
+  {
+    "Id": "dark_slash",
+    "Name": "Dark Slash",
+    "Description": "A blade wreathed in dark magic that weakens the target's attack.",
+    "Class": "SoulsKnight",
+    "ManaCost": 10,
+    "Type": "Magical",
+    "Target": "SingleEnemy",
+    "Damage": 105,
+    "StatToScaleFrom": "MATK",
+    "MinLevel": 1,
+    "Cooldown": 2,
+    "AggroModifier": 1.5,
+    "Effects": [
+      { "EffectId": "atk_debuff_minor", "ApplyTo": "Target" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "dark_slash_power", "Description": "Increases damage.", "PowerPercent": 0.03 },
+      { "Id": "dark_slash_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
+      { "Id": "dark_slash_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
+      { "Id": "dark_slash_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 11 },
+      { "Id": "dark_slash_hunger", "Description": "A hungering blade that heals you for part of the damage.", "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "lifesteal_soul", "ApplyTo": "Caster" } ] }
+    ]
+  },
+  {
+    "Id": "soul_drain",
+    "Name": "Soul Drain",
+    "Description": "Siphons life force from an enemy, healing the caster for the damage dealt.",
+    "Class": "SoulsKnight",
+    "ManaCost": 12,
+    "Type": "Magical",
+    "Target": "SingleEnemy",
+    "Damage": 62,
+    "StatToScaleFrom": "MATK",
+    "MinLevel": 1,
+    "Cooldown": 2,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "lifesteal_soul", "ApplyTo": "Caster" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "soul_drain_power", "Description": "Increases damage.", "PowerPercent": 0.04 },
+      { "Id": "soul_drain_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
+      { "Id": "soul_drain_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.07, "RequiredLevel": 6, "MaxPurchases": 2 },
+      { "Id": "soul_drain_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 11 },
+      { "Id": "soul_drain_enervate", "Description": "Also weakens the target's attack.", "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "atk_debuff_minor", "ApplyTo": "Target" } ] }
+    ]
+  },
+  {
+    "Id": "dark_shield",
+    "Name": "Dark Shield",
+    "Description": "Surrounds yourself with dark energy, warding you against magic.",
+    "Class": "SoulsKnight",
+    "ManaCost": 10,
+    "Type": "Magical",
+    "Target": "Self",
+    "StatToScaleFrom": "SPR",
+    "MinLevel": 1,
+    "Cooldown": 2,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "mdef_buff_minor", "ApplyTo": "Caster" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "dark_shield_power", "Description": "Strengthens the effect.", "PowerPercent": 0.04 },
+      { "Id": "dark_shield_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
+      { "Id": "dark_shield_mastery", "Description": "Greatly strengthens the effect.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
+      { "Id": "dark_shield_power_2", "Description": "Further strengthens the effect.", "PowerPercent": 0.05, "RequiredLevel": 11 },
+      { "Id": "dark_shield_umbral_ward", "Description": "The shield also raises physical defense.", "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "def_buff_minor", "ApplyTo": "Caster" } ] }
+    ]
+  },
+  {
+    "Id": "necrotic_strike",
+    "Name": "Necrotic Strike",
+    "Description": "A strike that corrupts the enemy's vitality, poisoning and weakening their defenses.",
+    "Class": "SoulsKnight",
+    "ManaCost": 12,
+    "Type": "Magical",
+    "Target": "SingleEnemy",
+    "Damage": 71,
+    "StatToScaleFrom": "MATK",
+    "MinLevel": 1,
+    "Cooldown": 2,
+    "AggroModifier": 1.5,
+    "Effects": [
+      { "EffectId": "poison_moderate", "ApplyTo": "Target" },
+      { "EffectId": "def_debuff_minor", "ApplyTo": "Target" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "necrotic_strike_power", "Description": "Increases damage.", "PowerPercent": 0.04 },
+      { "Id": "necrotic_strike_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
+      { "Id": "necrotic_strike_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.07, "RequiredLevel": 6, "MaxPurchases": 2 },
+      { "Id": "necrotic_strike_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 11 },
+      { "Id": "necrotic_strike_deaths_feast", "Description": "Feeds on the target, healing you for part of the damage.", "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "lifesteal_soul", "ApplyTo": "Caster" } ] }
+    ]
+  },
+  {
+    "Id": "shadow_veil",
+    "Name": "Shadow Veil",
+    "Description": "Wraps an enemy in grasping shadows and draws every enemy's attention to the Souls Knight.",
+    "Class": "SoulsKnight",
+    "ManaCost": 14,
+    "Type": "Magical",
+    "Target": "SingleEnemy",
+    "Damage": 110,
+    "StatToScaleFrom": "MATK",
+    "AggroModifier": 5,
+    "MinLevel": 1,
+    "Cooldown": 2,
+    "UpgradeOptions": [
+      { "Id": "shadow_veil_power", "Description": "Increases damage.", "PowerPercent": 0.04 },
+      { "Id": "shadow_veil_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "MaxPurchases": 2 },
+      { "Id": "shadow_veil_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
+      { "Id": "shadow_veil_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 11 },
+      { "Id": "shadow_veil_night", "Description": "The veil blinds the target, reducing its aim.", "RequiredLevel": 11, "MaxPurchases": 1, "AddedEffects": [ { "EffectId": "aim_debuff_minor", "ApplyTo": "Target" } ] }
+    ],
+    "Effects": [
+      { "EffectId": "taunt_minor", "ApplyTo": "Caster" }
+    ]
+  },
+  {
+    "Id": "grave_pact",
+    "Name": "Grave Pact",
+    "Description": "Tears at the target's soul and drinks from the wound.",
+    "Class": "SoulsKnight",
+    "ManaCost": 16,
+    "Type": "Magical",
+    "Target": "SingleEnemy",
+    "Damage": 150,
+    "StatToScaleFrom": "MATK",
+    "MinLevel": 25,
+    "Cooldown": 3,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "lifesteal_soul", "ApplyTo": "Caster" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "grave_pact_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 25 },
+      { "Id": "grave_pact_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 25, "MaxPurchases": 2 },
+      { "Id": "grave_pact_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 30, "MaxPurchases": 2 },
+      { "Id": "grave_pact_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 35 }
+    ]
+  },
+  {
+    "Id": "dread_aura",
+    "Name": "Dread Aura",
+    "Description": "A wave of dread that saps every foe's strength.",
+    "Class": "SoulsKnight",
+    "ManaCost": 20,
+    "Type": "Magical",
+    "Target": "AllEnemies",
+    "Damage": 90,
+    "StatToScaleFrom": "MATK",
+    "MinLevel": 35,
+    "Cooldown": 4,
+    "AggroModifier": 2,
+    "Effects": [
+      { "EffectId": "atk_debuff_minor", "ApplyTo": "Target" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "dread_aura_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 35 },
+      { "Id": "dread_aura_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 35, "MaxPurchases": 2 },
+      { "Id": "dread_aura_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 40, "MaxPurchases": 2 },
+      { "Id": "dread_aura_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 45 }
+    ]
+  },
+  {
+    "Id": "undying_will",
+    "Name": "Undying Will",
+    "Description": "Binds the soul to the body: when it falls, it rises again.",
+    "Class": "SoulsKnight",
+    "ManaCost": 26,
+    "Type": "Magical",
+    "Target": "Self",
+    "StatToScaleFrom": "SPR",
+    "MinLevel": 45,
+    "Cooldown": 6,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "resurrection_weak", "ApplyTo": "Caster" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "undying_will_power", "Description": "Increases effects.", "PowerPercent": 0.04, "RequiredLevel": 45 },
+      { "Id": "undying_will_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 45, "MaxPurchases": 2 },
+      { "Id": "undying_will_mastery", "Description": "Greatly increases effects.", "PowerPercent": 0.06, "RequiredLevel": 48, "MaxPurchases": 2 },
+      { "Id": "undying_will_power_2", "Description": "Further increases effects.", "PowerPercent": 0.05, "RequiredLevel": 50 }
+    ]
+  },
+  {
+    "Id": "stone_spike",
+    "Name": "Stone Spike",
+    "Description": "A spike of stone bursts from the ground under the target.",
+    "Class": "EarthMage",
+    "ManaCost": 10,
+    "Type": "Magical",
+    "Target": "SingleEnemy",
+    "Damage": 115,
+    "StatToScaleFrom": "MATK",
+    "MinLevel": 1,
+    "Cooldown": 2,
+    "AggroModifier": 1,
+    "UpgradeOptions": [
+      { "Id": "stone_spike_power", "Description": "Increases damage.", "PowerPercent": 0.04 },
+      { "Id": "stone_spike_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
+      { "Id": "stone_spike_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
+      { "Id": "stone_spike_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 11 }
+    ]
+  },
+  {
+    "Id": "tremor",
+    "Name": "Tremor",
+    "Description": "The ground shakes under every enemy.",
+    "Class": "EarthMage",
+    "ManaCost": 20,
+    "Type": "Magical",
+    "Target": "AllEnemies",
+    "Damage": 55,
+    "StatToScaleFrom": "MATK",
+    "MinLevel": 1,
+    "Cooldown": 3,
+    "AggroModifier": 1,
+    "UpgradeOptions": [
+      { "Id": "tremor_power", "Description": "Increases damage.", "PowerPercent": 0.04 },
+      { "Id": "tremor_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
+      { "Id": "tremor_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
+      { "Id": "tremor_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 11 }
+    ]
+  },
+  {
+    "Id": "stone_skin",
+    "Name": "Stoneskin",
+    "Description": "Turns the mage's skin to stone: physical defense +80% for a while.",
+    "Class": "EarthMage",
+    "ManaCost": 14,
+    "Type": "Magical",
+    "Target": "Self",
+    "StatToScaleFrom": "SPR",
+    "MinLevel": 1,
+    "Cooldown": 4,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "earth_stoneskin", "ApplyTo": "Caster" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "stone_skin_power", "Description": "Strengthens its effects.", "PowerPercent": 0.04 },
+      { "Id": "stone_skin_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
+      { "Id": "stone_skin_mastery", "Description": "Greatly strengthens its effects.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
+      { "Id": "stone_skin_power_2", "Description": "Further strengthens its effects.", "PowerPercent": 0.05, "RequiredLevel": 11 }
+    ]
+  },
+  {
+    "Id": "earthen_grip",
+    "Name": "Earthen Grip",
+    "Description": "Hands of earth seize the target and hold it in place.",
+    "Class": "EarthMage",
+    "ManaCost": 14,
+    "Type": "Magical",
+    "Target": "SingleEnemy",
+    "Damage": 85,
+    "StatToScaleFrom": "MATK",
+    "MinLevel": 1,
+    "Cooldown": 4,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "stun_short", "ApplyTo": "Target" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "earthen_grip_power", "Description": "Increases damage.", "PowerPercent": 0.04 },
+      { "Id": "earthen_grip_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
+      { "Id": "earthen_grip_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
+      { "Id": "earthen_grip_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 11 }
+    ]
+  },
+  {
+    "Id": "mountains_call",
+    "Name": "Mountain's Call",
+    "Description": "The mountain answers: magical defense +40%, and the enemies turn on the mage.",
+    "Class": "EarthMage",
+    "ManaCost": 14,
+    "Type": "Magical",
+    "Target": "Self",
+    "StatToScaleFrom": "SPR",
+    "MinLevel": 1,
+    "Cooldown": 4,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "earth_ward", "ApplyTo": "Caster" },
+      { "EffectId": "taunt_minor", "ApplyTo": "Caster" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "mountains_call_power", "Description": "Strengthens its effects.", "PowerPercent": 0.04 },
+      { "Id": "mountains_call_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -1, "MaxPurchases": 3 },
+      { "Id": "mountains_call_mastery", "Description": "Greatly strengthens its effects.", "PowerPercent": 0.06, "RequiredLevel": 6, "MaxPurchases": 2 },
+      { "Id": "mountains_call_power_2", "Description": "Further strengthens its effects.", "PowerPercent": 0.05, "RequiredLevel": 11 }
+    ]
+  },
+  {
+    "Id": "boulder_toss",
+    "Name": "Boulder Toss",
+    "Description": "Hurls a boulder that crushes the target's defense.",
+    "Class": "EarthMage",
+    "ManaCost": 16,
+    "Type": "Magical",
+    "Target": "SingleEnemy",
+    "Damage": 175,
+    "StatToScaleFrom": "MATK",
+    "MinLevel": 25,
+    "Cooldown": 3,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "def_debuff_minor", "ApplyTo": "Target" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "boulder_toss_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 25 },
+      { "Id": "boulder_toss_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 25, "MaxPurchases": 2 },
+      { "Id": "boulder_toss_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 30, "MaxPurchases": 2 },
+      { "Id": "boulder_toss_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 35 }
+    ]
+  },
+  {
+    "Id": "granite_form",
+    "Name": "Granite Form",
+    "Description": "The mage becomes living granite: physical defense +120%, magical defense +60% and regeneration.",
+    "Class": "EarthMage",
+    "ManaCost": 22,
+    "Type": "Magical",
+    "Target": "Self",
+    "StatToScaleFrom": "SPR",
+    "MinLevel": 35,
+    "Cooldown": 6,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "earth_granite_def", "ApplyTo": "Caster" },
+      { "EffectId": "earth_granite_mdef", "ApplyTo": "Caster" },
+      { "EffectId": "hp_regen_moderate", "ApplyTo": "Caster" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "granite_form_power", "Description": "Strengthens its effects.", "PowerPercent": 0.04, "RequiredLevel": 35 },
+      { "Id": "granite_form_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 35, "MaxPurchases": 2 },
+      { "Id": "granite_form_mastery", "Description": "Greatly strengthens its effects.", "PowerPercent": 0.06, "RequiredLevel": 40, "MaxPurchases": 2 },
+      { "Id": "granite_form_power_2", "Description": "Further strengthens its effects.", "PowerPercent": 0.05, "RequiredLevel": 45 }
+    ]
+  },
+  {
+    "Id": "earthquake",
+    "Name": "Earthquake",
+    "Description": "The earth breaks open beneath every enemy, stunning them.",
+    "Class": "EarthMage",
+    "ManaCost": 28,
+    "Type": "Magical",
+    "Target": "AllEnemies",
+    "Damage": 200,
+    "StatToScaleFrom": "MATK",
+    "MinLevel": 45,
+    "Cooldown": 5,
+    "AggroModifier": 1,
+    "Effects": [
+      { "EffectId": "stun_short", "ApplyTo": "Target" }
+    ],
+    "UpgradeOptions": [
+      { "Id": "earthquake_power", "Description": "Increases damage.", "PowerPercent": 0.04, "RequiredLevel": 45 },
+      { "Id": "earthquake_efficiency", "Description": "Reduces mana cost.", "ManaCostDelta": -2, "RequiredLevel": 45, "MaxPurchases": 2 },
+      { "Id": "earthquake_mastery", "Description": "Greatly increases damage.", "PowerPercent": 0.06, "RequiredLevel": 48, "MaxPurchases": 2 },
+      { "Id": "earthquake_power_2", "Description": "Further increases damage.", "PowerPercent": 0.05, "RequiredLevel": 50 }
     ]
   }
 ]

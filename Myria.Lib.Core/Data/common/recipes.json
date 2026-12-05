@@ -49,7 +49,97 @@
       ]
     },
     {
+      "OutputId": "apprentice_soulblade",
+      "XpReward": 30,
+      "RequiredKnowledgeLevel": 1,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 6
+        },
+        {
+          "ItemId": "beast_fang",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "apprentice_hammer",
+      "XpReward": 30,
+      "RequiredKnowledgeLevel": 1,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 6
+        },
+        {
+          "ItemId": "beast_fang",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "apprentice_lance",
+      "XpReward": 30,
+      "RequiredKnowledgeLevel": 1,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 6
+        },
+        {
+          "ItemId": "beast_fang",
+          "Amount": 3
+        }
+      ]
+    },
+    {
       "OutputId": "apprentice_greataxe",
+      "XpReward": 30,
+      "RequiredKnowledgeLevel": 1,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 6
+        },
+        {
+          "ItemId": "beast_fang",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "apprentice_greatsword",
+      "XpReward": 30,
+      "RequiredKnowledgeLevel": 1,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 6
+        },
+        {
+          "ItemId": "beast_fang",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "apprentice_katana",
+      "XpReward": 30,
+      "RequiredKnowledgeLevel": 1,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 6
+        },
+        {
+          "ItemId": "beast_fang",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "apprentice_spear",
       "XpReward": 30,
       "RequiredKnowledgeLevel": 1,
       "Ingredients": [
@@ -184,7 +274,97 @@
       ]
     },
     {
+      "OutputId": "journeyman_soulblade",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 9
+        },
+        {
+          "ItemId": "stone_fragment",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_hammer",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 9
+        },
+        {
+          "ItemId": "stone_fragment",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_lance",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 9
+        },
+        {
+          "ItemId": "stone_fragment",
+          "Amount": 3
+        }
+      ]
+    },
+    {
       "OutputId": "journeyman_greataxe",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 9
+        },
+        {
+          "ItemId": "stone_fragment",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_greatsword",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 9
+        },
+        {
+          "ItemId": "stone_fragment",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_katana",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "iron_ingot",
+          "Amount": 9
+        },
+        {
+          "ItemId": "stone_fragment",
+          "Amount": 3
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_spear",
       "XpReward": 60,
       "RequiredKnowledgeLevel": 10,
       "Ingredients": [
@@ -319,7 +499,97 @@
       ]
     },
     {
+      "OutputId": "adept_soulblade",
+      "XpReward": 90,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "silver_ingot",
+          "Amount": 9
+        },
+        {
+          "ItemId": "earth_essence",
+          "Amount": 6
+        }
+      ]
+    },
+    {
+      "OutputId": "adept_hammer",
+      "XpReward": 90,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "silver_ingot",
+          "Amount": 9
+        },
+        {
+          "ItemId": "earth_essence",
+          "Amount": 6
+        }
+      ]
+    },
+    {
+      "OutputId": "adept_lance",
+      "XpReward": 90,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "silver_ingot",
+          "Amount": 9
+        },
+        {
+          "ItemId": "earth_essence",
+          "Amount": 6
+        }
+      ]
+    },
+    {
       "OutputId": "adept_greataxe",
+      "XpReward": 90,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "silver_ingot",
+          "Amount": 9
+        },
+        {
+          "ItemId": "earth_essence",
+          "Amount": 6
+        }
+      ]
+    },
+    {
+      "OutputId": "adept_greatsword",
+      "XpReward": 90,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "silver_ingot",
+          "Amount": 9
+        },
+        {
+          "ItemId": "earth_essence",
+          "Amount": 6
+        }
+      ]
+    },
+    {
+      "OutputId": "adept_katana",
+      "XpReward": 90,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "silver_ingot",
+          "Amount": 9
+        },
+        {
+          "ItemId": "earth_essence",
+          "Amount": 6
+        }
+      ]
+    },
+    {
+      "OutputId": "adept_spear",
       "XpReward": 90,
       "RequiredKnowledgeLevel": 20,
       "Ingredients": [
@@ -454,7 +724,97 @@
       ]
     },
     {
+      "OutputId": "expert_soulblade",
+      "XpReward": 120,
+      "RequiredKnowledgeLevel": 30,
+      "Ingredients": [
+        {
+          "ItemId": "silver_ingot",
+          "Amount": 12
+        },
+        {
+          "ItemId": "fire_ash",
+          "Amount": 6
+        }
+      ]
+    },
+    {
+      "OutputId": "expert_hammer",
+      "XpReward": 120,
+      "RequiredKnowledgeLevel": 30,
+      "Ingredients": [
+        {
+          "ItemId": "silver_ingot",
+          "Amount": 12
+        },
+        {
+          "ItemId": "fire_ash",
+          "Amount": 6
+        }
+      ]
+    },
+    {
+      "OutputId": "expert_lance",
+      "XpReward": 120,
+      "RequiredKnowledgeLevel": 30,
+      "Ingredients": [
+        {
+          "ItemId": "silver_ingot",
+          "Amount": 12
+        },
+        {
+          "ItemId": "fire_ash",
+          "Amount": 6
+        }
+      ]
+    },
+    {
       "OutputId": "expert_greataxe",
+      "XpReward": 120,
+      "RequiredKnowledgeLevel": 30,
+      "Ingredients": [
+        {
+          "ItemId": "silver_ingot",
+          "Amount": 12
+        },
+        {
+          "ItemId": "fire_ash",
+          "Amount": 6
+        }
+      ]
+    },
+    {
+      "OutputId": "expert_greatsword",
+      "XpReward": 120,
+      "RequiredKnowledgeLevel": 30,
+      "Ingredients": [
+        {
+          "ItemId": "silver_ingot",
+          "Amount": 12
+        },
+        {
+          "ItemId": "fire_ash",
+          "Amount": 6
+        }
+      ]
+    },
+    {
+      "OutputId": "expert_katana",
+      "XpReward": 120,
+      "RequiredKnowledgeLevel": 30,
+      "Ingredients": [
+        {
+          "ItemId": "silver_ingot",
+          "Amount": 12
+        },
+        {
+          "ItemId": "fire_ash",
+          "Amount": 6
+        }
+      ]
+    },
+    {
+      "OutputId": "expert_spear",
       "XpReward": 120,
       "RequiredKnowledgeLevel": 30,
       "Ingredients": [
@@ -589,7 +949,97 @@
       ]
     },
     {
+      "OutputId": "master_soulblade",
+      "XpReward": 150,
+      "RequiredKnowledgeLevel": 40,
+      "Ingredients": [
+        {
+          "ItemId": "mithril_ingot",
+          "Amount": 12
+        },
+        {
+          "ItemId": "raw_garnet",
+          "Amount": 9
+        }
+      ]
+    },
+    {
+      "OutputId": "master_hammer",
+      "XpReward": 150,
+      "RequiredKnowledgeLevel": 40,
+      "Ingredients": [
+        {
+          "ItemId": "mithril_ingot",
+          "Amount": 12
+        },
+        {
+          "ItemId": "raw_garnet",
+          "Amount": 9
+        }
+      ]
+    },
+    {
+      "OutputId": "master_lance",
+      "XpReward": 150,
+      "RequiredKnowledgeLevel": 40,
+      "Ingredients": [
+        {
+          "ItemId": "mithril_ingot",
+          "Amount": 12
+        },
+        {
+          "ItemId": "raw_garnet",
+          "Amount": 9
+        }
+      ]
+    },
+    {
       "OutputId": "master_greataxe",
+      "XpReward": 150,
+      "RequiredKnowledgeLevel": 40,
+      "Ingredients": [
+        {
+          "ItemId": "mithril_ingot",
+          "Amount": 12
+        },
+        {
+          "ItemId": "raw_garnet",
+          "Amount": 9
+        }
+      ]
+    },
+    {
+      "OutputId": "master_greatsword",
+      "XpReward": 150,
+      "RequiredKnowledgeLevel": 40,
+      "Ingredients": [
+        {
+          "ItemId": "mithril_ingot",
+          "Amount": 12
+        },
+        {
+          "ItemId": "raw_garnet",
+          "Amount": 9
+        }
+      ]
+    },
+    {
+      "OutputId": "master_katana",
+      "XpReward": 150,
+      "RequiredKnowledgeLevel": 40,
+      "Ingredients": [
+        {
+          "ItemId": "mithril_ingot",
+          "Amount": 12
+        },
+        {
+          "ItemId": "raw_garnet",
+          "Amount": 9
+        }
+      ]
+    },
+    {
+      "OutputId": "master_spear",
       "XpReward": 150,
       "RequiredKnowledgeLevel": 40,
       "Ingredients": [
@@ -724,7 +1174,97 @@
       ]
     },
     {
+      "OutputId": "grandmaster_soulblade",
+      "XpReward": 180,
+      "RequiredKnowledgeLevel": 50,
+      "Ingredients": [
+        {
+          "ItemId": "mithril_ingot",
+          "Amount": 15
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 9
+        }
+      ]
+    },
+    {
+      "OutputId": "grandmaster_hammer",
+      "XpReward": 180,
+      "RequiredKnowledgeLevel": 50,
+      "Ingredients": [
+        {
+          "ItemId": "mithril_ingot",
+          "Amount": 15
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 9
+        }
+      ]
+    },
+    {
+      "OutputId": "grandmaster_lance",
+      "XpReward": 180,
+      "RequiredKnowledgeLevel": 50,
+      "Ingredients": [
+        {
+          "ItemId": "mithril_ingot",
+          "Amount": 15
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 9
+        }
+      ]
+    },
+    {
       "OutputId": "grandmaster_greataxe",
+      "XpReward": 180,
+      "RequiredKnowledgeLevel": 50,
+      "Ingredients": [
+        {
+          "ItemId": "mithril_ingot",
+          "Amount": 15
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 9
+        }
+      ]
+    },
+    {
+      "OutputId": "grandmaster_greatsword",
+      "XpReward": 180,
+      "RequiredKnowledgeLevel": 50,
+      "Ingredients": [
+        {
+          "ItemId": "mithril_ingot",
+          "Amount": 15
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 9
+        }
+      ]
+    },
+    {
+      "OutputId": "grandmaster_katana",
+      "XpReward": 180,
+      "RequiredKnowledgeLevel": 50,
+      "Ingredients": [
+        {
+          "ItemId": "mithril_ingot",
+          "Amount": 15
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 9
+        }
+      ]
+    },
+    {
+      "OutputId": "grandmaster_spear",
       "XpReward": 180,
       "RequiredKnowledgeLevel": 50,
       "Ingredients": [
@@ -876,6 +1416,44 @@
       ]
     },
     {
+      "OutputId": "apprentice_crossbow",
+      "XpReward": 30,
+      "RequiredKnowledgeLevel": 1,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 6
+        },
+        {
+          "ItemId": "beast_fang",
+          "Amount": 3
+        },
+        {
+          "ItemId": "pine_log",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "apprentice_slingshot",
+      "XpReward": 30,
+      "RequiredKnowledgeLevel": 1,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 6
+        },
+        {
+          "ItemId": "beast_fang",
+          "Amount": 3
+        },
+        {
+          "ItemId": "pine_log",
+          "Amount": 2
+        }
+      ]
+    },
+    {
       "OutputId": "apprentice_dagger",
       "XpReward": 30,
       "RequiredKnowledgeLevel": 1,
@@ -990,6 +1568,44 @@
     },
     {
       "OutputId": "journeyman_bow",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 9
+        },
+        {
+          "ItemId": "water_bead",
+          "Amount": 3
+        },
+        {
+          "ItemId": "pine_log",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_crossbow",
+      "XpReward": 60,
+      "RequiredKnowledgeLevel": 10,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 9
+        },
+        {
+          "ItemId": "water_bead",
+          "Amount": 3
+        },
+        {
+          "ItemId": "pine_log",
+          "Amount": 2
+        }
+      ]
+    },
+    {
+      "OutputId": "journeyman_slingshot",
       "XpReward": 60,
       "RequiredKnowledgeLevel": 10,
       "Ingredients": [
@@ -1140,6 +1756,44 @@
       ]
     },
     {
+      "OutputId": "adept_crossbow",
+      "XpReward": 90,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 9
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 6
+        },
+        {
+          "ItemId": "wood",
+          "Amount": 4
+        }
+      ]
+    },
+    {
+      "OutputId": "adept_slingshot",
+      "XpReward": 90,
+      "RequiredKnowledgeLevel": 20,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 9
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 6
+        },
+        {
+          "ItemId": "wood",
+          "Amount": 4
+        }
+      ]
+    },
+    {
       "OutputId": "adept_dagger",
       "XpReward": 90,
       "RequiredKnowledgeLevel": 20,
@@ -1254,6 +1908,44 @@
     },
     {
       "OutputId": "expert_bow",
+      "XpReward": 120,
+      "RequiredKnowledgeLevel": 30,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 12
+        },
+        {
+          "ItemId": "wind_whisper",
+          "Amount": 6
+        },
+        {
+          "ItemId": "wood",
+          "Amount": 4
+        }
+      ]
+    },
+    {
+      "OutputId": "expert_crossbow",
+      "XpReward": 120,
+      "RequiredKnowledgeLevel": 30,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 12
+        },
+        {
+          "ItemId": "wind_whisper",
+          "Amount": 6
+        },
+        {
+          "ItemId": "wood",
+          "Amount": 4
+        }
+      ]
+    },
+    {
+      "OutputId": "expert_slingshot",
       "XpReward": 120,
       "RequiredKnowledgeLevel": 30,
       "Ingredients": [
@@ -1404,6 +2096,44 @@
       ]
     },
     {
+      "OutputId": "master_crossbow",
+      "XpReward": 150,
+      "RequiredKnowledgeLevel": 40,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 12
+        },
+        {
+          "ItemId": "spirit_dust",
+          "Amount": 9
+        },
+        {
+          "ItemId": "heartwood",
+          "Amount": 6
+        }
+      ]
+    },
+    {
+      "OutputId": "master_slingshot",
+      "XpReward": 150,
+      "RequiredKnowledgeLevel": 40,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 12
+        },
+        {
+          "ItemId": "spirit_dust",
+          "Amount": 9
+        },
+        {
+          "ItemId": "heartwood",
+          "Amount": 6
+        }
+      ]
+    },
+    {
       "OutputId": "master_dagger",
       "XpReward": 150,
       "RequiredKnowledgeLevel": 40,
@@ -1518,6 +2248,44 @@
     },
     {
       "OutputId": "grandmaster_bow",
+      "XpReward": 180,
+      "RequiredKnowledgeLevel": 50,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 15
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 9
+        },
+        {
+          "ItemId": "heartwood",
+          "Amount": 6
+        }
+      ]
+    },
+    {
+      "OutputId": "grandmaster_crossbow",
+      "XpReward": 180,
+      "RequiredKnowledgeLevel": 50,
+      "Ingredients": [
+        {
+          "ItemId": "cured_leather",
+          "Amount": 15
+        },
+        {
+          "ItemId": "shadow_remnant",
+          "Amount": 9
+        },
+        {
+          "ItemId": "heartwood",
+          "Amount": 6
+        }
+      ]
+    },
+    {
+      "OutputId": "grandmaster_slingshot",
       "XpReward": 180,
       "RequiredKnowledgeLevel": 50,
       "Ingredients": [

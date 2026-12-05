@@ -19,24 +19,28 @@ namespace Myria.Lib.Core.Entities.Items
         public int MDEF { get; set; }
         public int Aim { get; set; }
         public int Evasion { get; set; }
-        /// <summary>Crit chance, fraction (0.05 = +5%).</summary>
+        // Chances and shares on gear are in percent points, as items.json has always stored crit
+        // (a dagger's "BaseBonusCrit": 4.5 = +4.5% crit chance); FlatFor/PercentFor turn them into fractions.
+
+        /// <summary>Crit chance in percent points (4.5 = +4.5%).</summary>
         public float Crit { get; set; }
-        /// <summary>Block chance, fraction (0.10 = +10%).</summary>
+        /// <summary>Block chance in percent points (10 = +10%).</summary>
         public float Block { get; set; }
-        /// <summary>Added to the crit damage multiplier (0.25 = crits deal +25% of a hit more).</summary>
+        /// <summary>Crit damage in percent points (25 = crits deal +25% of a hit more).</summary>
         public float CritDamage { get; set; }
-        /// <summary>Share of dealt damage healed back, fraction.</summary>
+        /// <summary>Share of dealt damage healed back, in percent points.</summary>
         public float LifeSteal { get; set; }
-        /// <summary>Heal power, fraction (0.10 = heals +10%).</summary>
+        /// <summary>Heal power in percent points (10 = heals +10%).</summary>
         public float HealPower { get; set; }
 
         /// <summary>
         /// Percent bonuses to calculated stats, keyed by <see cref="DerivedStat"/> id
-        /// ({ "DEF": 0.10 } = +10% DEF). Null when the piece has none.
+        /// in percent points ({ "DEF": 10 } = +10% DEF). Null when the piece has none.
         /// </summary>
         public Dictionary<string, float>? Percent { get; set; }
 
-        /// <summary>The flat bonus this piece gives to calculated stat <paramref name="stat"/>.</summary>
+        /// <summary>The flat bonus this piece gives to calculated stat <paramref name="stat"/> (chances and
+        /// shares as fractions).</summary>
         public readonly float FlatFor(string stat) => stat.ToUpperInvariant() switch
         {
             DerivedStat.HP        => HP,
@@ -47,17 +51,17 @@ namespace Myria.Lib.Core.Entities.Items
             DerivedStat.MDEF      => MDEF,
             DerivedStat.AIM       => Aim,
             DerivedStat.EVA       => Evasion,
-            DerivedStat.CRIT      => Crit,
-            DerivedStat.BLOCK     => Block,
-            DerivedStat.CRITDMG   => CritDamage,
-            DerivedStat.LIFESTEAL => LifeSteal,
-            DerivedStat.HEAL      => HealPower,
+            DerivedStat.CRIT      => Crit / 100f,
+            DerivedStat.BLOCK     => Block / 100f,
+            DerivedStat.CRITDMG   => CritDamage / 100f,
+            DerivedStat.LIFESTEAL => LifeSteal / 100f,
+            DerivedStat.HEAL      => HealPower / 100f,
             _                     => 0f,
         };
 
-        /// <summary>The percent bonus this piece gives to calculated stat <paramref name="stat"/>.</summary>
+        /// <summary>The percent bonus this piece gives to calculated stat <paramref name="stat"/>, as a fraction.</summary>
         public readonly float PercentFor(string stat) =>
-            Percent != null && Percent.TryGetValue(stat, out var p) ? p : 0f;
+            Percent != null && Percent.TryGetValue(stat, out var p) ? p / 100f : 0f;
 
         // Returns a scaled copy — used when applying upgrade levels
         public EquipmentBonuses Scale(float multiplier) => new()

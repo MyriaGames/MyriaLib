@@ -466,5 +466,239 @@
     "Duration": 3,
     "Magnitude": 0.5,
     "StatName": ""
+  },
+  {
+    "Id": "bleed_minor",
+    "Name": "Bleeding",
+    "Description": "A deep wound that bleeds each turn.",
+    "Type": "Poison",
+    "Duration": 4,
+    "Magnitude": 16,
+    "StatName": ""
+  },
+  {
+    "Id": "bleed_heavy",
+    "Name": "Heavy Bleeding",
+    "Description": "A savage wound that bleeds heavily each turn.",
+    "Type": "Poison",
+    "Duration": 5,
+    "Magnitude": 32,
+    "StatName": ""
+  },
+  {
+    "Id": "burn_minor",
+    "Name": "Burning",
+    "Description": "Flames that sear the target each turn.",
+    "Type": "Poison",
+    "Duration": 3,
+    "Magnitude": 18,
+    "StatName": ""
+  },
+  {
+    "Id": "burn_moderate",
+    "Name": "Burning",
+    "Description": "Fierce flames that sear the target each turn.",
+    "Type": "Poison",
+    "Duration": 4,
+    "Magnitude": 30,
+    "StatName": ""
+  },
+  {
+    "Id": "burn_strong",
+    "Name": "Searing Flames",
+    "Description": "Roaring flames that keep scorching the target.",
+    "Type": "Poison",
+    "Duration": 5,
+    "Magnitude": 46,
+    "StatName": ""
+  },
+  {
+    "Id": "freeze_short",
+    "Name": "Frozen",
+    "Description": "Frozen solid: skips its next turn.",
+    "Type": "Stun",
+    "Duration": 2,
+    "Magnitude": 0,
+    "StatName": ""
+  },
+  {
+    "Id": "freeze_long",
+    "Name": "Deep Freeze",
+    "Description": "Encased in ice for several turns.",
+    "Type": "Stun",
+    "Duration": 3,
+    "Magnitude": 0,
+    "StatName": ""
+  },
+  {
+    "Id": "ice_chill",
+    "Name": "Chilled",
+    "Description": "Numbing cold lowers aim by 20%.",
+    "Type": "StatBuff",
+    "Duration": 2,
+    "Magnitude": -0.2,
+    "StatName": "AIM%"
+  },
+  {
+    "Id": "ice_barrier_def",
+    "Name": "Ice Barrier",
+    "Description": "A shell of ice raises physical defense by 30%.",
+    "Type": "StatBuff",
+    "Duration": 3,
+    "Magnitude": 0.3,
+    "StatName": "DEF%"
+  },
+  {
+    "Id": "ice_barrier_mdef",
+    "Name": "Ice Barrier",
+    "Description": "A shell of ice raises magical defense by 30%.",
+    "Type": "StatBuff",
+    "Duration": 3,
+    "Magnitude": 0.3,
+    "StatName": "MDEF%"
+  },
+  {
+    "Id": "fire_kindle",
+    "Name": "Kindled",
+    "Description": "Inner fire raises magic attack by 20%.",
+    "Type": "StatBuff",
+    "Duration": 3,
+    "Magnitude": 0.2,
+    "StatName": "MATK%"
+  },
+  {
+    "Id": "earth_stoneskin",
+    "Name": "Stoneskin",
+    "Description": "Skin of stone raises physical defense by 80%.",
+    "Type": "StatBuff",
+    "Duration": 4,
+    "Magnitude": 0.8,
+    "StatName": "DEF%"
+  },
+  {
+    "Id": "earth_ward",
+    "Name": "Earthen Ward",
+    "Description": "The earth shields against magic: magical defense +40%.",
+    "Type": "StatBuff",
+    "Duration": 4,
+    "Magnitude": 0.4,
+    "StatName": "MDEF%"
+  },
+  {
+    "Id": "earth_granite_def",
+    "Name": "Granite Form",
+    "Description": "A body of granite: physical defense +120%.",
+    "Type": "StatBuff",
+    "Duration": 3,
+    "Magnitude": 1.2,
+    "StatName": "DEF%"
+  },
+  {
+    "Id": "earth_granite_mdef",
+    "Name": "Granite Form",
+    "Description": "A body of granite: magical defense +60%.",
+    "Type": "StatBuff",
+    "Duration": 3,
+    "Magnitude": 0.6,
+    "StatName": "MDEF%"
+  },
+  {
+    "Id": "cleric_weaken_atk",
+    "Name": "Weakened",
+    "Description": "Physical attack lowered by 25%.",
+    "Type": "StatBuff",
+    "Duration": 3,
+    "Magnitude": -0.25,
+    "StatName": "ATK%"
+  },
+  {
+    "Id": "cleric_weaken_matk",
+    "Name": "Weakened",
+    "Description": "Magic attack lowered by 25%.",
+    "Type": "StatBuff",
+    "Duration": 3,
+    "Magnitude": -0.25,
+    "StatName": "MATK%"
+  },
+  {
+    "Id": "cleric_expose_def",
+    "Name": "Exposed",
+    "Description": "Physical defense lowered by 25%.",
+    "Type": "StatBuff",
+    "Duration": 3,
+    "Magnitude": -0.25,
+    "StatName": "DEF%"
+  },
+  {
+    "Id": "cleric_expose_mdef",
+    "Name": "Exposed",
+    "Description": "Magical defense lowered by 25%.",
+    "Type": "StatBuff",
+    "Duration": 3,
+    "Magnitude": -0.25,
+    "StatName": "MDEF%"
+  },
+  {
+    "Id": "cleric_condemn_atk",
+    "Name": "Condemned",
+    "Description": "Attack lowered by 30%.",
+    "Type": "StatBuff",
+    "Duration": 3,
+    "Magnitude": -0.3,
+    "StatName": "ATK%"
+  },
+  {
+    "Id": "cleric_condemn_def",
+    "Name": "Condemned",
+    "Description": "Physical defense lowered by 30%.",
+    "Type": "StatBuff",
+    "Duration": 3,
+    "Magnitude": -0.3,
+    "StatName": "DEF%"
+  },
+  {
+    "Id": "druid_might",
+    "Name": "Might of the Wild",
+    "Description": "Physical attack raised by 20%.",
+    "Type": "StatBuff",
+    "Duration": 3,
+    "Magnitude": 0.2,
+    "StatName": "ATK%"
+  },
+  {
+    "Id": "druid_focus",
+    "Name": "Focus of the Wild",
+    "Description": "Magic attack raised by 20%.",
+    "Type": "StatBuff",
+    "Duration": 3,
+    "Magnitude": 0.2,
+    "StatName": "MATK%"
+  },
+  {
+    "Id": "druid_bark",
+    "Name": "Bark Ward",
+    "Description": "Physical defense raised by 20%.",
+    "Type": "StatBuff",
+    "Duration": 3,
+    "Magnitude": 0.2,
+    "StatName": "DEF%"
+  },
+  {
+    "Id": "nature_regen",
+    "Name": "Lifebloom",
+    "Description": "Blooming life restores HP each turn.",
+    "Type": "HpRegen",
+    "Duration": 4,
+    "Magnitude": 30,
+    "StatName": ""
+  },
+  {
+    "Id": "grove_regen",
+    "Name": "Call of the Wild",
+    "Description": "The grove restores HP each turn.",
+    "Type": "HpRegen",
+    "Duration": 5,
+    "Magnitude": 35,
+    "StatName": ""
   }
 ]

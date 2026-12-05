@@ -18,8 +18,7 @@ public class GrottoLootAndShopTests
 
     private const int SiltMatron = 56, OldBreswelc = 43;
 
-    private static readonly string[] SelectableClasses =
-        { "Knight", "Barbarian", "Fighter", "SoulsKnight", "Rogue", "Archer", "Hunter", "Cleric", "ArcanMage", "ElementalMage", "Druid" };
+    private static readonly string[] SelectableClasses = Myria.Lib.Core.Systems.Enums.CharacterClass.AllBuiltIn.ToArray();
 
     // v0.3 revamp: a full set covers every piece; the off-hand only for the classes that use one
     private static readonly string[] Slots =
@@ -30,7 +29,9 @@ public class GrottoLootAndShopTests
         Myria.Lib.Core.Systems.Enums.EquipmentType.Ring, Myria.Lib.Core.Systems.Enums.EquipmentType.Accessory,
     };
 
-    private static readonly string[] OffHandClasses = { "Knight", "SoulsKnight", "Fighter", "Rogue", "Cleric", "ElementalMage" };
+    // v0.3 class rework: off-hand pieces are shields, parrying daggers and tomes; the dual wielders
+    // (Souls Knight, Barbarian) wear a second main-hand weapon instead.
+    private static readonly string[] OffHandClasses = { "Guardian", "Rogue", "Cleric", "EarthMage", "FireMage", "IceMage", "NatureMage" };
 
     private static List<EquipmentItem> Loot(int monsterId) =>
         MonsterService.GetMonsterById(monsterId)!.UniqueLootTable
@@ -45,7 +46,7 @@ public class GrottoLootAndShopTests
     public void EachSet_HasAWeaponArmourAndAccessory_ForEveryClass(int monsterId)
     {
         var set = Loot(monsterId);
-        Assert.Equal(29, set.Count);
+        Assert.Equal(37, set.Count);   // 29 + the eight weapon kinds of the class rework
         foreach (var cls in SelectableClasses)
         {
             foreach (var slot in Slots)
@@ -63,7 +64,7 @@ public class GrottoLootAndShopTests
         var boss = Loot(OldBreswelc);
         foreach (var b in boss)
         {
-            var match = stage.Where(s => s.SlotType == b.SlotType && s.AllowedClasses.SequenceEqual(b.AllowedClasses)).MaxBy(Power)!;
+            var match = stage.Where(s => s.SlotType == b.SlotType && s.WeaponType == b.WeaponType && s.AllowedClasses.SequenceEqual(b.AllowedClasses)).MaxBy(Power)!;
             Assert.True(Power(b) > Power(match) * 1.3, $"{b.Id} vs {match.Id}");
         }
         float stageChance = MonsterService.GetMonsterById(SiltMatron)!.UniqueLootTable.Min(e => e.DropChance);

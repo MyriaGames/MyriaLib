@@ -49,6 +49,12 @@ namespace Myria.Lib.Core.Entities.Skills
         public int MinLevel { get; set; } = 1;
 
         /// <summary>
+        /// Which clients have this skill (v0.3 class rework): null = all, <see cref="Services.Builder.SkillFactory.Classic"/>
+        /// (Wpf/Console, turn-based) or <see cref="Services.Builder.SkillFactory.Mono"/> (real-time, e.g. the Hunter's traps).
+        /// </summary>
+        public string? Platform { get; set; }
+
+        /// <summary>
         /// How far the caster can be from the target and still activate this skill, in the same
         /// world units a real-time client's positions use (turn-based clients ignore this
         /// entirely — see Myria.Mono.Screens.WorldScreen). 0 (the default) means "use the
@@ -126,6 +132,7 @@ namespace Myria.Lib.Core.Entities.Skills
                 EffectScale = EffectScale * effectMultiplier,
                 PercentEffectScale = PercentEffectScale * percentMultiplier,
                 MinLevel = MinLevel,
+                Platform = Platform,
                 Range = Range,
                 AggroModifier = AggroModifier + aggroDelta,
                 Effects = new List<SkillEffectEntry>(Effects),

@@ -53,7 +53,7 @@ namespace Myria.Lib.Core.Models.BaseModel
         public float BaseBonusCritDamage { get; set; }
         public float BaseBonusLifeSteal { get; set; }
         public float BaseBonusHealPower { get; set; }
-        /// <summary>Percent bonuses to calculated stats by DerivedStat id ({ "DEF": 0.1 } = +10% DEF).</summary>
+        /// <summary>Percent bonuses to calculated stats by DerivedStat id in percent points ({ "DEF": 10 } = +10% DEF).</summary>
         public Dictionary<string, float>? BaseBonusPercent { get; set; }
     }
 }

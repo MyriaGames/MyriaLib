@@ -141,7 +141,7 @@ public class SkillRevampTests
     }
 
     [Fact]
-    public void Challenge_TauntsTheKnight()
+    public void Challenge_TauntsTheGuardian()
     {
         var challenge = SkillFactory.GetSkill("challenge")!;
         Assert.Contains(challenge.Effects, e => e.EffectId == "taunt_minor" && e.ApplyTo == EffectTarget.Caster);
@@ -173,7 +173,7 @@ public class SkillRevampTests
     public void ALateSkill_StartsAtItsUnlockLevel()
     {
         var c = TestHelpers.CreateCharacter(level: 40);
-        c.Class = "Knight";
+        c.Class = "Guardian";
         var judgement = SkillFactory.GetSkill("judgement")!;
         Assert.Equal(35, judgement.MinLevel);
 
@@ -197,16 +197,17 @@ public class SkillRevampTests
     [Fact]
     public void EveryClass_LearnsThreeMoreSkills_At25_35_45()
     {
-        foreach (var cls in new[] { "Knight", "Barbarian", "Fighter", "SoulsKnight", "Rogue", "Archer", "Hunter", "Cleric", "ArcanMage", "ElementalMage", "Druid" })
+        foreach (var cls in Myria.Lib.Core.Systems.Enums.CharacterClass.AllBuiltIn)
         {
-            var late = SkillFactory.All.Where(s => s.Class == cls && s.MinLevel > 1).Select(s => s.MinLevel).OrderBy(l => l);
+            // on this client: the Hunter's level 35 skill is a trap in Mono and an area attack here
+            var late = SkillFactory.All.Where(s => s.Class == cls && s.MinLevel > 1 && SkillFactory.IsOnThisClient(s.Platform)).Select(s => s.MinLevel).OrderBy(l => l);
             Assert.Equal(new[] { 25, 35, 45 }, late);
         }
         var c = TestHelpers.CreateCharacter(level: 30);
         c.Class = "Cleric";
         SkillFactory.UpdateSkills(c);
         Assert.Contains(c.Skills, s => s.Id == "purify");
-        Assert.DoesNotContain(c.Skills, s => s.Id == "sanctuary");
+        Assert.DoesNotContain(c.Skills, s => s.Id == "condemn");   // level 35
     }
 
     /// <summary>Every damaging skill has Damage, every healing skill a Heal - nothing scales from a factor.</summary>

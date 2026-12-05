@@ -61,6 +61,6 @@
     "statGrowth": { "STR": 1, "DEX": 0, "END": 1, "INT": 0, "SPR": 1 },
     "hpPerLevel": 5,
     "manaPerLevel": 4,
-    "forbiddenClasses": [ "ElementalMage", "ArcanMage", "Druid", "SoulsKnight" ]
+    "forbiddenClasses": ["EarthMage", "FireMage", "IceMage", "NatureMage", "Druid", "SoulsKnight"]
   }
 ]
