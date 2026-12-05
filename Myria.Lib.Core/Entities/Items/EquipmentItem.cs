@@ -63,10 +63,27 @@ namespace Myria.Lib.Core.Entities.Items
         /// </summary>
         public int RequiredLevel { get; set; }
 
+        /// <summary>
+        /// The weapon kind (<see cref="Myria.Lib.Core.Systems.Enums.WeaponType"/>: sword, shield, tome, ...)
+        /// of a weapon or off-hand piece; null for everything else. For a class that lists its weapons
+        /// (<see cref="ClassProfile.MainHand"/>/<see cref="ClassProfile.OffHand"/>) the kind decides
+        /// whether it fits, not <see cref="Item.AllowedClasses"/>.
+        /// </summary>
+        public string? WeaponType { get; set; }
+
         /// <summary>Whether <paramref name="character"/>'s class may use this piece.</summary>
-        public bool FitsClass(Character character) =>
-            AllowedClasses.Count == 0
-            || AllowedClasses.Any(c => c.Equals(character.Class, StringComparison.OrdinalIgnoreCase));
+        public bool FitsClass(Character character)
+        {
+            if (WeaponType != null
+                && (SlotType == EquipmentType.Weapon || SlotType == EquipmentType.OffHand)
+                && ClassProfile.All.TryGetValue(character.Class, out var profile) && profile.HasWeaponRules)
+                return SlotType == EquipmentType.Weapon
+                    ? profile.AllowsMainHand(WeaponType) || (!TwoHanded && profile.AllowsOffHand(WeaponType))
+                    : profile.AllowsOffHand(WeaponType);
+
+            return AllowedClasses.Count == 0
+                || AllowedClasses.Any(c => c.Equals(character.Class, StringComparison.OrdinalIgnoreCase));
+        }
 
         /// <summary>Whether <paramref name="character"/> has reached <see cref="RequiredLevel"/>.</summary>
         public bool MeetsLevel(Character character) => character.Level >= RequiredLevel;

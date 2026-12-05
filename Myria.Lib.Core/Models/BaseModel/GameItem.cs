@@ -33,6 +33,8 @@ namespace Myria.Lib.Core.Models.BaseModel
         // string-based EquipmentType via EquipmentType.FromLegacyInt when building an EquipmentItem.
         public int SlotType { get; set; }
         public bool TwoHanded { get; set; }
+        /// <summary>Weapon kind (WeaponType: sword, shield, tome, ...) of a weapon or off-hand piece.</summary>
+        public string? WeaponType { get; set; }
         public int BaseBonusHP { get; set; }
         public int BaseBonusMP { get; set; }
         public int BaseBonusSTR { get; set; }

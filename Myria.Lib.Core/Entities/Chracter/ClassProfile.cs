@@ -41,6 +41,28 @@ namespace Myria.Lib.Core.Entities.Characters
         /// </summary>
         public Dictionary<string, ClassStatModifier> Modifiers { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
+        /// <summary>
+        /// Weapon kinds (<see cref="WeaponType"/>) this class may hold in the main hand, e.g.
+        /// <c>["sword", "hammer"]</c>. With no MainHand and no OffHand list, weapons fall back to each
+        /// item's AllowedClasses (mod classes, old data).
+        /// </summary>
+        public List<string> MainHand { get; set; } = new();
+
+        /// <summary>
+        /// Kinds this class may hold in the off hand: <c>["shield"]</c>, <c>["tome"]</c>, or a one-handed
+        /// weapon kind for dual wielding (<c>["sword"]</c> - a Souls Knight wears a sword in each hand).
+        /// </summary>
+        public List<string> OffHand { get; set; } = new();
+
+        /// <summary>Whether this class lists its weapons (then they decide, not AllowedClasses).</summary>
+        public bool HasWeaponRules => MainHand.Count > 0 || OffHand.Count > 0;
+
+        public bool AllowsMainHand(string? weaponType) =>
+            weaponType != null && MainHand.Contains(weaponType, StringComparer.OrdinalIgnoreCase);
+
+        public bool AllowsOffHand(string? weaponType) =>
+            weaponType != null && OffHand.Contains(weaponType, StringComparer.OrdinalIgnoreCase);
+
         // ── Registry ─────────────────────────────────────────────────────────────
 
         private static Dictionary<string, ClassProfile> _all = new(StringComparer.OrdinalIgnoreCase);

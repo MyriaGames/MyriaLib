@@ -105,7 +105,7 @@ namespace Myria.Lib.Core.Entities.Characters
                 return false;
             }
             // v0.3 revamp: a two-handed weapon and an off-hand piece don't go together
-            if (equipment.SlotType == EquipmentType.OffHand && character.WeaponSlot is { TwoHanded: true })
+            if (slot == EquipmentType.OffHand && character.WeaponSlot is { TwoHanded: true })
             {
                 reason = "Your weapon needs both hands.";
                 return false;

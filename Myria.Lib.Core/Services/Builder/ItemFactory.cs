@@ -36,6 +36,9 @@ namespace Myria.Lib.Core.Services.Builder
         /// Creates an item by ID. Returns <c>null</c> and logs an error if the ID is not found.
         /// Use <see cref="TryCreateItem"/> for silent existence checks.
         /// </summary>
+        /// <summary>The ids of every loaded item definition.</summary>
+        public static IEnumerable<string> AllItemIds() => _itemDefs.Keys;
+
         public static Item? CreateItem(string id, int stackSize = 1)
         {
             if (!_itemDefs.TryGetValue(id, out var def))
@@ -170,6 +173,7 @@ namespace Myria.Lib.Core.Services.Builder
                 MaxStackSize     = Math.Max(1, def.MaxStackSize), // never Item's default of 50 (equipment carries its own upgrade state)
                 SlotType         = EquipmentType.FromLegacyInt.GetValueOrDefault(def.SlotType, EquipmentType.Weapon),
                 TwoHanded        = def.TwoHanded,
+                WeaponType       = string.IsNullOrWhiteSpace(def.WeaponType) ? null : def.WeaponType.Trim().ToLowerInvariant(),
                 ToolType         = def.ToolType,
                 IsTool           = def.ToolType != null,
                 UpgradeCategory  = def.UpgradeCategory,

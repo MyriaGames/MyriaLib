@@ -503,6 +503,7 @@ namespace Myria.Lib.Core.Entities.Characters
         {
             string? slot = EquipSlotFor(item, slotKey);
             if (slot is null) return;
+            if (slot == EquipmentType.OffHand && WeaponSlot is { TwoHanded: true }) return;
             if (Equipped.GetValueOrDefault(slot) is { } previous)
                 Inventory.AddItem(previous, this);
             if (item.SlotType == EquipmentType.Weapon && item.TwoHanded && OffHandSlot is { } off)
@@ -513,11 +514,28 @@ namespace Myria.Lib.Core.Entities.Characters
             Equipped[slot] = item;
         }
 
+        /// <summary>
+        /// The slots <paramref name="item"/> can go into for this character: its type's slots
+        /// (<see cref="EquipmentType.SlotsFor"/>), except that a one-handed weapon whose kind this class may
+        /// hold in the off hand (dual wielding) also fits the off hand - or only the off hand, when the
+        /// class can't hold that kind in the main hand.
+        /// </summary>
+        public IReadOnlyList<string> EquipSlotsFor(EquipmentItem item)
+        {
+            var slots = EquipmentType.SlotsFor(item.SlotType, item.ToolType);
+            if (item.SlotType != EquipmentType.Weapon || item.TwoHanded || item.WeaponType is null
+                || !ClassProfile.All.TryGetValue(Class, out var profile) || !profile.AllowsOffHand(item.WeaponType))
+                return slots;
+            return profile.AllowsMainHand(item.WeaponType)
+                ? new[] { EquipmentType.Weapon, EquipmentType.OffHand }
+                : new[] { EquipmentType.OffHand };
+        }
+
         /// <summary>The slot <paramref name="item"/> goes into: <paramref name="requested"/> if that is one
         /// of its slots, otherwise its first free slot, otherwise its first slot; null if it has none.</summary>
         public string? EquipSlotFor(EquipmentItem item, string? requested = null)
         {
-            var slots = EquipmentType.SlotsFor(item.SlotType, item.ToolType);
+            var slots = EquipSlotsFor(item);
             if (slots.Count == 0) return null;
             if (requested is not null)
                 return slots.FirstOrDefault(s => string.Equals(s, requested, StringComparison.OrdinalIgnoreCase));
