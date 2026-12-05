@@ -34,6 +34,13 @@ namespace Myria.Lib.Core.Entities.Characters
         /// </summary>
         public float InstinctDodge { get; set; }
 
+        /// <summary>
+        /// The class's bonuses to calculated stats (v0.3 class rework), keyed by <see cref="DerivedStat"/> id:
+        /// <c>"modifiers": { "DEF": { "percent": 0.6 }, "BLOCK": { "flat": 0.1 } }</c>. This is where a
+        /// class gets its identity (a Guardian's extreme DEF) instead of only from base stat growth.
+        /// </summary>
+        public Dictionary<string, ClassStatModifier> Modifiers { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
         // ── Registry ─────────────────────────────────────────────────────────────
 
         private static Dictionary<string, ClassProfile> _all = new(StringComparer.OrdinalIgnoreCase);
@@ -63,6 +70,9 @@ namespace Myria.Lib.Core.Entities.Characters
         /// <summary>Loads class profiles from already-parsed data (e.g. read from a database). Replaces any previously loaded data.</summary>
         public static void Load(List<ClassProfile> profiles)
         {
+            foreach (var p in profiles)
+                p.Modifiers = new Dictionary<string, ClassStatModifier>(p.Modifiers ?? new(), StringComparer.OrdinalIgnoreCase);
+
             _all = profiles
                 .Where(p => !string.IsNullOrWhiteSpace(p.Class))
                 .ToDictionary(p => p.Class, StringComparer.OrdinalIgnoreCase);

@@ -122,6 +122,14 @@ namespace Myria.Lib.Core.Services.Manager
             return profile.StatGrowth.TryGetValue(stat, out var growth) ? growth * level : 0;
         }
 
+        /// <summary>The current class's bonus to calculated stat <paramref name="stat"/> at the character's class level.</summary>
+        public static Myria.Lib.Core.Entities.StatModifier GetClassStatModifier(Character character, string stat)
+        {
+            if (!ClassProfile.All.TryGetValue(character.Class, out var profile)
+                || !profile.Modifiers.TryGetValue(stat, out var mod)) return Myria.Lib.Core.Entities.StatModifier.Zero;
+            return mod.At(GetClassLevel(character, character.Class));
+        }
+
         public static int GetClassHpBonus(Character character)
         {
             if (!ClassProfile.All.TryGetValue(character.Class, out var profile)) return 0;

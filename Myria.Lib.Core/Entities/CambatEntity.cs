@@ -31,6 +31,36 @@ namespace Myria.Lib.Core.Entities
                      && e.StatName.Equals(stat, StringComparison.OrdinalIgnoreCase))
             .Sum(e => (int)e.Magnitude);
 
+        /// <summary>The percent bonus from active StatBuff effects named "<paramref name="stat"/>%"
+        /// (Magnitude 0.3 = +30%; negative for debuffs).</summary>
+        public float GetEffectStatPercent(string stat)
+        {
+            string name = stat + DerivedStat.PercentSuffix;
+            return ActiveEffects
+                .Where(e => e.Type == EffectType.StatBuff && e.StatName.Equals(name, StringComparison.OrdinalIgnoreCase))
+                .Sum(e => e.Magnitude);
+        }
+
+        /// <summary>The class's bonus to calculated stat <paramref name="stat"/> (see
+        /// <see cref="Characters.ClassProfile.Modifiers"/>); only characters have one.</summary>
+        protected virtual StatModifier ClassStatModifier(string stat) => StatModifier.Zero;
+
+        /// <summary>
+        /// Everything that raises calculated stat <paramref name="stat"/> (a <see cref="DerivedStat"/> id):
+        /// the class, the worn gear (flat and percent) and active buffs/debuffs ("DEF" flat, "DEF%" percent).
+        /// The stat is then (value from the base stats + Flat) × (1 + Percent).
+        /// </summary>
+        public StatModifier GetStatModifier(string stat)
+        {
+            var mod = ClassStatModifier(stat);
+            foreach (var g in ActiveGear)
+                mod += new StatModifier(g.Bonuses.FlatFor(stat), g.Bonuses.PercentFor(stat));
+            return mod + new StatModifier(GetEffectStatBonus(stat), GetEffectStatPercent(stat));
+        }
+
+        /// <summary>Calculated stat <paramref name="stat"/> built on <paramref name="baseValue"/>.</summary>
+        protected float Derived(string stat, float baseValue) => GetStatModifier(stat).Apply(baseValue);
+
         // Full stat totals — race base + player investment + class bonus + gear bonuses + active effects
         public int TotalSTR => Stats.TotalStrength    + ExtraSTR + GetBonusFromGear(g => g.Bonuses.STR) + GetEffectStatBonus("STR");
         public int TotalDEX => Stats.TotalDexterity   + ExtraDEX + GetBonusFromGear(g => g.Bonuses.DEX) + GetEffectStatBonus("DEX");
@@ -39,7 +69,14 @@ namespace Myria.Lib.Core.Entities
         public int TotalSPR => Stats.TotalSpirit      + ExtraSPR + GetBonusFromGear(g => g.Bonuses.SPR) + GetEffectStatBonus("SPR");
 
         // MaxHealth/MaxMana live here so gear HP/MP bonuses are included
-        public int MaxHealth => (int)Math.Round((Stats.BaseHealth + ExtraBaseHealth + TotalEND * 5 + GetBonusFromGear(g => g.Bonuses.HP)) * HealthMultiplier * (1f + LastingHpPercent));
+        public int MaxHealth
+        {
+            get
+            {
+                var m = GetStatModifier(DerivedStat.HP);
+                return (int)Math.Round(Math.Max(1f, (Stats.BaseHealth + ExtraBaseHealth + TotalEND * 5 + m.Flat) * HealthMultiplier * (1f + LastingHpPercent + m.Percent)));
+            }
+        }
 
         /// <summary>
         /// Fight length (v0.3): every combatant's max HP - players and monsters alike - is multiplied
@@ -57,7 +94,14 @@ namespace Myria.Lib.Core.Entities
 
         /// <summary>A flat heal amount scaled to <see cref="HealMultiplier"/>.</summary>
         public static int ScaleHeal(int amount) => (int)Math.Round(amount * HealMultiplier);
-        public int MaxMana   => (int)Math.Round((Stats.BaseMana   + ExtraBaseMana   + TotalSPR * 5 + GetBonusFromGear(g => g.Bonuses.MP)) * (1f + LastingMpPercent));
+        public int MaxMana
+        {
+            get
+            {
+                var m = GetStatModifier(DerivedStat.MP);
+                return (int)Math.Round(Math.Max(0f, (Stats.BaseMana + ExtraBaseMana + TotalSPR * 5 + m.Flat) * (1f + LastingMpPercent + m.Percent)));
+            }
+        }
 
         /// <summary>Max HP/MP raise from lasting buffs (fractions, 0.05 = +5%); only characters have them.</summary>
         protected virtual float LastingHpPercent => 0f;
@@ -119,22 +163,22 @@ namespace Myria.Lib.Core.Entities
         /// </summary>
         public const int StatToCombatValue = 3;
 
-        public int TotalPhysicalAttack  => TotalSTR * StatToCombatValue + GetBonusFromGear(g => g.Bonuses.ATK)  + GetEffectStatBonus("ATK");
-        public int TotalPhysicalDefense => TotalEND * StatToCombatValue + GetBonusFromGear(g => g.Bonuses.DEF)  + GetEffectStatBonus("DEF");
-        public int TotalMagicAttack     => TotalINT * StatToCombatValue + GetBonusFromGear(g => g.Bonuses.MATK) + GetEffectStatBonus("MATK");
-        public int TotalMagicDefense    => TotalSPR * StatToCombatValue + GetBonusFromGear(g => g.Bonuses.MDEF) + GetEffectStatBonus("MDEF");
+        public int TotalPhysicalAttack  => (int)Derived(DerivedStat.ATK,  TotalSTR * StatToCombatValue);
+        public int TotalPhysicalDefense => (int)Derived(DerivedStat.DEF,  TotalEND * StatToCombatValue);
+        public int TotalMagicAttack     => (int)Derived(DerivedStat.MATK, TotalINT * StatToCombatValue);
+        public int TotalMagicDefense    => (int)Derived(DerivedStat.MDEF, TotalSPR * StatToCombatValue);
 
         /// <summary>What DEX-scaled skills scale from: the ATK shape built on DEX instead of STR
-        /// (1.5x DEX plus the weapon/gear ATK). Raw DEX left them far behind ATK-scaled skills; 3x
+        /// (1.5x DEX plus the ATK bonuses). Raw DEX left them far behind ATK-scaled skills; 3x
         /// overshot (a Rogue did 70% of a group's damage). 1.5 puts the Hunter level with the Archer.</summary>
-        public int DexterityAttack      => (int)(TotalDEX * DexSkillMultiplier) + GetBonusFromGear(g => g.Bonuses.ATK)  + GetEffectStatBonus("ATK");
+        public int DexterityAttack      => (int)Derived(DerivedStat.ATK, TotalDEX * DexSkillMultiplier);
 
         /// <summary>
         /// What SPR-scaled skills (heals, wards, Wind Gust) scale from (v0.3): SPR plus a share of the
-        /// MATK from gear and buffs (<see cref="SpiritGearShare"/> per point). Raw SPR left healers'
+        /// flat MATK bonuses (<see cref="SpiritGearShare"/> per point). Raw SPR left healers'
         /// gear out of their heals once gear got strong; without MATK gear it's plain SPR.
         /// </summary>
-        public int SpiritPower => TotalSPR + (int)((GetBonusFromGear(g => g.Bonuses.MATK) + GetEffectStatBonus("MATK")) * SpiritGearShare);
+        public int SpiritPower => TotalSPR + (int)(GetStatModifier(DerivedStat.MATK).Flat * SpiritGearShare);
 
         /// <summary>SPR per point of gear/buff MATK in <see cref="SpiritPower"/> (tuned by simulation;
         /// 1/3 - the stat-to-combat-value rate - let a well-geared Cleric heal through any dungeon alone).</summary>
@@ -142,23 +186,39 @@ namespace Myria.Lib.Core.Entities
 
         /// <summary>DEX per point of <see cref="DexterityAttack"/> (tuned by simulation).</summary>
         public static float DexSkillMultiplier { get; set; } = 1.5f;
-        public int TotalAim             => TotalDEX + GetBonusFromGear(g => g.Bonuses.Aim)                   + GetEffectStatBonus("AIM");
-        public int TotalEvasion         => (int)(TotalDEX * 0.85f) + GetBonusFromGear(g => g.Bonuses.Evasion) + GetEffectStatBonus("EVA");
+        public int TotalAim             => (int)Derived(DerivedStat.AIM, TotalDEX);
+        public int TotalEvasion         => (int)Derived(DerivedStat.EVA, TotalDEX * 0.85f);
 
+        /// <summary>Highest crit and block chance anything can reach.</summary>
+        public const float MaxChance = 0.75f;
+
+        /// <summary>Crit chance of a strike: 10% + DEX/500 (at most 30%) plus the crit bonuses, at most
+        /// <see cref="MaxChance"/>. Only players crit (see <see cref="Systems.CombatSystem.Roll"/>).</summary>
         public float CritChance =>
-            GetBonusFromGear(g => g.Bonuses.DEX) * 0.1f + GetBonusFromGear(g => g.Bonuses.Crit);
+            MathF.Min(MaxChance, Derived(DerivedStat.CRIT, MathF.Min(0.30f, 0.10f + TotalDEX / 500f)));
 
-        public float BlockChance
+        /// <summary>What a critical hit multiplies damage by: <see cref="Systems.CombatSystem.CritMultiplier"/>
+        /// plus the crit damage bonuses.</summary>
+        public float CritDamageMultiplier => Derived(DerivedStat.CRITDMG, Systems.CombatSystem.CritMultiplier);
+
+        /// <summary>Chance to block a strike (half damage): only from bonuses (shields, class, buffs),
+        /// at most <see cref="MaxChance"/>. It used to come from gear STR/END/INT, which no item meant.</summary>
+        public float BlockChance => MathF.Min(MaxChance, Derived(DerivedStat.BLOCK, 0f));
+
+        /// <summary>Share of the damage this combatant deals that heals it back.</summary>
+        public float LifeStealFraction => Derived(DerivedStat.LIFESTEAL, 0f);
+
+        /// <summary>What this combatant's heals are multiplied by: (1 + flat) × (1 + percent) heal power.</summary>
+        public float HealPowerMultiplier
         {
-            get
-            {
-                float blockRaw = (GetBonusFromGear(g => g.Bonuses.END) * 0.3f)
-                               + (GetBonusFromGear(g => g.Bonuses.INT) * 0.2f)
-                               + (GetBonusFromGear(g => g.Bonuses.STR) * 0.1f)
-                               + GetBonusFromGear(g => g.Bonuses.Block);
-                return MathF.Min(blockRaw * 0.01f, 0.75f);
-            }
+            get { var m = GetStatModifier(DerivedStat.HEAL); return MathF.Max(0f, (1f + m.Flat) * (1f + m.Percent)); }
         }
+
+        /// <summary>Extra damage (fraction) when striking from behind - Mono only.</summary>
+        public float BackAttackDamage => Derived(DerivedStat.BACKDMG, 0f);
+
+        /// <summary>Extra crit chance when striking from behind - Mono only.</summary>
+        public float BackAttackCrit => Derived(DerivedStat.BACKCRIT, 0f);
 
         public virtual void TakeDamage(int amount)
         {

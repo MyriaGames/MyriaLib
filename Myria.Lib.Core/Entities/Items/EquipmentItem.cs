@@ -52,6 +52,9 @@ namespace Myria.Lib.Core.Entities.Items
         public int BonusEvasion => Bonuses.Evasion;
         public float BonusCrit  => Bonuses.Crit;
         public float BonusBlock => Bonuses.Block;
+        public float BonusCritDamage => Bonuses.CritDamage;
+        public float BonusLifeSteal  => Bonuses.LifeSteal;
+        public float BonusHealPower  => Bonuses.HealPower;
 
         /// <summary>
         /// The character level needed to equip this piece (v0.3; 0 = none). It comes from the item

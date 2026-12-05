@@ -12,15 +12,52 @@ namespace Myria.Lib.Core.Entities.Items
         public int INT { get; set; }
         public int SPR { get; set; }
 
-        // Derived combat bonuses
+        // Derived combat bonuses (flat; see DerivedStat)
         public int ATK { get; set; }
         public int DEF { get; set; }
         public int MATK { get; set; }
         public int MDEF { get; set; }
         public int Aim { get; set; }
         public int Evasion { get; set; }
+        /// <summary>Crit chance, fraction (0.05 = +5%).</summary>
         public float Crit { get; set; }
+        /// <summary>Block chance, fraction (0.10 = +10%).</summary>
         public float Block { get; set; }
+        /// <summary>Added to the crit damage multiplier (0.25 = crits deal +25% of a hit more).</summary>
+        public float CritDamage { get; set; }
+        /// <summary>Share of dealt damage healed back, fraction.</summary>
+        public float LifeSteal { get; set; }
+        /// <summary>Heal power, fraction (0.10 = heals +10%).</summary>
+        public float HealPower { get; set; }
+
+        /// <summary>
+        /// Percent bonuses to calculated stats, keyed by <see cref="DerivedStat"/> id
+        /// ({ "DEF": 0.10 } = +10% DEF). Null when the piece has none.
+        /// </summary>
+        public Dictionary<string, float>? Percent { get; set; }
+
+        /// <summary>The flat bonus this piece gives to calculated stat <paramref name="stat"/>.</summary>
+        public readonly float FlatFor(string stat) => stat.ToUpperInvariant() switch
+        {
+            DerivedStat.HP        => HP,
+            DerivedStat.MP        => MP,
+            DerivedStat.ATK       => ATK,
+            DerivedStat.DEF       => DEF,
+            DerivedStat.MATK      => MATK,
+            DerivedStat.MDEF      => MDEF,
+            DerivedStat.AIM       => Aim,
+            DerivedStat.EVA       => Evasion,
+            DerivedStat.CRIT      => Crit,
+            DerivedStat.BLOCK     => Block,
+            DerivedStat.CRITDMG   => CritDamage,
+            DerivedStat.LIFESTEAL => LifeSteal,
+            DerivedStat.HEAL      => HealPower,
+            _                     => 0f,
+        };
+
+        /// <summary>The percent bonus this piece gives to calculated stat <paramref name="stat"/>.</summary>
+        public readonly float PercentFor(string stat) =>
+            Percent != null && Percent.TryGetValue(stat, out var p) ? p : 0f;
 
         // Returns a scaled copy — used when applying upgrade levels
         public EquipmentBonuses Scale(float multiplier) => new()
@@ -40,6 +77,10 @@ namespace Myria.Lib.Core.Entities.Items
             Evasion = (int)(Evasion * multiplier),
             Crit    = Crit  * multiplier,
             Block   = Block * multiplier,
+            CritDamage = CritDamage * multiplier,
+            LifeSteal  = LifeSteal  * multiplier,
+            HealPower  = HealPower  * multiplier,
+            Percent    = Percent?.ToDictionary(kv => kv.Key, kv => kv.Value * multiplier, StringComparer.OrdinalIgnoreCase),
         };
     }
 }

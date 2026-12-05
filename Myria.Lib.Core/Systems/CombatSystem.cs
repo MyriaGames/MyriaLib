@@ -50,8 +50,15 @@ namespace Myria.Lib.Core.Systems
         // weapon's attack (1 without a weapon), a skill adds its Damage. Attacks and skills alike can
         // miss, be blocked (half damage) and - from players - crit.
 
-        /// <summary>Crit chance of a player strike: 10% + DEX/500, at most 30%.</summary>
-        public static float CritChance(ICombatant attacker) => Math.Min(0.30f, 0.10f + attacker.TotalDEX / 500f);
+        /// <summary>Crit chance of a player strike: 10% + DEX/500 (at most 30%) plus the crit bonuses from
+        /// class, gear and buffs (<see cref="Entities.CombatEntity.CritChance"/>).</summary>
+        public static float CritChance(ICombatant attacker) =>
+            attacker is Entities.CombatEntity e ? e.CritChance : Math.Min(0.30f, 0.10f + attacker.TotalDEX / 500f);
+
+        /// <summary>What a crit of <paramref name="attacker"/> multiplies damage by: <see cref="CritMultiplier"/>
+        /// plus its crit damage bonuses.</summary>
+        public static float CritDamageMultiplier(ICombatant attacker) =>
+            attacker is Entities.CombatEntity e ? e.CritDamageMultiplier : CritMultiplier;
 
         /// <summary>Damage multiplier of a critical hit.</summary>
         public static float CritMultiplier { get; set; } = 1.75f;
@@ -90,7 +97,7 @@ namespace Myria.Lib.Core.Systems
             if ((float)rng.NextDouble() < defender.GetBlockChance())
                 damage /= 2;
             bool isCrit = canCrit && (float)rng.NextDouble() < CritChance(attacker);
-            if (isCrit) damage *= CritMultiplier;
+            if (isCrit) damage *= CritDamageMultiplier(attacker);
             if (attacker is Myria.Lib.Core.Entities.Monsters.Monster { DamageScale: not 1f } scaled)
                 damage *= scaled.DamageScale;
             return (Math.Max(1, (int)damage), isCrit);
@@ -163,7 +170,7 @@ namespace Myria.Lib.Core.Systems
         {
             if (!skill.IsHealing || skill.Heal <= 0f) return 0;
             float s = Math.Max(0, SkillBaseStat(caster, skill));
-            float heal = skill.Heal * (1f + HealStatShare * s / (s + skill.Heal));
+            float heal = skill.Heal * (1f + HealStatShare * s / (s + skill.Heal)) * caster.HealPowerMultiplier;
             return Entities.CombatEntity.ScaleHeal((int)heal);   // rounded down: the stats never reach the full 10%
         }
     }

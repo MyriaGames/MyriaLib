@@ -74,6 +74,7 @@ namespace Myria.Lib.Core.Entities.Characters
         protected override int ExtraSPR => ClassManager.GetClassBonusForStat(this, "SPR");
         protected override int ExtraBaseHealth => ClassManager.GetClassHpBonus(this);
         protected override int ExtraBaseMana   => ClassManager.GetClassManaBonus(this);
+        protected override StatModifier ClassStatModifier(string stat) => ClassManager.GetClassStatModifier(this, stat);
 
         // ── Jobs ─────────────────────────────────────────────────────────────────
         public string? ActiveJobId { get; set; }

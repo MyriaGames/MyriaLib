@@ -154,6 +154,11 @@ namespace Myria.Lib.Core.Services.Builder
                 Evasion = def.BaseBonusEvasion,
                 Crit    = def.BaseBonusCrit,
                 Block   = def.BaseBonusBlock,
+                CritDamage = def.BaseBonusCritDamage,
+                LifeSteal  = def.BaseBonusLifeSteal,
+                HealPower  = def.BaseBonusHealPower,
+                Percent    = def.BaseBonusPercent is { Count: > 0 } pct
+                    ? new Dictionary<string, float>(pct, StringComparer.OrdinalIgnoreCase) : null,
             };
 
             return new EquipmentItem
